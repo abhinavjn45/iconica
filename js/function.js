@@ -11,21 +11,15 @@
 
 	/* Sticky Header */	
 	if($('.active-sticky-header').length){
-		$window.on('resize', function(){
-			setHeaderHeight();
-		});
+		function handleStickyHeader(){
+			var fromTop = $window.scrollTop();
+			$("header.active-sticky-header").css("height", $('header.active-sticky-header .header-sticky').outerHeight());
+			$("header.active-sticky-header .header-sticky").toggleClass("active", (fromTop > 100));
+		}
 
-		function setHeaderHeight(){
-	 		$("header.active-sticky-header").css("height", $('header.active-sticky-header .header-sticky').outerHeight());
-		}	
-	
-		$window.on("scroll", function() {
-			var fromTop = $(window).scrollTop();
-			setHeaderHeight();
-			var headerHeight = $('header.active-sticky-header .header-sticky').outerHeight()
-			$("header.active-sticky-header .header-sticky").toggleClass("hide", (fromTop > headerHeight + 100));
-			$("header.active-sticky-header .header-sticky").toggleClass("active", (fromTop > 600));
-		});
+		$window.on('resize', handleStickyHeader);
+		$window.on('scroll', handleStickyHeader);
+		handleStickyHeader();
 	}	
 	
 	/* Slick Menu JS */

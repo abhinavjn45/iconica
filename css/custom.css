@@ -489,6 +489,7 @@ header.main-header .header-sticky{
 	backdrop-filter: blur(20px);
 	-webkit-backdrop-filter: blur(20px);
 	z-index: 100;
+	transition: all 0.3s ease-in-out;
 }
 
 header.main-header .header-sticky.hide{
@@ -502,14 +503,32 @@ header.main-header .header-sticky.active{
 	left: 0;
 	right: 0;
     transform: translateY(0);
-	background: var(--primary-color);
+	background: rgba(22, 26, 45, 0.95);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
 	border-bottom: 1px solid var(--dark-divider-color);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 	border-radius: 0;
+	animation: stickySlideDown 0.35s ease-in-out;
+}
+
+header.main-header .header-sticky.active .navbar{
+	padding: 14px 0;
+}
+
+@keyframes stickySlideDown {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(0);
+	}
 }
 
 .navbar{
 	padding: 25px 0;
 	align-items: center;
+	transition: padding 0.3s ease-in-out;
 }
 
 .navbar-brand{
