@@ -5,6 +5,7 @@ import { btn, Eyebrow, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
 import KeyDates from "@/components/KeyDates";
 import Portrait from "@/components/Portrait";
+import Reveal from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
@@ -148,7 +149,7 @@ export default function Home() {
 
       <section className="band">
         <div className="wrap">
-          <div className="max-w-[46em]">
+          <Reveal className="max-w-[46em]">
             <Eyebrow>About the conference</Eyebrow>
             <h2 className={title.h2}>An academic forum for intelligent computing</h2>
             <p className="mt-5">
@@ -165,9 +166,9 @@ export default function Home() {
                 About ICONICA 2027 <ArrowRight aria-hidden="true" />
               </Link>
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>
               <Eyebrow>At a glance</Eyebrow>
               <dl className="grid grid-cols-2 gap-6">
@@ -205,9 +206,9 @@ export default function Home() {
                 </dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
 
-          <div className="mt-14">
+          <Reveal className="mt-14">
             <RuleHead note="The conference is organised by CHRIST (Deemed to be University) with its technical co-sponsor and partner.">
               Organisers and partners
             </RuleHead>
@@ -229,12 +230,12 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="band bg-paper">
-        <div className="wrap">
+        <Reveal className="wrap">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <h2 className={title.h2}>Conference leadership</h2>
             <Link className={more} href="/committee/">
@@ -252,11 +253,11 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="band bg-deep text-white" aria-labelledby="dates-h">
-        <div className="wrap">
+        <Reveal className="wrap">
           <h2 id="dates-h" className={cn(title.h2, "mb-8")}>
             Key dates
           </h2>
@@ -267,7 +268,7 @@ export default function Home() {
               Important dates
             </Link>
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="band">
@@ -282,6 +283,7 @@ export default function Home() {
           <ol className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
             {tracks.map((t, i) => (
               <li key={t} className="flex">
+                <Reveal delay={(i % 4) * 0.06} className="flex w-full">
                 <Card className={cn(card, "w-full gap-4 py-[clamp(20px,2.2vw,28px)] text-base transition-colors [--card-spacing:clamp(20px,2.2vw,28px)] hover:border-primary/40 hover:bg-accent/50")}>
                   <CardHeader className="gap-4">
                     <span className="font-heading text-[2.75rem] leading-none tracking-[-0.02em] text-[#b9cceb]" aria-hidden="true">
@@ -295,6 +297,7 @@ export default function Home() {
                     <p className="font-heading text-[1.15rem] leading-snug font-medium text-balance">{t}</p>
                   </CardContent>
                 </Card>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -302,7 +305,7 @@ export default function Home() {
       </section>
 
       <section className="band bg-paper">
-        <div className="wrap grid grid-cols-3 gap-4 max-[1000px]:grid-cols-1">
+        <Reveal className="wrap grid grid-cols-3 gap-4 max-[1000px]:grid-cols-1">
           <Panel eyebrow="Call for papers" heading="Submit your research"
             actions={
               <>
@@ -359,11 +362,11 @@ export default function Home() {
               invited to explore sponsorship and partnership opportunities.
             </p>
           </Panel>
-        </div>
+        </Reveal>
       </section>
 
       <section className="band border-b border-white/10 bg-deep text-center text-white">
-        <div className="wrap">
+        <Reveal className="wrap">
           <h2 className={title.h2}>Take part in ICONICA 2027</h2>
           <p className="mt-4 text-white/75">Full papers are accepted until 31 May 2027.</p>
           <div className={cn(s.btns, "mt-8 justify-center")}>
@@ -374,7 +377,7 @@ export default function Home() {
               Registration and fee
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

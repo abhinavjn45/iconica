@@ -84,6 +84,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={cn(display.variable, text.variable)}>
       <body id="top">
+        {/* Without JavaScript nothing would reveal the animated blocks, so show them. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         <a
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-3 focus:z-50 focus:bg-deep focus:px-3.5 focus:py-2 focus:text-white"
           href="#main"
