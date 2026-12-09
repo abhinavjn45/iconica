@@ -1,0 +1,77 @@
+// Shared facts for the whole site. Change a date or a contact here and every page follows.
+
+export const conference = {
+  short: "ICONICA 2027",
+  edition: "Second International Conference on",
+  title: "Next-Gen Intelligent Computing and Applications",
+  dates: "25–26 November 2027",
+  venue: "CHRIST (Deemed to be University), Bengaluru, India",
+  city: "Bengaluru, India",
+  email: "iconica@christuniversity.in",
+  proceedings2026: "https://ieeexplore.ieee.org/xpl/conhome/11736170/proceeding",
+  site2026: "https://sites.google.com/christuniversity.in/iconica-2026/home",
+  directions: "https://maps.app.goo.gl/9uTzU6YqGq2yB8s8A",
+};
+
+export const importantDates = [
+  { event: "Full paper submission deadline", date: "31 May 2027", note: "Deadline for submitting full research papers." },
+  { event: "Notification of acceptance", date: "06 September 2027", note: "Authors receive the outcome of the review process." },
+  { event: "Camera-ready paper submission", date: "15 October 2027", note: "Deadline for submitting the camera-ready paper." },
+  { event: "Conference", date: "25–26 November 2027", note: "CHRIST (Deemed to be University), Bengaluru, India." },
+];
+
+export const tracks = [
+  "Artificial Intelligence & Machine Learning",
+  "Computational Intelligence",
+  "Big Data & Analytics",
+  "Cloud & Edge Computing",
+  "Internet of Things & Cyber-Physical Systems",
+  "Security & Trustworthy AI",
+  "Intelligent Healthcare",
+  "Sustainable & Emerging Technologies",
+];
+
+export type NavLink = { label: string; href: string; external?: boolean };
+export type NavEntry = NavLink | { label: string; items: NavLink[] };
+
+const about: NavLink[] = [
+  { label: "About ICONICA 2027", href: "/about/" },
+  { label: "Organising Committee", href: "/committee/" },
+  { label: "About IEEE", href: "/ieee/" },
+  { label: "IEEE Computational Intelligence Society", href: "/ieee-cis/" },
+  { label: "CHRIST University", href: "https://christuniversity.in/history", external: true },
+];
+
+const authors: NavLink[] = [
+  { label: "Call for Papers", href: "/call-for-papers/" },
+  { label: "Important Dates", href: "/important-dates/" },
+  { label: "Guidelines for Submission", href: "/submission-guidelines/" },
+  { label: "Registration and Fee", href: "/registration/" },
+  { label: "Venue and Travel", href: "/venue/" },
+  { label: "Activities at a Glance", href: "/programme/" },
+];
+
+const partners: NavLink[] = [
+  { label: "Call for Sponsors", href: "/sponsors/" },
+  { label: "Activities at a Glance", href: "/programme/" },
+  { label: "Venue and Travel", href: "/venue/" },
+  { label: "About ICONICA 2027", href: "/about/" },
+];
+
+export const sections = { about, authors, partners };
+export type SectionKey = keyof typeof sections;
+
+export const mainNav: NavEntry[] = [
+  { label: "Home", href: "/" },
+  { label: "About", items: about },
+  { label: "Call for Papers", href: "/call-for-papers/" },
+  { label: "Author’s Hub", items: authors.slice(1) },
+  { label: "Sponsors", href: "/sponsors/" },
+  {
+    label: "Past Editions",
+    items: [
+      { label: "ICONICA 2026 website", href: conference.site2026, external: true },
+      { label: "ICONICA 2026 proceedings (IEEE Xplore)", href: conference.proceedings2026, external: true },
+    ],
+  },
+];

@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Note, Page, Title } from "@/components/ui";
+import { conference, importantDates, tracks } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Call for Papers",
+  description:
+    "ICONICA 2027 invites original, unpublished and high-quality research contributions in intelligent computing. Full paper deadline 31 May 2027.",
+};
+
+export default function CallForPapers() {
+  return (
+    <Page
+      a="Call for"
+      b="Papers"
+      section="authors"
+      path="/call-for-papers/"
+      intro="The Second International Conference on Next-Gen Intelligent Computing and Applications invites original, unpublished and high-quality research contributions from researchers, academicians, industry professionals and practitioners worldwide."
+    >
+      <dl className="defs">
+        <div>
+          <dt>Conference edition</dt>
+          <dd>Second International Conference</dd>
+        </div>
+        <div>
+          <dt>Conference dates</dt>
+          <dd>{conference.dates}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{conference.venue}</dd>
+        </div>
+        <div>
+          <dt>Full paper deadline</dt>
+          <dd>{importantDates[0].date}</dd>
+        </div>
+        <div>
+          <dt>Submission portal</dt>
+          <dd>ICONICA 2027 Microsoft CMT link to be announced</dd>
+        </div>
+      </dl>
+
+      <Note title="Paper submission portal">
+        The submission portal for 2027 will be posted on this page. The Microsoft CMT link and poster from the 2026
+        edition are not current 2027 resources.
+      </Note>
+
+      <Title a="Invitation to" b="Contribute" />
+      <p>
+        ICONICA 2027 aims to provide a platform for presenting innovative research, exchanging ideas and fostering
+        collaborations in the rapidly evolving domain of intelligent computing and its transformative applications.
+        Researchers, academicians, industry professionals and practitioners are invited to contribute original,
+        unpublished and high-quality work.
+      </p>
+      <h3 className="sub">Conference objectives</h3>
+      <ul className="bullets">
+        <li>Promote interdisciplinary dialogue across computing domains.</li>
+        <li>Showcase cutting-edge research in intelligent systems.</li>
+        <li>Bridge academia–industry collaboration.</li>
+        <li>Encourage practical and scalable solutions.</li>
+        <li>Explore ethical, responsible and sustainable AI innovations.</li>
+      </ul>
+
+      <Title a="Research" b="Tracks" />
+      <ul className="tracks two-col">
+        {tracks.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <p className="small">
+        These topics are adapted from the previous conference programme and are indicative only. The confirmed scope
+        and track list for 2027 will be published on this page.
+      </p>
+
+      <Title a="Prepare Your" b="Submission" />
+      <p>
+        Review the submission guidance before preparing your manuscript. Please consult this website for the latest
+        instructions applicable to the 2027 edition.
+      </p>
+      <p className="btns">
+        <Link className="btn btn-amber" href="/submission-guidelines/">Guidelines for Submission</Link>
+        <Link className="btn btn-navy" href="/important-dates/">Important Dates</Link>
+        <a className="btn btn-line" href={`mailto:${conference.email}`}>Enquire about paper submissions</a>
+      </p>
+
+      <p className="small">
+        The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service
+        was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as
+        well as for software development and support.
+      </p>
+    </Page>
+  );
+}
