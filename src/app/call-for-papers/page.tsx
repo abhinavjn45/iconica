@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title, btn } from "@/components/blocks";
+import { Note, Page, Title, btn, s } from "@/components/blocks";
 import { conference, importantDates, tracks } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function CallForPapers() {
       path="/call-for-papers/"
       intro="The Second International Conference on Next-Gen Intelligent Computing and Applications invites original, unpublished and high-quality research contributions from researchers, academicians, industry professionals and practitioners worldwide."
     >
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Conference edition</dt>
           <dd>Second International Conference</dd>
@@ -53,8 +53,8 @@ export default function CallForPapers() {
         Researchers, academicians, industry professionals and practitioners are invited to contribute original,
         unpublished and high-quality work.
       </p>
-      <h3 className="sub">Conference objectives</h3>
-      <ul className="bullets">
+      <h3 className={s.sub}>Conference objectives</h3>
+      <ul className={s.bullets}>
         <li>Promote interdisciplinary dialogue across computing domains.</li>
         <li>Showcase cutting-edge research in intelligent systems.</li>
         <li>Bridge academia–industry collaboration.</li>
@@ -63,12 +63,12 @@ export default function CallForPapers() {
       </ul>
 
       <Title a="Research" b="Tracks" />
-      <ul className="tracks two-col">
+      <ul className={s.tracks}>
         {tracks.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <p className="small">
+      <p className={s.small}>
         These topics are adapted from the previous conference programme and are indicative only. The confirmed scope
         and track list for 2027 will be published on this page.
       </p>
@@ -78,13 +78,13 @@ export default function CallForPapers() {
         Review the submission guidance before preparing your manuscript. Please consult this website for the latest
         instructions applicable to the 2027 edition.
       </p>
-      <p className="btns">
+      <p className={s.btns}>
         <Link className={btn.primary} href="/submission-guidelines/">Guidelines for Submission</Link>
         <Link className={btn.dark} href="/important-dates/">Important Dates</Link>
         <a className={btn.line} href={`mailto:${conference.email}`}>Enquire about paper submissions</a>
       </p>
 
-      <p className="small">
+      <p className={s.small}>
         The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service
         was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as
         well as for software development and support.

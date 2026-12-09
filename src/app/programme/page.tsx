@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title } from "@/components/blocks";
+import { Note, Page, Title, s } from "@/components/blocks";
 import { tracks } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function Programme() {
         ideas and explore developments in next-generation intelligent computing. It is a forum for sharing research,
         building collaborations and connecting intelligent computing research with real-world applications.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Technical research tracks</dt>
           <dd>Research contributions spanning artificial intelligence, computational intelligence, analytics and related intelligent systems.</dd>
@@ -43,17 +43,17 @@ export default function Programme() {
       </dl>
 
       <Title a="Keynote and" b="Invited Speakers" />
-      <h3 className="sub">Plenary addresses</h3>
+      <h3 className={s.sub}>Plenary addresses</h3>
       <p>
         Plenary sessions are intended to provide a broad perspective on the direction of intelligent computing and its
         impact across research and practice.
       </p>
-      <ul className="bullets">
+      <ul className={s.bullets}>
         <li>Emerging research in AI and intelligent systems</li>
         <li>New directions in computing and applications</li>
         <li>Responsible and trustworthy technology</li>
       </ul>
-      <h3 className="sub">Invited technical talks</h3>
+      <h3 className={s.sub}>Invited technical talks</h3>
       <p>
         Focused talks may explore specific challenges, methods and applications across the conference themes. Speaker
         names, profiles, talk titles and session details will be published when confirmed by the organising committee.
@@ -64,12 +64,12 @@ export default function Programme() {
         Potential areas of interest for technical sessions, aligned with the conference’s next-generation intelligent
         computing theme.
       </p>
-      <ul className="tracks two-col">
+      <ul className={s.tracks}>
         {tracks.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <p className="small">
+      <p className={s.small}>
         These topics are adapted from the previous conference programme and are indicative only. Refer to the{" "}
         <Link href="/call-for-papers/">Call for Papers</Link> for the confirmed scope and track list.
       </p>
@@ -79,7 +79,7 @@ export default function Programme() {
         The conference may include dedicated opportunities for students and early-career researchers to present their
         work, receive feedback and connect with the wider research community.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Doctoral Research Colloquium</dt>
           <dd>
@@ -108,7 +108,7 @@ export default function Programme() {
         Recognition categories from the previous edition are shown as indicative possibilities. Awards and eligibility
         for ICONICA 2027 will be confirmed by the organisers.
       </p>
-      <ul className="bullets">
+      <ul className={s.bullets}>
         <li>Best Paper</li>
         <li>Best Student Paper</li>
         <li>Best Poster</li>

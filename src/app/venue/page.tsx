@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ext, Note, Page, Title } from "@/components/blocks";
+import { Ext, Note, Page, Title, s } from "@/components/blocks";
 import { conference } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function Venue() {
       path="/venue/"
       intro="Plan your journey to Bengaluru for ICONICA 2027, hosted at CHRIST (Deemed to be University)."
     >
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Host</dt>
           <dd>CHRIST (Deemed to be University)</dd>
@@ -78,7 +78,7 @@ export default function Venue() {
         transport operator before departure. Travel times vary with traffic, time of day and the chosen route, so
         allow sufficient time to reach the venue.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>By air</dt>
           <dd>
@@ -104,7 +104,7 @@ export default function Venue() {
           </dd>
         </div>
       </dl>
-      <p className="small">
+      <p className={s.small}>
         Distance and journey duration depend on the route, traffic and transport service. The information above is
         general guidance, not a guaranteed travel time.
       </p>
@@ -114,7 +114,7 @@ export default function Venue() {
         Arrange accommodation early, especially if travelling during a busy period. Confirm rates, availability,
         cancellation terms and travel time directly with the accommodation provider.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>University Guest House</dt>
           <dd>
@@ -138,9 +138,9 @@ export default function Venue() {
         schedule allows, explore some of its well-known landmarks. Check opening hours, access conditions and travel
         time before visiting.
       </p>
-      <div className="photos">
+      <div className={s.photos}>
         {attractions.map((a) => (
-          <figure className="photo" key={a.name}>
+          <figure className={s.photo} key={a.name}>
             <img src={a.src} alt={a.alt} loading="lazy" />
             <figcaption>
               <strong>{a.name}.</strong> {a.text}

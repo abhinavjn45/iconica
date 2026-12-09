@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ext, Page, Title, btn } from "@/components/blocks";
+import { Ext, Page, Title, btn, s } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About IEEE",
@@ -22,7 +22,7 @@ export default function Ieee() {
         humanity. Through publications, conferences, standards and professional learning, IEEE connects people and
         ideas across engineering, computing and technology.
       </p>
-      <div className="table-wrap">
+      <div className={s.tableWrap}>
         <table>
           <thead>
             <tr>
@@ -38,7 +38,7 @@ export default function Ieee() {
           </tbody>
         </table>
       </div>
-      <p className="btns">
+      <p className={s.btns}>
         <a className={btn.dark} href="https://www.ieee.org/" target="_blank" rel="noopener">Explore IEEE</a>
         <a className={btn.line} href="https://www.ieee.org/membership/join" target="_blank" rel="noopener">Become a member</a>
         <a className={btn.line} href="https://www.ieee.org/membership/benefits/index.html" target="_blank" rel="noopener">Member benefits</a>
@@ -49,7 +49,7 @@ export default function Ieee() {
         Through highly cited publications, conferences, technology standards, and professional and educational
         activities, IEEE serves as a source of engineering, computing and technology knowledge around the world.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Standards development</dt>
           <dd>IEEE develops widely used technical standards, including standards associated with technologies such as Ethernet and Wi-Fi.</dd>
@@ -86,7 +86,7 @@ export default function Ieee() {
       <p>
         <Ext href="https://ieeebangalore.org/">Visit IEEE Bangalore Section</Ext>
       </p>
-      <p className="small">
+      <p className={s.small}>
         *Figures and historical details are approximate. See ieee.org and ieeebangalore.org for current numbers.
       </p>
     </Page>

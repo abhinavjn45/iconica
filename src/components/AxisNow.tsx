@@ -13,11 +13,11 @@ function useNow() {
 }
 
 /** The "today" tick on the axis. */
-export default function AxisNow({ start, end }: { start: number; end: number }) {
+export default function AxisNow({ start, end, className }: { start: number; end: number; className?: string }) {
   const now = useNow();
   if (now === null || now < start || now > end) return null;
   return (
-    <i className="axis-now" style={{ left: `${((now - start) / (end - start)) * 100}%` }}>
+    <i className={className} style={{ left: `${((now - start) / (end - start)) * 100}%` }}>
       Today
     </i>
   );
@@ -31,8 +31,8 @@ export function DaysTo() {
   if (!next) return null;
   const days = Math.max(0, Math.ceil((Date.parse(next.iso) - now) / DAY));
   return (
-    <p className="days-to">
-      <b>{days}</b> {days === 1 ? "day" : "days"} to {next.event === "Conference" ? "the conference" : next.event.toLowerCase().replace(" deadline", "")}
+    <p className="font-mono text-[0.78rem] tracking-[0.07em] text-mist uppercase">
+      <b className="pr-1.5 align-[-3px] font-heading text-[2rem] font-medium tracking-normal text-white">{days}</b> {days === 1 ? "day" : "days"} to {next.event === "Conference" ? "the conference" : next.event.toLowerCase().replace(" deadline", "")}
     </p>
   );
 }

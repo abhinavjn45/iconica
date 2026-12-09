@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ext, Page, Title } from "@/components/blocks";
+import { Ext, Page, Title, s } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About ICONICA 2027",
@@ -40,7 +40,7 @@ export default function About() {
         Four complementary priorities shape the conference’s commitment to research, responsible innovation and
         practical impact.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Interdisciplinary growth</dt>
           <dd>Encouraging research that connects computing with healthcare, economics, sustainability and governance.</dd>
@@ -65,8 +65,8 @@ export default function About() {
         double-blind peer-review process conducted by domain experts to assess originality, methodological clarity,
         technical soundness and relevance to the conference themes.
       </p>
-      <h3 className="sub">Review criteria</h3>
-      <ul className="bullets">
+      <h3 className={s.sub}>Review criteria</h3>
+      <ul className={s.bullets}>
         <li>Originality and novelty</li>
         <li>Technical soundness</li>
         <li>Methodological clarity</li>
@@ -74,7 +74,7 @@ export default function About() {
         <li>Significance of contribution</li>
       </ul>
       <p>
-        <Link className="more" href="/submission-guidelines/">
+        <Link className={s.more} href="/submission-guidelines/">
           Guidelines for submission
         </Link>
       </p>

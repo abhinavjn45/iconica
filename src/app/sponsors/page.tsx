@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Note, Page, Title, btn } from "@/components/blocks";
+import { Note, Page, Title, btn, s } from "@/components/blocks";
 import { conference } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -26,8 +26,8 @@ export default function Sponsors() {
         Partnerships can be tailored to an organisation’s goals, including visibility among conference participants,
         showcasing technologies, supporting student engagement or contributing to selected conference activities.
       </p>
-      <h3 className="sub">Why support ICONICA?</h3>
-      <ul className="bullets">
+      <h3 className={s.sub}>Why support ICONICA?</h3>
+      <ul className={s.bullets}>
         <li>Engage with researchers and emerging talent</li>
         <li>Showcase products, services and solutions</li>
         <li>Support research and innovation activities</li>
@@ -39,7 +39,7 @@ export default function Sponsors() {
         Organisations may enquire about one or more of the following engagement opportunities. Specific benefits and
         packages will be shared by the organising committee.
       </p>
-      <div className="table-wrap">
+      <div className={s.tableWrap}>
         <table>
           <thead>
             <tr>
@@ -65,7 +65,7 @@ export default function Sponsors() {
 
       <Title a="Opportunities for" b="Engagement" />
       <p>Depending on the agreed partnership and the final conference plan, possible opportunities may include:</p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Brand visibility</dt>
           <dd>Recognition on approved conference communication channels, event materials or venue displays, as agreed.</dd>
@@ -89,7 +89,7 @@ export default function Sponsors() {
         Contact the organising team to discuss your organisation’s objectives, potential engagement options and the
         official sponsorship information for ICONICA 2027.
       </p>
-      <p className="btns">
+      <p className={s.btns}>
         <a className={btn.primary} href={`mailto:${conference.email}?subject=ICONICA%202027%20Sponsorship%20Enquiry`}>
           Enquire about sponsorship
         </a>

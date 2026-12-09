@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Navigation } from "luci
 import Link from "next/link";
 import Axis from "@/components/Axis";
 import { DaysTo } from "@/components/AxisNow";
-import { btn, Eyebrow } from "@/components/blocks";
+import { btn, Eyebrow, s, title } from "@/components/blocks";
 import Portrait from "@/components/Portrait";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,22 +17,22 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-text">
+      <section className="border-b">
+        <div className="wrap band grid items-center gap-[clamp(28px,5vw,72px)] min-[861px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
             <Badge variant="outline" className="mb-5 h-auto gap-2 bg-card py-1 pr-3 pl-1 text-[0.78rem] font-normal">
               <span className="rounded-full bg-primary px-2 py-0.5 text-[0.7rem] font-medium text-primary-foreground">
                 {conference.short}
               </span>
               Second International Conference on
             </Badge>
-            <h1>Next-Gen Intelligent Computing and Applications</h1>
-            <p className="hero-by">
+            <h1 className="font-heading text-[clamp(2.15rem,4.6vw,3.9rem)] leading-[1.03] font-medium tracking-[-0.024em] text-balance">Next-Gen Intelligent Computing and Applications</h1>
+            <p className="mt-[22px] max-w-[38em] text-[1.08rem] text-muted-foreground">
               Organised by the Centre for Artificial Intelligence and the Department of Computer Science, CHRIST
               (Deemed to be University), Bengaluru. Technically co-sponsored by IEEE Bangalore Section and IEEE
               Computational Intelligence Society.
             </p>
-            <div className="btns">
+            <div className={cn(s.btns, "mt-7")}>
               <Link className={cn(btn.primary, "h-11 px-5")} href="/call-for-papers/">
                 Call for Papers <ArrowRight aria-hidden="true" />
               </Link>
@@ -57,50 +57,52 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          <figure className="hero-figure">
+          <figure className="max-[860px]:order-first">
             <img
               src="/images/campus.jpg"
               alt="Central Campus of CHRIST (Deemed to be University), Bengaluru"
               width={1440}
               height={802}
+              className="aspect-[4/4.5] w-full rounded-[18px] object-cover object-[38%_center] shadow-[0_18px_40px_-18px_rgba(17,26,46,0.35)] max-[860px]:aspect-[16/8]"
             />
-            <figcaption>Central Campus, CHRIST (Deemed to be University), Bengaluru</figcaption>
+            <figcaption className="mt-2.5 font-mono text-[0.68rem] tracking-[0.06em] text-muted-foreground uppercase">Central Campus, CHRIST (Deemed to be University), Bengaluru</figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="dates-band" aria-labelledby="dates-h">
+      <section className="band bg-deep text-white" aria-labelledby="dates-h">
         <div className="wrap">
-          <div className="dates-head">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div>
-              <Eyebrow>Key dates</Eyebrow>
-              <h2 id="dates-h">From submission to conference</h2>
+              <Eyebrow className="text-gold">Key dates</Eyebrow>
+              <h2 id="dates-h" className={title.h2}>From submission to conference</h2>
             </div>
             <DaysTo />
           </div>
           <Axis />
-          <p className="dates-foot">
-            Any changes or extensions will be announced on this website. <Link href="/important-dates/">Important dates →</Link>
+          <p className="text-[0.9rem] text-[#aab6cc]">
+            Any changes or extensions will be announced on this website.{" "}
+            <Link href="/important-dates/" className="text-white underline underline-offset-[3px]">Important dates →</Link>
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap split">
+      <section className="band">
+        <div className="wrap grid items-start gap-[clamp(32px,6vw,88px)] min-[861px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
             <Eyebrow>About the conference</Eyebrow>
-            <p className="statement">
+            <p className="font-heading text-[clamp(1.45rem,2.3vw,1.85rem)] leading-[1.28] tracking-[-0.012em] text-pretty">
               An academic forum for research in artificial intelligence, computational intelligence, data-driven
               systems and emerging computing architectures.
             </p>
-            <p>
+            <p className="mt-5">
               The conference brings together researchers, academicians, industry experts and practitioners through
               peer-reviewed technical sessions, invited talks, industry forums and student innovation platforms. Its
               themes span intelligent computing foundations, data intelligence, distributed systems, scalable
               architectures, ethical AI frameworks and applied intelligent systems across healthcare, smart
               infrastructure, finance and sustainability.
             </p>
-            <p>
+            <p className="mt-6">
               <Link className={btn.line} href="/about/">
                 About ICONICA 2027 <ArrowRight aria-hidden="true" />
               </Link>
@@ -138,14 +140,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-panel">
+      <section className="band border-y bg-muted">
         <div className="wrap">
-          <div className="section-head">
+          <div className="mb-[30px] flex flex-wrap items-end justify-between gap-x-12 gap-y-3.5">
             <div>
               <Eyebrow>Research tracks</Eyebrow>
-              <h2 className="title">Eight areas of intelligent computing</h2>
+              <h2 className={title.h2}>Eight areas of intelligent computing</h2>
             </div>
-            <p>
+            <p className="max-w-[30em] text-[0.95rem] text-muted-foreground">
               Indicative topics from the previous edition. The confirmed scope will be published in the{" "}
               <Link href="/call-for-papers/">Call for Papers</Link>.
             </p>
@@ -169,12 +171,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="band">
         <div className="wrap">
-          <div className="section-head">
+          <div className="mb-[30px] flex flex-wrap items-end justify-between gap-x-12 gap-y-3.5">
             <div>
               <Eyebrow>Conference leadership</Eyebrow>
-              <h2 className="title">General and conference chairs</h2>
+              <h2 className={title.h2}>General and conference chairs</h2>
             </div>
             <Link className={btn.line} href="/committee/">
               Full organising committee <ArrowRight aria-hidden="true" />
@@ -188,7 +190,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-tight">
+      <section className="pb-[clamp(40px,4.6vw,64px)]">
         <div className="wrap grid grid-cols-3 gap-4 max-[860px]:grid-cols-1">
           {[
             { label: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: "Centre for Artificial Intelligence and Department of Computer Science" },
@@ -208,7 +210,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-panel">
+      <section className="band border-y bg-muted">
         <div className="wrap grid grid-cols-2 gap-5 max-[860px]:grid-cols-1">
           <Card className="gap-4 p-2 shadow-xs">
             <CardHeader>
@@ -230,7 +232,7 @@ export default function Home() {
                   Bengaluru – 560029, Karnataka, India
                 </span>
               </address>
-              <div className="btns mt-auto">
+              <div className={cn(s.btns, "mt-auto")}>
                 <Link className={btn.dark} href="/venue/">
                   Venue and Travel
                 </Link>
@@ -252,7 +254,7 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col">
-              <div className="btns mt-auto">
+              <div className={cn(s.btns, "mt-auto")}>
                 <Link className={btn.line} href="/sponsors/">
                   Sponsorship categories
                 </Link>
@@ -265,7 +267,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="band">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-2xl bg-[#0e1d3a] px-[clamp(24px,4vw,56px)] py-[clamp(32px,4vw,52px)] text-white">
             <div>
@@ -274,7 +276,7 @@ export default function Home() {
                 Full papers are due 31 May 2027.
               </h2>
             </div>
-            <div className="btns">
+            <div className={s.btns}>
               <Link className={cn(btn.primary, "h-11 bg-white px-5 text-[#0e1d3a] hover:bg-white/90")} href="/call-for-papers/">
                 Call for Papers <ArrowRight aria-hidden="true" />
               </Link>

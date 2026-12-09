@@ -23,13 +23,13 @@ const roleHeadings: Record<string, string> = {
 /** One committee: its name and size in the left margin, its people on the right. */
 function Group({ title, count, note, children }: { title: string; count: number; note?: string; children: ReactNode }) {
   return (
-    <section className="cm">
-      <header className="cm-head">
-        <h2 className="title">{title}</h2>
+    <section className="mt-0! grid gap-x-[clamp(32px,5vw,72px)] gap-y-5 border-t py-9 first:border-t-0 first:pt-0 last:pb-0 min-[1001px]:grid-cols-[250px_minmax(0,1fr)]">
+      <header className="self-start min-[1001px]:sticky min-[1001px]:top-[100px]">
+        <h2 className="font-heading text-[1.55rem] leading-[1.18] font-medium tracking-[-0.012em] text-balance">{title}</h2>
         <Badge variant="outline" className="mt-3 font-mono text-[0.66rem] tracking-[0.06em] uppercase">{count} members</Badge>
-        {note ? <p className="pf-note">{note}</p> : null}
+        {note ? <p className="mt-3 text-[0.9rem] leading-normal text-muted-foreground">{note}</p> : null}
       </header>
-      <div className="cm-body">{children}</div>
+      <div>{children}</div>
     </section>
   );
 }

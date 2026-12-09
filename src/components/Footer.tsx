@@ -3,10 +3,10 @@ import { conference } from "@/content/site";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap footer-grid">
+    <footer className="bg-deep pt-[clamp(44px,5vw,68px)] text-[0.93rem] leading-[1.6] text-mist print:hidden [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_h2]:mb-3.5 [&_h2]:font-mono [&_h2]:text-[0.7rem] [&_h2]:font-medium [&_h2]:tracking-[0.09em] [&_h2]:text-gold [&_h2]:uppercase [&_li]:mb-[7px]">
+      <div className="wrap grid grid-cols-[1.5fr_1fr_1.2fr_1.2fr] gap-x-12 gap-y-9 max-[860px]:grid-cols-2 max-sm:grid-cols-1">
         <div>
-          <div className="footer-logos">
+          <div className="mb-5 flex items-center gap-[22px] [&_img]:h-[46px] [&_img]:w-auto">
             <img src="/images/christ-logo-white.png" alt="CHRIST (Deemed to be University)" width={151} height={48} />
             <img src="/images/ieee-logo-white.png" alt="IEEE" width={86} height={48} />
           </div>
@@ -14,7 +14,7 @@ export default function Footer() {
             ICONICA 2027 is organised by the Centre for Artificial Intelligence and the Department of Computer Science,
             CHRIST (Deemed to be University), Bengaluru.
           </p>
-          <p>
+          <p className="mt-3">
             <a
               href="https://www.linkedin.com/company/centre-for-artificial-intelligence-cai-christ-deemed-to-be-university"
               target="_blank"
@@ -55,7 +55,7 @@ export default function Footer() {
             <li>Dr Helen: <a href="tel:+919845691317">+91 98456 91317</a></li>
             <li>Dr Naived Eapen: <a href="tel:+917902272267">+91 79022 72267</a></li>
           </ul>
-          <address>
+          <address className="mt-3 not-italic">
             CHRIST (Deemed to be University)
             <br />
             Dharmaram College Post, Hosur Road,
@@ -65,9 +65,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="wrap footer-base">
+      <div className="wrap">
+        <div className="mt-11 flex flex-wrap justify-between gap-x-6 gap-y-1.5 border-t border-white/15 pt-[18px] pb-[22px] font-mono text-[0.68rem] tracking-[0.06em] text-[#8f9cb6] uppercase">
         <p>© 2027 ICONICA. Centre for Artificial Intelligence, CHRIST (Deemed to be University).</p>
         <p>Excellence and Service</p>
+        </div>
       </div>
     </footer>
   );

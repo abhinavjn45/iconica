@@ -26,7 +26,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={cn(display.variable, text.variable, mono.variable)}>
       <body>
-        <a className="skip" href="#main">
+        <a
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-3 focus:z-50 focus:bg-deep focus:px-3.5 focus:py-2 focus:text-white"
+          href="#main"
+        >
           Skip to main content
         </a>
         <Header />

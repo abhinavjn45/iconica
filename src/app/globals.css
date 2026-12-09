@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./site.css" layer(components);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -8,6 +7,11 @@
 @theme inline {
     --font-heading: var(--font-display), Georgia, serif;
     --font-sans: var(--font-text), "Segoe UI", Arial, sans-serif;
+    --color-deep: #0e1d3a;
+    --color-brass: #8f6a14;
+    --color-gold: #d9b25a;
+    --color-mist: #c9d2e3;
+    --color-slate: #5d6d8e;
     --font-mono: var(--font-code), ui-monospace, Consolas, monospace;
     --color-ring: var(--ring);
     --color-input: var(--input);
@@ -61,11 +65,42 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-[17px] leading-[1.65] text-foreground max-sm:text-base;
+  }
+  /* A link with no classes is a link in running text. */
+  a:not([class]) {
+    @apply text-primary underline decoration-1 underline-offset-[3px] hover:text-accent-foreground;
+  }
+  [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* Page container: 1200px of content plus a fluid gutter. */
+@utility wrap {
+  width: 100%;
+  max-width: calc(1200px + 2 * clamp(18px, 4vw, 40px));
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* Small mono label used above headings and beside facts. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Vertical padding shared by every full-width band. */
+@utility band {
+  padding-block: clamp(40px, 4.6vw, 64px);
 }

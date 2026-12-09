@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title, btn } from "@/components/blocks";
+import { Note, Page, Title, btn, s } from "@/components/blocks";
 import { conference, importantDates } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -18,8 +18,8 @@ export default function ImportantDates() {
       path="/important-dates/"
       intro="Key milestones for paper submission, acceptance notifications and camera-ready preparation."
     >
-      <div className="table-wrap">
-        <table className="stack">
+      <div className={s.tableWrap}>
+        <table className={s.stack}>
           <thead>
             <tr>
               <th scope="col">Milestone</th>
@@ -31,7 +31,7 @@ export default function ImportantDates() {
             {importantDates.map((d) => (
               <tr key={d.event}>
                 <th scope="row">{d.event}</th>
-                <td className="date">{d.date}</td>
+                <td className={s.date}>{d.date}</td>
                 <td>{d.note}</td>
               </tr>
             ))}
@@ -48,7 +48,7 @@ export default function ImportantDates() {
       <p>
         Authors should read the Call for Papers and the Guidelines for Submission before preparing a manuscript.
       </p>
-      <p className="btns">
+      <p className={s.btns}>
         <Link className={btn.primary} href="/call-for-papers/">Call for Papers</Link>
         <Link className={btn.dark} href="/submission-guidelines/">Guidelines for Submission</Link>
         <a className={btn.line} href={`mailto:${conference.email}`}>Contact the conference team</a>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ext, Note, Page, Title } from "@/components/blocks";
+import { Ext, Note, Page, Title, s } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "Guidelines for Submission",
@@ -27,21 +27,21 @@ export default function SubmissionGuidelines() {
       </Note>
 
       <Title a="Initial" b="Submission" />
-      <ol className="numbered">
+      <ol className={s.steps}>
         <li>
-          <h3 className="sub">Prepare your paper</h3>
+          <h3 className={s.sub}>Prepare your paper</h3>
           <p>
             Prepare the manuscript in PDF or DOCX format, following the official IEEE conference template. Check the
             current call for papers for any specific page limit or topic requirements.
           </p>
-          <ul className="bullets">
+          <ul className={s.bullets}>
             <li><Ext href="https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn">IEEE conference template on Overleaf (LaTeX)</Ext></li>
             <li><Ext href="https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/conference-template-a4.docx">IEEE conference template for MS Word (A4)</Ext></li>
             <li><Ext href="https://www.ieee.org/conferences/publishing/templates">IEEE template instructions</Ext></li>
           </ul>
         </li>
         <li>
-          <h3 className="sub">Check the submission requirements</h3>
+          <h3 className={s.sub}>Check the submission requirements</h3>
           <p>
             Review the conference topics, important dates, manuscript requirements and submission instructions
             published for ICONICA 2027. Select the most relevant topic area when submitting.
@@ -52,7 +52,7 @@ export default function SubmissionGuidelines() {
           </p>
         </li>
         <li>
-          <h3 className="sub">Submit through the announced portal</h3>
+          <h3 className={s.sub}>Submit through the announced portal</h3>
           <p>
             Create or sign in to an account on the submission platform designated by the ICONICA 2027 organisers.
             Complete all requested author and paper details and upload the manuscript in the required format. The
@@ -60,7 +60,7 @@ export default function SubmissionGuidelines() {
           </p>
         </li>
         <li>
-          <h3 className="sub">Review before final submission</h3>
+          <h3 className={s.sub}>Review before final submission</h3>
           <p>
             Check the uploaded file to confirm that all pages render correctly, figures and tables are legible,
             references are complete, and the PDF has no conversion errors or unintended identifying information if
@@ -75,8 +75,8 @@ export default function SubmissionGuidelines() {
         For papers accepted for presentation and publication. Accepted authors should follow the decision letter and
         the official camera-ready instructions issued for ICONICA 2027.
       </p>
-      <h3 className="sub">Final revisions</h3>
-      <ul className="bullets">
+      <h3 className={s.sub}>Final revisions</h3>
+      <ul className={s.bullets}>
         <li>Review the acceptance decision and incorporate the reviewers’ comments.</li>
         <li>
           The previous edition specified a length of 4–6 pages, with approval from the Technical Programme Committee
@@ -88,8 +88,8 @@ export default function SubmissionGuidelines() {
         </li>
         <li>Check all author details, affiliations, figures, tables, citations and references.</li>
       </ul>
-      <h3 className="sub">Registration and final upload</h3>
-      <ul className="bullets">
+      <h3 className={s.sub}>Registration and final upload</h3>
+      <ul className={s.bullets}>
         <li>
           Complete author registration according to the conference’s registration policy. Registration may be required
           for inclusion in the proceedings.
@@ -107,7 +107,7 @@ export default function SubmissionGuidelines() {
       </Note>
 
       <Title a="Formatting" b="Checklist" />
-      <ul className="bullets">
+      <ul className={s.bullets}>
         <li>Use the official conference/IEEE template without altering required headers, footers or layout settings.</li>
         <li>Use clear, high-resolution figures and tables with captions.</li>
         <li>Check spelling, grammar, references and citation consistency.</li>
@@ -124,7 +124,7 @@ export default function SubmissionGuidelines() {
       <p>
         <Ext href="https://indianvisaonline.gov.in/">Official Indian Visa Portal</Ext>
       </p>
-      <p className="small">
+      <p className={s.small}>
         For updates, refer to this website and communications from the organising committee. Do not rely on links or
         requirements from previous editions unless they are confirmed for 2027.
       </p>

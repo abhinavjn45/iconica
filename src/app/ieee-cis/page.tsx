@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Page, Title, btn } from "@/components/blocks";
+import { Page, Title, btn, s } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "IEEE Computational Intelligence Society",
@@ -21,7 +21,7 @@ export default function IeeeCis() {
         biologically and linguistically motivated computational paradigms, including neural networks, connectionist
         systems, genetic algorithms and fuzzy logic.
       </p>
-      <p className="btns">
+      <p className={s.btns}>
         <a className={btn.dark} href="https://cis.ieee.org/" target="_blank" rel="noopener">Global CIS website</a>
         <a className={btn.line} href="https://cis-ieeebangalore-org.vercel.app/" target="_blank" rel="noopener">CIS Bangalore Chapter</a>
       </p>
@@ -40,7 +40,7 @@ export default function IeeeCis() {
       </p>
 
       <Title a="Technical" b="Focus Areas" />
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Neural networks</dt>
           <dd>Connectionist systems, deep learning and computational models inspired by biological neural architectures.</dd>
@@ -62,7 +62,7 @@ export default function IeeeCis() {
         exchange and professional development, including technical workshops and seminars and mentorship for students
         and researchers.
       </p>
-      <dl className="defs">
+      <dl className={s.defs}>
         <div>
           <dt>Summer and winter schools</dt>
           <dd>Intensive learning opportunities in computational intelligence and related areas, subject to the chapter’s published programme.</dd>
