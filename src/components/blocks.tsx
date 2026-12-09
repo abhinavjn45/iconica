@@ -17,7 +17,7 @@ import { conference, sectionNames, sections, type SectionKey } from "@/content/s
 import { abs, jsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const btnBase = "no-underline max-sm:flex-1";
+const btnBase = "no-underline max-sm:grow";
 /** Button looks for links, from the shadcn button variants. Use as `className={btn.primary}`. */
 export const btn = {
   /** Gold: the main action. */
@@ -39,7 +39,7 @@ export const title = {
 
 /** A text link with a gold underline and an arrow, for "read more" links. */
 export const more =
-  "inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] font-semibold text-primary no-underline hover:text-deep [&_svg]:size-3.5";
+  "inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] font-semibold text-primary no-underline transition-colors hover:border-deep hover:text-deep [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1";
 
 /**
  * Looks for plain content markup, so that pages can stay simple HTML:
@@ -53,7 +53,7 @@ export const s = {
   bullets: "list-[square] space-y-1.5 pl-[1.15em] marker:text-primary [&>li]:pl-1",
   /** Numbered steps, each in its own card. */
   steps:
-    "space-y-3 [counter-reset:n] [&>li]:relative [&>li]:rounded-xl [&>li]:border [&>li]:bg-card [&>li]:py-5 [&>li]:pr-6 [&>li]:pl-[4.25rem] [&>li]:shadow-none [&>li]:[counter-increment:n] [&>li]:before:absolute [&>li]:before:top-[18px] [&>li]:before:left-5 [&>li]:before:grid [&>li]:before:size-8 [&>li]:before:place-items-center [&>li]:before:rounded-full [&>li]:before:bg-deep [&>li]:before:font-mono [&>li]:before:text-[0.76rem] [&>li]:before:font-medium [&>li]:before:text-white [&>li]:before:content-[counter(n,decimal-leading-zero)] [&>li>*+*]:mt-[0.6em] max-sm:[&>li]:pr-4 max-sm:[&>li]:pl-[3.75rem] max-sm:[&>li]:before:left-4",
+    "space-y-3 [counter-reset:n] [&>li]:relative [&>li]:rounded-xl [&>li]:border [&>li]:bg-card [&>li]:py-5 [&>li]:pr-6 [&>li]:pl-[4.25rem] [&>li]:shadow-none [&>li]:transition-[transform,box-shadow,border-color] [&>li]:duration-300 hover:[&>li]:border-primary/30 [&>li]:hover:-translate-y-0.5 [&>li]:hover:shadow-[0_14px_28px_-20px_rgba(8,19,48,0.4)] [&>li]:[counter-increment:n] [&>li]:before:absolute [&>li]:before:top-[18px] [&>li]:before:left-5 [&>li]:before:grid [&>li]:before:size-8 [&>li]:before:place-items-center [&>li]:before:rounded-full [&>li]:before:bg-deep [&>li]:before:font-mono [&>li]:before:text-[0.76rem] [&>li]:before:font-medium [&>li]:before:text-white [&>li]:before:content-[counter(n,decimal-leading-zero)] [&>li>*+*]:mt-[0.6em] max-sm:[&>li]:pr-4 max-sm:[&>li]:pl-[3.75rem] max-sm:[&>li]:before:left-4",
   /** The research tracks as a numbered two-column list. */
   tracks:
     "grid max-w-none! grid-cols-2 gap-x-12 [counter-reset:t] max-sm:grid-cols-1 [&>li]:flex [&>li]:items-baseline [&>li]:gap-4 [&>li]:border-b [&>li]:py-3 [&>li]:font-medium [&>li]:[counter-increment:t] [&>li]:before:shrink-0 [&>li]:before:font-mono [&>li]:before:text-[0.72rem] [&>li]:before:tracking-[0.08em] [&>li]:before:text-primary [&>li]:before:content-['T'_counter(t,decimal-leading-zero)]",
@@ -62,7 +62,7 @@ export const s = {
   date: "font-semibold whitespace-nowrap text-primary",
   tba: "text-muted-foreground italic",
   photos: "grid max-w-none! grid-cols-3 gap-5 max-sm:grid-cols-1",
-  photo: "[&_figcaption]:pt-2 [&_figcaption]:text-[0.86rem] [&_figcaption]:leading-normal [&_figcaption]:text-muted-foreground [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:rounded-xl [&_img]:object-cover",
+  photo: "[&_figcaption]:pt-2 [&_figcaption]:text-[0.86rem] [&_figcaption]:leading-normal [&_figcaption]:text-muted-foreground [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:rounded-xl [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-500 hover:[&_img]:scale-[1.03]",
 };
 
 /** Section heading. `a` and `b` are joined; they are separate only so that callers can keep natural phrasing. */
@@ -166,10 +166,12 @@ export function Page({
         })}
       />
       {/* Banner: the campus photograph under a navy tint, with the page title. */}
-      <div className="relative border-b-[3px] border-amber bg-deep bg-[url(/images/campus.jpg)] bg-cover bg-[position:center_40%] text-white">
+      <div className="relative overflow-hidden border-b-[3px] border-amber bg-deep text-white">
+        <div className="kenburns absolute inset-0 bg-[url(/images/campus.jpg)] bg-cover bg-[position:center_40%]" aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.94),rgba(8,19,48,0.8)_50%,rgba(8,19,48,0.55))]" aria-hidden="true" />
-        <div className="wrap relative py-[clamp(36px,5vw,64px)]">
-          <Breadcrumb className="mb-5">
+        {/* The key makes the entrance play again on each page. */}
+        <div key={path} className="wrap relative py-[clamp(36px,5vw,64px)]">
+          <Breadcrumb className="rise mb-5">
             <BreadcrumbList className="text-[0.8rem] text-white/65">
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
@@ -184,9 +186,11 @@ export function Page({
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <Eyebrow light>{sectionNames[section]}</Eyebrow>
-          <h1 className={title.h1}>{heading}</h1>
-          {intro ? <p className="mt-4 max-w-[44em] text-[1.05rem] text-white/80">{intro}</p> : null}
+          <Eyebrow light className="rise [--d:80ms]">
+            {sectionNames[section]}
+          </Eyebrow>
+          <h1 className={cn(title.h1, "rise [--d:160ms]")}>{heading}</h1>
+          {intro ? <p className="rise mt-4 max-w-[44em] text-[1.05rem] text-white/80 [--d:260ms]">{intro}</p> : null}
         </div>
       </div>
       {/* The other pages of this section. */}
@@ -213,9 +217,11 @@ export function Page({
           !wide && "grid items-start gap-x-[clamp(32px,6vw,96px)] gap-y-12 min-[1001px]:grid-cols-[minmax(0,1fr)_270px]",
         )}
       >
-        <div className={flow}>{children}</div>
+        <div key={path} className={cn(flow, "rise [--d:320ms]")}>
+          {children}
+        </div>
         {wide ? null : (
-          <aside className="sticky top-[76px] max-[1000px]:static print:hidden" aria-label="Conference details">
+          <aside className="rise sticky top-[76px] [--d:420ms] max-[1000px]:static print:hidden" aria-label="Conference details">
             <Card className="gap-0 border-t-[3px] border-t-navy py-2 shadow-none">
               <CardContent>
                 <dl className="divide-y">

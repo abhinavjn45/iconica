@@ -3,6 +3,7 @@ import { Inter, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
 import { siteUrl } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription, siteName } from "@/lib/seo";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
+        <ScrollProgress />
         <Header />
         <main id="main">{children}</main>
         <Footer />

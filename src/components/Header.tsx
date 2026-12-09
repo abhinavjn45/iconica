@@ -111,7 +111,7 @@ export default function Header() {
               alt="CHRIST (Deemed to be University)"
               width={202}
               height={64}
-              className="h-16 w-auto max-[1023px]:h-10"
+              className="h-16 w-auto transition-transform duration-300 hover:scale-[1.03] max-[1023px]:h-10"
             />
           </a>
           <Link href="/" className="flex flex-col items-center text-foreground no-underline max-[1023px]:mr-auto max-[1023px]:items-start max-[1023px]:border-l max-[1023px]:pl-3" aria-label="ICONICA 2027 home">

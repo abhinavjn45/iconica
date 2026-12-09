@@ -28,7 +28,9 @@ export default function Countdown() {
       {parts.map(([label, value]) => (
         <div key={label} className="flex-1 text-center">
           <b className="block font-heading text-[clamp(1.6rem,2.6vw,2.1rem)] leading-none font-medium tabular-nums">
-            {value === null ? "–" : String(value).padStart(2, "0")}
+            <span key={value ?? "none"} className="tick">
+              {value === null ? "–" : String(value).padStart(2, "0")}
+            </span>
           </b>
           <span className="mt-2.5 block text-[0.68rem] font-semibold tracking-[0.14em] text-white/60 uppercase">{label}</span>
         </div>

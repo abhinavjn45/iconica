@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { importantDates } from "@/content/site";
@@ -18,12 +19,16 @@ export default function KeyDates() {
         const main = d.event === "Conference";
         const past = now !== null && next !== -1 && i < next;
         return (
-          <li
+          <motion.li
             key={d.iso}
+            data-reveal
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: past ? 0.55 : 1, x: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{ duration: 0.6, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "grid grid-cols-[minmax(0,15.5rem)_1.25rem_minmax(0,1fr)] items-center border-b border-white/10 px-4 py-3.5 max-sm:grid-cols-[1.25rem_minmax(0,1fr)] max-sm:px-2",
-              main && "border-gold bg-gold text-deep",
-              past && "opacity-55",
+              main && "rounded-lg border-gold bg-gold text-deep",
             )}
           >
             <time dateTime={d.iso} className="font-heading text-[clamp(1.2rem,2vw,1.5rem)] leading-tight tracking-[-0.008em] max-sm:col-start-2">
@@ -40,7 +45,7 @@ export default function KeyDates() {
                 <Badge className="h-auto bg-gold px-2.5 py-0.5 text-[0.62rem] font-bold tracking-[0.12em] text-deep">Next</Badge>
               ) : null}
             </span>
-          </li>
+          </motion.li>
         );
       })}
     </ol>

@@ -1,4 +1,5 @@
 import Portrait from "@/components/Portrait";
+import Reveal from "@/components/Reveal";
 import type { ReactNode } from "react";
 import { Page } from "@/components/blocks";
 import { committees, type Person } from "@/content/committee";
@@ -27,8 +28,10 @@ const roleHeadings: Record<string, string> = {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10! first:mt-0!">
-      <h2 className="border-b pb-2.5 eyebrow text-brass">{title}</h2>
-      <ul className="mt-5 grid grid-cols-3 gap-x-7 gap-y-4 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">{children}</ul>
+      <Reveal>
+        <h2 className="border-b pb-2.5 eyebrow text-brass">{title}</h2>
+        <ul className="mt-5 grid grid-cols-3 gap-x-7 gap-y-4 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1 [&>li]:transition-transform [&>li]:duration-300 [&>li]:hover:translate-x-1">{children}</ul>
+      </Reveal>
     </section>
   );
 }

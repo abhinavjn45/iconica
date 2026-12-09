@@ -44,19 +44,19 @@ export default function Portrait({ person, detail, size = "md" }: { person: Pers
   const line = detail ?? person.org;
   return (
     <li className="flex items-center gap-3.5">
-      <Avatar className={cn("overflow-hidden rounded-md after:rounded-md", size === "md" ? "size-14" : "size-11")}>
+      <Avatar className={cn("overflow-hidden rounded-lg after:rounded-lg", size === "md" ? "size-14" : "size-11")}>
         {person.image && !failed ? (
           // The name is printed beside the photograph, so the image itself is decorative.
           <AvatarImage
             src={person.image}
             alt=""
             loading="lazy"
-            className="rounded-md object-cover object-[50%_20%]"
+            className="rounded-lg object-cover object-[50%_20%]"
             style={framing(person.image)}
             onError={() => setFailed(true)}
           />
         ) : null}
-        <AvatarFallback className="rounded-md bg-accent font-heading text-base text-primary">{initials(person.name)}</AvatarFallback>
+        <AvatarFallback className="rounded-lg bg-accent font-heading text-base text-primary">{initials(person.name)}</AvatarFallback>
       </Avatar>
       <div className="min-w-0">
         <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>

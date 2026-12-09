@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { btn, Eyebrow, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
+import CountUp from "@/components/CountUp";
 import KeyDates from "@/components/KeyDates";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
@@ -80,12 +81,12 @@ function RuleHead({ children, note }: { children: ReactNode; note?: string }) {
   );
 }
 
-const card = "rounded-none shadow-none ring-0 border";
+const card = "rounded-xl shadow-none ring-0 border";
 
 /** A card with a navy top edge: label, heading, text, and its actions in the footer. */
 function Panel({ eyebrow, heading, children, actions }: { eyebrow: string; heading: string; children: ReactNode; actions: ReactNode }) {
   return (
-    <Card className={cn(card, "gap-0 border-0 border-t-[3px] border-navy py-[clamp(24px,3vw,40px)] text-base [--card-spacing:clamp(24px,3vw,40px)]")}>
+    <Card className={cn(card, "lift gap-0 border-0 border-t-[3px] border-navy py-[clamp(24px,3vw,40px)] text-base [--card-spacing:clamp(24px,3vw,40px)]")}>
       <CardHeader className="gap-0">
         <Eyebrow>{eyebrow}</Eyebrow>
         <CardTitle className={title.h3}>
@@ -108,19 +109,22 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(eventData)} />
 
       {/* Banner: the campus photograph under a navy tint. */}
-      <section className="relative border-b-[3px] border-amber bg-deep bg-[url(/images/campus.jpg)] bg-cover bg-[position:center_45%] text-white">
+      <section className="relative overflow-hidden border-b-[3px] border-amber bg-deep text-white">
+        <div className="kenburns absolute inset-0 bg-[url(/images/campus.jpg)] bg-cover bg-[position:center_45%]" aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.92),rgba(8,19,48,0.72)_45%,rgba(8,19,48,0.4))] max-md:bg-none max-md:bg-deep/80" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-10 pt-[clamp(56px,9vw,150px)] pb-[clamp(110px,13vw,190px)] min-[1001px]:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <Eyebrow light>{conference.edition.replace(/ on$/, "")}</Eyebrow>
-            <h1 className="max-w-[12.5em] font-heading text-[clamp(2.5rem,6vw,5.1rem)] leading-[0.98] font-normal tracking-[-0.03em] text-balance">
+            <Eyebrow light className="rise">
+              {conference.edition.replace(/ on$/, "")}
+            </Eyebrow>
+            <h1 className="rise max-w-[12.5em] [--d:120ms] font-heading text-[clamp(2.5rem,6vw,5.1rem)] leading-[0.98] font-normal tracking-[-0.03em] text-balance">
               Next-Gen Intelligent Computing and Applications
             </h1>
-            <p className="mt-6 max-w-[38em] text-[1.02rem] text-white/80">
+            <p className="rise mt-6 max-w-[38em] text-[1.02rem] text-white/80 [--d:260ms]">
               Organised by the Department of Computer Science and the Centre for Artificial Intelligence. Technically
               co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society.
             </p>
-            <div className={cn(s.btns, "mt-9")}>
+            <div className={cn(s.btns, "rise mt-9 [--d:380ms]")}>
               <Link className={cn(btn.primary, "h-12 px-7 text-[0.94rem]")} href="/call-for-papers/">
                 Submit Paper <ArrowRight aria-hidden="true" />
               </Link>
@@ -130,7 +134,7 @@ export default function Home() {
             </div>
           </div>
           {/* The conference name set as a wordmark. */}
-          <p className="flex flex-col items-center max-[1000px]:hidden" aria-hidden="true">
+          <p className="rise flex flex-col items-center [--d:520ms] max-[1000px]:hidden" aria-hidden="true">
             <span className="font-heading text-[clamp(3.4rem,5.6vw,5.4rem)] leading-none tracking-[0.12em]">ICONICA</span>
             <span className="mt-3 flex w-full items-center gap-4 text-[1.9rem] leading-none font-light tracking-[0.3em] text-gold before:h-px before:flex-1 before:bg-white/60 after:h-px after:flex-1 after:bg-white/60">
               2027
@@ -141,8 +145,8 @@ export default function Home() {
       </section>
 
       {/* Facts bar: sits across the bottom edge of the banner. */}
-      <div className="wrap relative z-10 -mt-[58px] max-md:-mt-12">
-        <Card className="block gap-0 rounded-lg p-0 shadow-[0_24px_48px_-28px_rgba(8,19,48,0.45)] ring-0">
+      <div className="rise wrap relative z-10 -mt-[58px] [--d:640ms] max-md:-mt-12">
+        <Card className="block gap-0 rounded-xl p-0 shadow-[0_24px_48px_-28px_rgba(8,19,48,0.45)] ring-0">
           <dl className="grid grid-cols-[1fr_1.1fr_1.5fr_1.3fr] gap-px bg-border text-base max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
           <Fact icon={<CalendarDays aria-hidden="true" />} name="Date">
             {conference.dates}
@@ -180,13 +184,13 @@ export default function Home() {
             </p>
           </Reveal>
           {hasLastEdition ? (
-            <Reveal delay={0.1}>
-              <figure>
+            <Reveal delay={0.1} from="right">
+              <figure className="overflow-hidden rounded-xl">
                 <img
                   src={lastEdition}
                   alt="ICONICA 2026, the previous edition of the conference"
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-md border-b-[3px] border-amber object-cover"
+                  className="aspect-[4/3] w-full rounded-xl border-b-[3px] border-amber object-cover transition-transform duration-700 hover:scale-[1.02]"
                 />
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.82rem] text-muted-foreground">
                   <span>
@@ -201,7 +205,7 @@ export default function Home() {
           ) : null}
           </div>
 
-          <Reveal className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal from="left" className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>
               <Eyebrow>At a glance</Eyebrow>
               <dl className="grid grid-cols-2 gap-6">
@@ -214,7 +218,9 @@ export default function Home() {
                       <span className="block text-[0.9rem] font-semibold">{name}</span>
                       <span className="block text-[0.8rem] text-muted-foreground">{note}</span>
                     </dt>
-                    <dd className="mb-3 font-heading text-[clamp(3rem,5vw,4.2rem)] leading-none tracking-[-0.02em]">{n}</dd>
+                    <dd className="mb-3 font-heading text-[clamp(3rem,5vw,4.2rem)] leading-none tracking-[-0.02em]">
+                      <CountUp to={Number(n)} />
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -252,7 +258,7 @@ export default function Home() {
                 { name: "With", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
               ].map((p) => (
                 <li key={p.name}>
-                  <Card className={cn(card, "gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
+                  <Card className={cn(card, "lift gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
                     <CardHeader>
                       <CardDescription className={label}>{p.name}</CardDescription>
                     </CardHeader>
@@ -278,7 +284,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
             {chairs.map((p) => (
-              <Card key={p.name} className={cn(card, "py-5 text-base [--card-spacing:--spacing(5)]")}>
+              <Card key={p.name} className={cn(card, "lift py-5 text-base [--card-spacing:--spacing(5)]")}>
                 <CardContent>
                   <ul>
                     <Portrait person={p} detail={[p.role, p.org].filter(Boolean).join(" · ")} />
@@ -317,13 +323,13 @@ export default function Home() {
           <ol className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
             {tracks.map((t, i) => (
               <li key={t} className="flex">
-                <Reveal delay={(i % 4) * 0.06} className="flex w-full">
-                <Card className={cn(card, "w-full gap-4 py-[clamp(20px,2.2vw,28px)] text-base transition-colors [--card-spacing:clamp(20px,2.2vw,28px)] hover:border-primary/40 hover:bg-accent/50")}>
+                <Reveal delay={(i % 4) * 0.08} from="zoom" className="flex w-full">
+                <Card className={cn(card, "w-full gap-4 py-[clamp(20px,2.2vw,28px)] text-base lift [--card-spacing:clamp(20px,2.2vw,28px)] hover:border-primary/40 hover:bg-accent/50 [&_[aria-hidden]]:transition-colors [&_[aria-hidden]]:duration-300 hover:[&_[aria-hidden]]:text-amber")}>
                   <CardHeader className="gap-4">
                     <span className="font-heading text-[2.75rem] leading-none tracking-[-0.02em] text-[#b9cceb]" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <Badge variant="outline" className="h-auto rounded-[3px] border-amber/40 px-2 py-0.5 text-[0.66rem] font-bold tracking-[0.14em] text-brass uppercase">
+                    <Badge variant="outline" className="h-auto rounded-md border-amber/40 px-2 py-0.5 text-[0.66rem] font-bold tracking-[0.14em] text-brass uppercase">
                       Track {i + 1}
                     </Badge>
                   </CardHeader>
