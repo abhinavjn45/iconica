@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   },
   description:
     "ICONICA 2027, the Second International Conference on Next-Gen Intelligent Computing and Applications. 25–26 November 2027, CHRIST (Deemed to be University), Bengaluru, India.",
-  icons: { icon: "/images/christ-crest.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#0b1f3a" };
