@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -45,7 +46,6 @@ const updates = [
   <><b>Acceptance notified</b> 6 September 2027.</>,
 ];
 
-const cta = "h-10 rounded-[4px] bg-gold px-5 text-[0.875rem] font-semibold text-deep no-underline hover:bg-amber";
 // A gold underline that marks the current page in the desktop navigation.
 const navItem =
   "relative h-[52px] rounded-none bg-transparent px-3.5 text-[0.875rem] font-medium text-foreground/75 no-underline after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amber after:transition-transform hover:bg-transparent hover:text-foreground hover:after:scale-x-100 focus:bg-transparent data-[state=open]:bg-transparent data-open:bg-transparent data-popup-open:bg-transparent";
@@ -71,10 +71,10 @@ export default function Header() {
       {bar ? (
         <div className="bg-deep text-[0.78rem] text-white print:hidden">
           <div className="wrap flex h-9 items-center gap-4">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/35 bg-amber/20 px-2.5 py-[3px] text-[0.62rem] font-bold tracking-[0.08em] text-gold uppercase">
+            <Badge variant="outline" className="h-auto shrink-0 gap-1.5 border-gold/35 bg-amber/20 px-2.5 py-[3px] text-[0.62rem] font-bold tracking-[0.08em] text-gold uppercase">
               <span className="size-1.5 animate-pulse rounded-full bg-gold" aria-hidden="true" />
               Updates
-            </span>
+            </Badge>
             <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_24px,#000_calc(100%-24px),transparent)]">
               {/* The list is written twice so that the loop has no gap; the copy is hidden from screen readers. */}
               <div className="ticker flex w-max whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:w-auto">
@@ -89,14 +89,15 @@ export default function Header() {
                 ))}
               </div>
             </div>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon-xs"
               onClick={() => setBar(false)}
-              className="grid size-6 shrink-0 place-items-center rounded-full text-white/70 hover:bg-white/15 hover:text-white"
+              className="shrink-0 rounded-full text-white/70 hover:bg-white/15 hover:text-white"
               aria-label="Close the updates bar"
             >
-              <X className="size-3.5" aria-hidden="true" />
-            </button>
+              <X aria-hidden="true" />
+            </Button>
           </div>
         </div>
       ) : null}
@@ -127,7 +128,7 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-2 min-[1024px]:hidden">
-            <Button asChild className={cn(cta, "h-9 px-3.5 max-[520px]:hidden")}>
+            <Button asChild variant="gold" size="cta" className="h-9 px-3.5 no-underline max-[520px]:hidden">
               <Link href="/call-for-papers/">Submit Paper</Link>
             </Button>
             <Sheet open={sheet} onOpenChange={setSheet}>
@@ -179,7 +180,7 @@ export default function Header() {
                   </Accordion>
                 </nav>
                 <div className="mt-auto border-t p-4">
-                  <Button asChild className={cn(cta, "h-11 w-full text-base")}>
+                  <Button asChild variant="gold" size="cta" className="w-full text-base no-underline">
                     <Link href="/call-for-papers/">
                       Submit Paper <ArrowRight aria-hidden="true" />
                     </Link>
@@ -235,7 +236,7 @@ export default function Header() {
               )}
             </NavigationMenuList>
           </NavigationMenu>
-          <Button asChild className={cn(cta, "justify-self-end")}>
+          <Button asChild variant="gold" size="cta" className="h-10 justify-self-end no-underline">
             <Link href="/call-for-papers/">
               Submit Paper <ArrowRight aria-hidden="true" />
             </Link>

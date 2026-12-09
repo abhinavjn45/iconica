@@ -5,6 +5,8 @@ import { btn, Eyebrow, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
 import KeyDates from "@/components/KeyDates";
 import Portrait from "@/components/Portrait";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
 import { conference, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
@@ -66,14 +68,21 @@ function RuleHead({ children, note }: { children: ReactNode; note?: string }) {
   );
 }
 
-/** A white panel with a navy top edge. */
-function Panel({ eyebrow, heading, children }: { eyebrow: string; heading: string; children: ReactNode }) {
+const card = "rounded-none shadow-none ring-0 border";
+
+/** A card with a navy top edge: label, heading, text, and its actions in the footer. */
+function Panel({ eyebrow, heading, children, actions }: { eyebrow: string; heading: string; children: ReactNode; actions: ReactNode }) {
   return (
-    <div className="flex flex-col border-t-[3px] border-navy bg-white p-[clamp(24px,3vw,40px)]">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className={title.h3}>{heading}</h2>
-      {children}
-    </div>
+    <Card className={cn(card, "gap-0 border-0 border-t-[3px] border-navy py-[clamp(24px,3vw,40px)] text-base [--card-spacing:clamp(24px,3vw,40px)]")}>
+      <CardHeader className="gap-0">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <CardTitle className={title.h3}>
+          <h2>{heading}</h2>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex-1">{children}</CardContent>
+      <CardFooter className="flex-wrap gap-x-6 gap-y-3 border-0 bg-transparent px-(--card-spacing) pt-7 pb-(--card-spacing)">{actions}</CardFooter>
+    </Card>
   );
 }
 
@@ -121,7 +130,8 @@ export default function Home() {
 
       {/* Facts bar: sits across the bottom edge of the banner. */}
       <div className="wrap relative z-10 -mt-[58px] max-md:-mt-12">
-        <dl className="grid grid-cols-[1fr_1.15fr_1.15fr_1.4fr] gap-px overflow-hidden rounded-lg bg-border shadow-[0_24px_48px_-28px_rgba(8,19,48,0.45)] max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
+        <Card className="block gap-0 rounded-lg p-0 shadow-[0_24px_48px_-28px_rgba(8,19,48,0.45)] ring-0">
+          <dl className="grid grid-cols-[1fr_1.15fr_1.15fr_1.4fr] gap-px bg-border text-base max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
           <Fact icon={<CalendarDays aria-hidden="true" />} name="Date">
             {conference.dates}
           </Fact>
@@ -132,7 +142,8 @@ export default function Home() {
             Centre for Artificial Intelligence
           </Fact>
           <Countdown />
-        </dl>
+          </dl>
+        </Card>
       </div>
 
       <section className="band">
@@ -206,9 +217,15 @@ export default function Home() {
                 { name: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107 },
                 { name: "With", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120 },
               ].map((p) => (
-                <li key={p.name} className="grid place-items-center gap-4 border bg-white px-6 pt-5 pb-7">
-                  <span className={cn(label, "justify-self-start")}>{p.name}</span>
-                  <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
+                <li key={p.name}>
+                  <Card className={cn(card, "gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
+                    <CardHeader>
+                      <CardDescription className={label}>{p.name}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="grid place-items-center">
+                      <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
+                    </CardContent>
+                  </Card>
                 </li>
               ))}
             </ul>
@@ -224,11 +241,17 @@ export default function Home() {
               Full organising committee <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <ul className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1 [&>li]:border [&>li]:bg-white [&>li]:p-5">
+          <div className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
             {chairs.map((p) => (
-              <Portrait key={p.name} person={p} detail={`${p.role} · ${p.org}`} />
+              <Card key={p.name} className={cn(card, "py-5 text-base [--card-spacing:--spacing(5)]")}>
+                <CardContent>
+                  <ul>
+                    <Portrait person={p} detail={`${p.role} · ${p.org}`} />
+                  </ul>
+                </CardContent>
+              </Card>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -258,12 +281,20 @@ export default function Home() {
           </div>
           <ol className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
             {tracks.map((t, i) => (
-              <li key={t} className="border bg-white p-[clamp(20px,2.2vw,28px)] transition-colors hover:border-primary/40 hover:bg-accent/50">
-                <span className="mb-4 block font-heading text-[2.75rem] leading-none tracking-[-0.02em] text-[#b9cceb]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="block text-[0.72rem] font-bold tracking-[0.14em] text-brass uppercase">Track {i + 1}</span>
-                <span className="mt-1.5 block font-heading text-[1.15rem] leading-snug font-medium text-balance">{t}</span>
+              <li key={t} className="flex">
+                <Card className={cn(card, "w-full gap-4 py-[clamp(20px,2.2vw,28px)] text-base transition-colors [--card-spacing:clamp(20px,2.2vw,28px)] hover:border-primary/40 hover:bg-accent/50")}>
+                  <CardHeader className="gap-4">
+                    <span className="font-heading text-[2.75rem] leading-none tracking-[-0.02em] text-[#b9cceb]" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Badge variant="outline" className="h-auto rounded-[3px] border-amber/40 px-2 py-0.5 text-[0.66rem] font-bold tracking-[0.14em] text-brass uppercase">
+                      Track {i + 1}
+                    </Badge>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="font-heading text-[1.15rem] leading-snug font-medium text-balance">{t}</p>
+                  </CardContent>
+                </Card>
               </li>
             ))}
           </ol>
@@ -272,7 +303,15 @@ export default function Home() {
 
       <section className="band bg-paper">
         <div className="wrap grid grid-cols-3 gap-4 max-[1000px]:grid-cols-1">
-          <Panel eyebrow="Call for papers" heading="Submit your research">
+          <Panel eyebrow="Call for papers" heading="Submit your research"
+            actions={
+              <>
+              <Link className={btn.dark} href="/call-for-papers/">
+                Call for Papers <ArrowRight aria-hidden="true" />
+              </Link>
+            </>
+            }
+          >
             <p className="mt-3 text-[0.92rem] text-muted-foreground">
               Original, unpublished and high-quality research contributions in intelligent computing are invited.
             </p>
@@ -281,13 +320,19 @@ export default function Home() {
               <li><Check aria-hidden="true" /> Official IEEE conference template</li>
               <li><Check aria-hidden="true" /> Peer-reviewed technical sessions</li>
             </ul>
-            <div className={cn(s.btns, "mt-auto pt-7")}>
-              <Link className={btn.dark} href="/call-for-papers/">
-                Call for Papers <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
           </Panel>
-          <Panel eyebrow="Venue and travel" heading="CHRIST (Deemed to be University), Bengaluru">
+          <Panel eyebrow="Venue and travel" heading="CHRIST (Deemed to be University), Bengaluru"
+            actions={
+              <>
+              <Link className={more} href="/venue/">
+                Venue and travel <ArrowRight aria-hidden="true" />
+              </Link>
+              <a className={more} href={conference.directions} target="_blank" rel="noopener">
+                <Navigation aria-hidden="true" /> Open directions
+              </a>
+            </>
+            }
+          >
             <p className="mt-3 text-[0.92rem] text-muted-foreground">
               Established in 1969 and administered by the Carmelites of Mary Immaculate (CMI). Bengaluru is served by
               Kempegowda International Airport (BLR) and by rail and inter-city bus.
@@ -296,28 +341,23 @@ export default function Home() {
               <MapPin className="mt-1 size-3.5 shrink-0 text-amber" aria-hidden="true" />
               Dharmaram College Post, Hosur Road, Bengaluru – 560029, Karnataka, India
             </address>
-            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
-              <Link className={more} href="/venue/">
-                Venue and travel <ArrowRight aria-hidden="true" />
-              </Link>
-              <a className={more} href={conference.directions} target="_blank" rel="noopener">
-                <Navigation aria-hidden="true" /> Open directions
-              </a>
-            </div>
           </Panel>
-          <Panel eyebrow="Call for sponsors" heading="Partner with ICONICA 2027">
-            <p className="mt-3 text-[0.92rem] text-muted-foreground">
-              Companies, technology providers, research organisations, publishers and public-sector institutions are
-              invited to explore sponsorship and partnership opportunities.
-            </p>
-            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+          <Panel eyebrow="Call for sponsors" heading="Partner with ICONICA 2027"
+            actions={
+              <>
               <Link className={more} href="/sponsors/">
                 Sponsorship categories <ArrowRight aria-hidden="true" />
               </Link>
               <a className={more} href={`mailto:${conference.email}`}>
                 {conference.email}
               </a>
-            </div>
+            </>
+            }
+          >
+            <p className="mt-3 text-[0.92rem] text-muted-foreground">
+              Companies, technology providers, research organisations, publishers and public-sector institutions are
+              invited to explore sponsorship and partnership opportunities.
+            </p>
           </Panel>
         </div>
       </section>

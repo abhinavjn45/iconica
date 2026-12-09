@@ -18,6 +18,11 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Site variants: gold is the main action, navy the second, light is an outline for dark backgrounds.
+        gold: "bg-gold font-semibold text-deep hover:bg-amber",
+        navy: "bg-navy font-semibold text-white hover:bg-deep",
+        line: "border-primary/25 bg-card font-semibold text-primary hover:bg-accent",
+        light: "border-white/45 bg-transparent font-semibold text-white hover:bg-white hover:text-deep",
       },
       size: {
         default:
@@ -31,6 +36,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        // Site size for calls to action.
+        cta: "h-11 gap-2 rounded-[4px] px-5 text-[0.875rem]",
       },
     },
     defaultVariants: {

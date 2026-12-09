@@ -1,4 +1,4 @@
-import { Ext, Note, Page, Title, s } from "@/components/blocks";
+import { DataTable, Ext, Note, Page, s, Title } from "@/components/blocks";
 import { conference } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -37,26 +37,10 @@ export default function Registration() {
       </Note>
 
       <Title a="Registration" b="Fee Structure" />
-      <div className={s.tableWrap}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Registration category</th>
-              <th scope="col">Indian delegates (INR)</th>
-              <th scope="col">International delegates (USD)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {categories.map((c) => (
-              <tr key={c}>
-                <th scope="row">{c}</th>
-                <td className={s.tba}>To be announced</td>
-                <td className={s.tba}>To be announced</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
+        rows={categories.map((c) => ({ key: c, cells: [c, "To be announced", "To be announced"], className: ["", s.tba, s.tba] }))}
+      />
       <p className={s.small}>
         The final schedule will specify Indian and international delegate fees, early-bird and regular deadlines, and
         any author-specific conditions. Any GST or other taxes, additional-page charges, membership eligibility

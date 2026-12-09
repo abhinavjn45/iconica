@@ -1,4 +1,4 @@
-import { Note, Page, Title, btn, s } from "@/components/blocks";
+import { btn, DataTable, Note, Page, s, Title } from "@/components/blocks";
 import { conference } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -40,24 +40,17 @@ export default function Sponsors() {
         Organisations may enquire about one or more of the following engagement opportunities. Specific benefits and
         packages will be shared by the organising committee.
       </p>
-      <div className={s.tableWrap}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Category</th>
-              <th scope="col">Scope</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Corporate partners</th><td>Build strategic connections around intelligent computing, applied research, emerging technology and industry–academia collaboration.</td></tr>
-            <tr><th scope="row">Technology and exhibition partners</th><td>Present products, platforms, tools and technology demonstrations to conference participants and invited guests.</td></tr>
-            <tr><th scope="row">Government and CSR partners</th><td>Support initiatives that encourage research, digital capability, technology awareness and wider community impact.</td></tr>
-            <tr><th scope="row">Publication partners</th><td>Explore appropriate collaborations with academic publishers, journals and research dissemination organisations.</td></tr>
-            <tr><th scope="row">Branding and session sponsors</th><td>Enquire about visibility opportunities associated with selected sessions, conference materials or approved event activities.</td></tr>
-            <tr><th scope="row">Hospitality and event partners</th><td>Support delegate experience through suitable travel, accommodation, event logistics or hospitality-related services.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        head={["Category", "Scope"]}
+        rows={[
+          ["Corporate partners", "Build strategic connections around intelligent computing, applied research, emerging technology and industry–academia collaboration."],
+          ["Technology and exhibition partners", "Present products, platforms, tools and technology demonstrations to conference participants and invited guests."],
+          ["Government and CSR partners", "Support initiatives that encourage research, digital capability, technology awareness and wider community impact."],
+          ["Publication partners", "Explore appropriate collaborations with academic publishers, journals and research dissemination organisations."],
+          ["Branding and session sponsors", "Enquire about visibility opportunities associated with selected sessions, conference materials or approved event activities."],
+          ["Hospitality and event partners", "Support delegate experience through suitable travel, accommodation, event logistics or hospitality-related services."],
+        ].map(([name, text]) => ({ key: name, cells: [name, text] }))}
+      />
       <Note>
         Sponsorship categories describe possible collaboration routes, not confirmed sponsorship packages.
         Deliverables, branding placements, eligibility and any financial commitments will be set out in the official

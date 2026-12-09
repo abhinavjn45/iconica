@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Note, Page, Title, btn, s } from "@/components/blocks";
+import { btn, DataTable, Note, Page, s, Title } from "@/components/blocks";
 import { conference, importantDates } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,26 +19,10 @@ export default function ImportantDates() {
       path="/important-dates/"
       intro="Key milestones for paper submission, acceptance notifications and camera-ready preparation."
     >
-      <div className={s.tableWrap}>
-        <table className={s.stack}>
-          <thead>
-            <tr>
-              <th scope="col">Milestone</th>
-              <th scope="col">Date</th>
-              <th scope="col">Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            {importantDates.map((d) => (
-              <tr key={d.event}>
-                <th scope="row">{d.event}</th>
-                <td className={s.date}>{d.date}</td>
-                <td>{d.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        head={["Milestone", "Date", "Details"]}
+        rows={importantDates.map((d) => ({ key: d.event, cells: [d.event, d.date, d.note], className: ["", s.date, ""] }))}
+      />
 
       <Note title="Please note">
         These dates are displayed as provided by the conference organisers. Any later changes or extensions will be

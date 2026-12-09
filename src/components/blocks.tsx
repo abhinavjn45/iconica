@@ -12,20 +12,21 @@ import {
 } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { conference, sectionNames, sections, type SectionKey } from "@/content/site";
 import { abs, jsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const btnBase = "h-11 rounded-[4px] px-5 text-[0.875rem] font-semibold no-underline max-sm:flex-1";
-/** Button looks for links. Use as `className={btn.primary}`. */
+const btnBase = "no-underline max-sm:flex-1";
+/** Button looks for links, from the shadcn button variants. Use as `className={btn.primary}`. */
 export const btn = {
   /** Gold: the main action. */
-  primary: cn(buttonVariants(), btnBase, "bg-gold text-deep hover:bg-amber"),
+  primary: cn(buttonVariants({ variant: "gold", size: "cta" }), btnBase),
   /** Navy: a second action on a light background. */
-  dark: cn(buttonVariants(), btnBase, "bg-navy text-white hover:bg-deep"),
-  line: cn(buttonVariants({ variant: "outline" }), btnBase, "border-primary/25 bg-card text-primary hover:bg-accent"),
+  dark: cn(buttonVariants({ variant: "navy", size: "cta" }), btnBase),
+  line: cn(buttonVariants({ variant: "line", size: "cta" }), btnBase),
   /** Outline for dark backgrounds. */
-  light: cn(buttonVariants({ variant: "outline" }), btnBase, "border-white/45 bg-transparent text-white hover:bg-white hover:text-deep"),
+  light: cn(buttonVariants({ variant: "light", size: "cta" }), btnBase),
 };
 
 const h2 = "font-heading text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.1] font-normal tracking-[-0.02em] text-balance";
@@ -58,13 +59,7 @@ export const s = {
     "grid max-w-none! grid-cols-2 gap-x-12 [counter-reset:t] max-sm:grid-cols-1 [&>li]:flex [&>li]:items-baseline [&>li]:gap-4 [&>li]:border-b [&>li]:py-3 [&>li]:font-medium [&>li]:[counter-increment:t] [&>li]:before:shrink-0 [&>li]:before:font-mono [&>li]:before:text-[0.72rem] [&>li]:before:tracking-[0.08em] [&>li]:before:text-primary [&>li]:before:content-['T'_counter(t,decimal-leading-zero)]",
   /** Term and description rows in a card. */
   defs: "divide-y rounded-xl border bg-card px-5 shadow-none [&_dt]:font-semibold [&>div]:grid [&>div]:grid-cols-[210px_minmax(0,1fr)] [&>div]:gap-x-6 [&>div]:gap-y-1 [&>div]:py-3.5 max-sm:[&>div]:grid-cols-1",
-  /** Wrapper for a plain <table>. Scrolls sideways on a phone unless the table also has `s.stack`. */
-  tableWrap:
-    "overflow-x-auto rounded-xl border bg-card shadow-none [&_table]:w-full [&_table]:border-collapse max-sm:[&_table]:min-w-[540px] [&_td]:px-[18px] [&_td]:py-3.5 [&_td]:text-left [&_td]:align-top [&_th]:px-[18px] [&_th]:py-3.5 [&_th]:text-left [&_th]:align-top [&_tbody_th]:font-semibold [&_tbody_tr]:border-b [&_tbody_tr:last-child]:border-b-0 [&_thead]:border-b [&_thead_th]:bg-muted [&_thead_th]:py-2.5 [&_thead_th]:font-mono [&_thead_th]:text-[0.7rem] [&_thead_th]:font-medium [&_thead_th]:tracking-[0.09em] [&_thead_th]:text-muted-foreground [&_thead_th]:uppercase",
-  /** On a phone, turn each table row into a stacked block instead of scrolling. */
-  stack:
-    "max-sm:block max-sm:min-w-0! max-sm:[&_tbody]:block max-sm:[&_td]:block max-sm:[&_td]:py-0! max-sm:[&_th]:block max-sm:[&_th]:py-0! max-sm:[&_thead]:hidden max-sm:[&_tr]:block max-sm:[&_tr]:py-3.5",
-  date: "font-mono text-[0.92rem] whitespace-nowrap text-accent-foreground max-sm:my-1!",
+  date: "font-semibold whitespace-nowrap text-primary",
   tba: "text-muted-foreground italic",
   photos: "grid max-w-none! grid-cols-3 gap-5 max-sm:grid-cols-1",
   photo: "[&_figcaption]:pt-2 [&_figcaption]:text-[0.86rem] [&_figcaption]:leading-normal [&_figcaption]:text-muted-foreground [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:rounded-xl [&_img]:object-cover",
@@ -76,6 +71,42 @@ export function Title({ a, b, as: Tag = "h2" }: { a?: string; b: string; as?: "h
 }
 
 /** Small capital label with a gold line, set above a heading. `light` is for dark backgrounds. */
+/** A table in a card: a caption-less data table with a row header in the first column. */
+export function DataTable({ head, rows }: { head: string[]; rows: { key: string; cells: ReactNode[]; className?: string[] }[] }) {
+  return (
+    <Card className="gap-0 py-0 shadow-none">
+      <Table>
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            {head.map((h) => (
+              <TableHead key={h} scope="col">
+                {h}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((r) => (
+            <TableRow key={r.key} className="hover:bg-accent/40">
+              {r.cells.map((c, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-[18px] py-3.5 text-left align-top font-semibold">
+                    {c}
+                  </th>
+                ) : (
+                  <TableCell key={i} className={r.className?.[i]}>
+                    {c}
+                  </TableCell>
+                ),
+              )}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  );
+}
+
 export function Eyebrow({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
     <p className={cn("mb-3.5 flex items-center gap-3 eyebrow before:h-0.5 before:w-8 before:bg-current", light ? "text-gold" : "text-brass", className)}>

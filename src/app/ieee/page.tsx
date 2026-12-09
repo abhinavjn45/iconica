@@ -1,4 +1,4 @@
-import { Ext, Page, Title, btn, s } from "@/components/blocks";
+import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -23,22 +23,15 @@ export default function Ieee() {
         humanity. Through publications, conferences, standards and professional learning, IEEE connects people and
         ideas across engineering, computing and technology.
       </p>
-      <div className={s.tableWrap}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">IEEE at a glance*</th>
-              <th scope="col">Figure</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Global members</th><td>450,000+</td></tr>
-            <tr><th scope="row">Countries</th><td>160+</td></tr>
-            <tr><th scope="row">Annual conferences</th><td>2,000+</td></tr>
-            <tr><th scope="row">Documents in IEEE Xplore</th><td>5 million+</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        head={["IEEE at a glance*", "Figure"]}
+        rows={[
+          ["Global members", "450,000+"],
+          ["Countries", "160+"],
+          ["Annual conferences", "2,000+"],
+          ["Documents in IEEE Xplore", "5 million+"],
+        ].map(([name, text]) => ({ key: name, cells: [name, text] }))}
+      />
       <p className={s.btns}>
         <a className={btn.dark} href="https://www.ieee.org/" target="_blank" rel="noopener">Explore IEEE</a>
         <a className={btn.line} href="https://www.ieee.org/membership/join" target="_blank" rel="noopener">Become a member</a>
