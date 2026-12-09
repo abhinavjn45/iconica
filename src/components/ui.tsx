@@ -23,6 +23,7 @@ export function Page({
   intro,
   section,
   path,
+  wide,
   children,
 }: {
   a?: string;
@@ -30,6 +31,8 @@ export function Page({
   intro?: string;
   section: SectionKey;
   path: string;
+  /** Use the full width and leave out the facts column. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -56,25 +59,27 @@ export function Page({
           </ul>
         </nav>
       </div>
-      <div className="wrap page">
+      <div className={wide ? "wrap page page-wide" : "wrap page"}>
         <div className="content">{children}</div>
+        {wide ? null : (
         <aside className="side" aria-label="Conference details">
-          <dl>
-            <dt>Dates</dt>
-            <dd>{conference.dates}</dd>
-            <dt>Venue</dt>
-            <dd>{conference.venue}</dd>
-            <dt>Full papers due</dt>
-            <dd>31 May 2027</dd>
-            <dt>Contact</dt>
-            <dd>
-              <a href={`mailto:${conference.email}`}>{conference.email}</a>
-            </dd>
-          </dl>
-          <Link className="btn btn-primary" href="/call-for-papers/">
-            Call for Papers
-          </Link>
-        </aside>
+            <dl>
+              <dt>Dates</dt>
+              <dd>{conference.dates}</dd>
+              <dt>Venue</dt>
+              <dd>{conference.venue}</dd>
+              <dt>Full papers due</dt>
+              <dd>31 May 2027</dd>
+              <dt>Contact</dt>
+              <dd>
+                <a href={`mailto:${conference.email}`}>{conference.email}</a>
+              </dd>
+            </dl>
+            <Link className="btn btn-primary" href="/call-for-papers/">
+              Call for Papers
+            </Link>
+          </aside>
+        )}
       </div>
     </>
   );

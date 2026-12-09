@@ -413,3 +413,30 @@ td.tba { color: var(--ink-2); font-style: italic; }
 @media print {
   .strip, .nav, .menu-button, .side, .tabs, .footer, .closing { display: none; }
 }
+
+/* ---------- Committee page: group name in the left margin, people on the right ---------- */
+
+.page-wide { display: block; }
+.cm { display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: clamp(32px, 5vw, 72px); padding-block: 30px 44px; border-top: 2px solid var(--ink); }
+.content > .cm { margin-top: 0; }
+.cm:last-child { padding-bottom: 0; }
+.cm-head { position: sticky; top: 24px; align-self: start; }
+.cm-head .title { font-size: 1.55rem; line-height: 1.18; }
+.cm-count { margin-top: 10px; font-family: var(--mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--brass); }
+.cm-head .pf-note { margin-top: 12px; font-size: 0.9rem; line-height: 1.5; }
+.cm .pf-grid, .cm .pf-ledger, .cm .pf-roster { border-top: 0; padding-top: 0; }
+.cm .pf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 20px; }
+.cm .pf-card .pf-name { font-size: 1.05rem; }
+.cm .pf-entry:nth-child(-n + 3) { padding-top: 0; }
+.cm .pf-group:first-child { padding-top: 0; }
+.pf-group h3 span { color: var(--ink-2); padding-left: 6px; }
+@media (max-width: 1000px) {
+  .cm { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding-block: 24px 36px; }
+  .cm-head { position: static; }
+  .cm .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .cm .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .cm .pf-entry:nth-child(-n + 3) { padding-top: 14px; }
+  .cm .pf-entry:first-child { padding-top: 0; }
+}
