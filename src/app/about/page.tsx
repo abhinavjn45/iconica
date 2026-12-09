@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ext, Page, Title } from "@/components/ui";
+import { Ext, Page, Title } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About ICONICA 2027",

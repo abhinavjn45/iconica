@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Page, Title } from "@/components/ui";
+import { Page, Title, btn } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "IEEE Computational Intelligence Society",
@@ -22,8 +22,8 @@ export default function IeeeCis() {
         systems, genetic algorithms and fuzzy logic.
       </p>
       <p className="btns">
-        <a className="btn btn-dark" href="https://cis.ieee.org/" target="_blank" rel="noopener">Global CIS website</a>
-        <a className="btn btn-line" href="https://cis-ieeebangalore-org.vercel.app/" target="_blank" rel="noopener">CIS Bangalore Chapter</a>
+        <a className={btn.dark} href="https://cis.ieee.org/" target="_blank" rel="noopener">Global CIS website</a>
+        <a className={btn.line} href="https://cis-ieeebangalore-org.vercel.app/" target="_blank" rel="noopener">CIS Bangalore Chapter</a>
       </p>
 
       <Title a="About the" b="Society" />

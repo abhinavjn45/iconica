@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title } from "@/components/ui";
+import { Note, Page, Title, btn } from "@/components/blocks";
 import { conference, importantDates } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -49,9 +49,9 @@ export default function ImportantDates() {
         Authors should read the Call for Papers and the Guidelines for Submission before preparing a manuscript.
       </p>
       <p className="btns">
-        <Link className="btn btn-primary" href="/call-for-papers/">Call for Papers</Link>
-        <Link className="btn btn-dark" href="/submission-guidelines/">Guidelines for Submission</Link>
-        <a className="btn btn-line" href={`mailto:${conference.email}`}>Contact the conference team</a>
+        <Link className={btn.primary} href="/call-for-papers/">Call for Papers</Link>
+        <Link className={btn.dark} href="/submission-guidelines/">Guidelines for Submission</Link>
+        <a className={btn.line} href={`mailto:${conference.email}`}>Contact the conference team</a>
       </p>
     </Page>
   );

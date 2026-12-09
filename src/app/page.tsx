@@ -1,10 +1,16 @@
+import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Navigation } from "lucide-react";
 import Link from "next/link";
 import Axis from "@/components/Axis";
 import { DaysTo } from "@/components/AxisNow";
+import { btn, Eyebrow } from "@/components/blocks";
 import Portrait from "@/components/Portrait";
-import { Eyebrow } from "@/components/ui";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
 import { conference, tracks } from "@/content/site";
+import { cn } from "@/lib/utils";
+
+const label = "font-mono text-[0.66rem] font-medium tracking-[0.09em] text-muted-foreground uppercase";
 
 export default function Home() {
   const chairs = committees[1].people;
@@ -14,7 +20,12 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-text">
-            <Eyebrow>{conference.short} · Second International Conference on</Eyebrow>
+            <Badge variant="outline" className="mb-5 h-auto gap-2 bg-card py-1 pr-3 pl-1 text-[0.78rem] font-normal">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-[0.7rem] font-medium text-primary-foreground">
+                {conference.short}
+              </span>
+              Second International Conference on
+            </Badge>
             <h1>Next-Gen Intelligent Computing and Applications</h1>
             <p className="hero-by">
               Organised by the Centre for Artificial Intelligence and the Department of Computer Science, CHRIST
@@ -22,21 +33,27 @@ export default function Home() {
               Computational Intelligence Society.
             </p>
             <div className="btns">
-              <Link className="btn btn-primary" href="/call-for-papers/">
-                Call for Papers
+              <Link className={cn(btn.primary, "h-11 px-5")} href="/call-for-papers/">
+                Call for Papers <ArrowRight aria-hidden="true" />
               </Link>
-              <Link className="btn btn-line" href="/programme/">
+              <Link className={cn(btn.line, "h-11 px-5")} href="/programme/">
                 Activities at a Glance
               </Link>
             </div>
-            <dl className="hero-facts">
-              <div>
-                <dt>Dates</dt>
-                <dd>{conference.dates}</dd>
+            <dl className="mt-9 flex flex-wrap gap-3">
+              <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs">
+                <CalendarDays className="size-5 text-primary" aria-hidden="true" />
+                <div>
+                  <dt className={label}>Dates</dt>
+                  <dd className="text-[0.95rem] font-medium">{conference.dates}</dd>
+                </div>
               </div>
-              <div>
-                <dt>Venue</dt>
-                <dd>CHRIST (Deemed to be University), Bengaluru</dd>
+              <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs">
+                <MapPin className="size-5 text-primary" aria-hidden="true" />
+                <div>
+                  <dt className={label}>Venue</dt>
+                  <dd className="text-[0.95rem] font-medium">CHRIST (Deemed to be University), Bengaluru</dd>
+                </div>
               </div>
             </dl>
           </div>
@@ -84,36 +101,40 @@ export default function Home() {
               infrastructure, finance and sustainability.
             </p>
             <p>
-              <Link className="more" href="/about/">
-                About ICONICA 2027
+              <Link className={btn.line} href="/about/">
+                About ICONICA 2027 <ArrowRight aria-hidden="true" />
               </Link>
             </p>
           </div>
-          <dl className="ledger">
-            <div>
-              <dt>Organised by</dt>
-              <dd>Centre for Artificial Intelligence and Department of Computer Science, CHRIST (Deemed to be University)</dd>
-            </div>
-            <div>
-              <dt>Technical co-sponsors</dt>
-              <dd>
-                <Link href="/ieee/">IEEE Bangalore Section</Link> and{" "}
-                <Link href="/ieee-cis/">IEEE Computational Intelligence Society</Link>
-              </dd>
-            </div>
-            <div>
-              <dt>Format</dt>
-              <dd>Peer-reviewed technical sessions, invited talks, industry forums and student innovation platforms</dd>
-            </div>
-            <div>
-              <dt>Previous edition</dt>
-              <dd>
-                <a href={conference.proceedings2026} target="_blank" rel="noopener">
-                  ICONICA 2026 proceedings on IEEE Xplore
-                </a>
-              </dd>
-            </div>
-          </dl>
+          <Card className="gap-0 py-1 shadow-xs">
+            <CardContent>
+              <dl className="divide-y [&>div]:py-3.5 [&_dd]:mt-1 [&_dd]:text-[0.95rem] [&_dd]:leading-snug">
+                <div>
+                  <dt className={label}>Organised by</dt>
+                  <dd>Centre for Artificial Intelligence and Department of Computer Science, CHRIST (Deemed to be University)</dd>
+                </div>
+                <div>
+                  <dt className={label}>Technical co-sponsors</dt>
+                  <dd>
+                    <Link href="/ieee/">IEEE Bangalore Section</Link> and{" "}
+                    <Link href="/ieee-cis/">IEEE Computational Intelligence Society</Link>
+                  </dd>
+                </div>
+                <div>
+                  <dt className={label}>Format</dt>
+                  <dd>Peer-reviewed technical sessions, invited talks, industry forums and student innovation platforms</dd>
+                </div>
+                <div>
+                  <dt className={label}>Previous edition</dt>
+                  <dd>
+                    <a href={conference.proceedings2026} target="_blank" rel="noopener">
+                      ICONICA 2026 proceedings on IEEE Xplore
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -129,11 +150,19 @@ export default function Home() {
               <Link href="/call-for-papers/">Call for Papers</Link>.
             </p>
           </div>
-          <ol className="index">
+          <ol className="grid grid-cols-4 gap-4 max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
             {tracks.map((t, i) => (
-              <li key={t}>
-                <span>T{String(i + 1).padStart(2, "0")}</span>
-                {t}
+              <li key={t} className="flex">
+                <Card className="w-full justify-between gap-8 shadow-xs transition-shadow hover:shadow-md max-[520px]:gap-3">
+                  <CardHeader>
+                    <Badge variant="secondary" className="bg-accent font-mono text-[0.68rem] tracking-[0.06em] text-accent-foreground">
+                      T{String(i + 1).padStart(2, "0")}
+                    </Badge>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="font-heading text-[1.15rem] leading-snug font-medium text-balance">{t}</p>
+                  </CardContent>
+                </Card>
               </li>
             ))}
           </ol>
@@ -147,94 +176,115 @@ export default function Home() {
               <Eyebrow>Conference leadership</Eyebrow>
               <h2 className="title">General and conference chairs</h2>
             </div>
-            <p>
-              <Link className="more" href="/committee/">
-                Full organising committee
-              </Link>
-            </p>
+            <Link className={btn.line} href="/committee/">
+              Full organising committee <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
-          <ul className="pf-row">
+          <ul className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[900px]:gap-3">
             {chairs.map((p) => (
-              <Portrait key={p.name} person={p} variant="lead" />
+              <Portrait key={p.name} person={p} />
             ))}
           </ul>
         </div>
       </section>
 
       <section className="section section-tight">
-        <div className="wrap">
-          <div className="partners">
-            <div>
-              <span className="label">Organised by</span>
-              <img src="/images/christ-logo.png" alt="CHRIST (Deemed to be University)" width={190} height={60} />
-              <p>Centre for Artificial Intelligence and Department of Computer Science</p>
-            </div>
-            <div>
-              <span className="label">Technically co-sponsored by</span>
-              <img src="/images/ieee-logo.svg" alt="IEEE" width={107} height={60} />
-              <p>IEEE Bangalore Section and IEEE Computational Intelligence Society</p>
-            </div>
-            <div>
-              <span className="label">With</span>
-              <img src="/images/thws-logo.png" alt="THWS" width={120} height={60} />
-              <p>Technical University of Applied Sciences Würzburg-Schweinfurt</p>
-            </div>
-          </div>
+        <div className="wrap grid grid-cols-3 gap-4 max-[860px]:grid-cols-1">
+          {[
+            { label: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: "Centre for Artificial Intelligence and Department of Computer Science" },
+            { label: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107, text: "IEEE Bangalore Section and IEEE Computational Intelligence Society" },
+            { label: "With", src: "/images/thws-logo.png", alt: "THWS", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
+          ].map((p) => (
+            <Card key={p.label} className="gap-4 shadow-xs">
+              <CardHeader>
+                <p className={label}>{p.label}</p>
+              </CardHeader>
+              <CardContent>
+                <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[54px] w-auto" />
+                <p className="mt-4 text-[0.92rem] leading-snug text-muted-foreground">{p.text}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
 
       <section className="section section-panel">
-        <div className="wrap split split-even">
-          <div>
-            <Eyebrow>Venue and travel</Eyebrow>
-            <h2 className="title">CHRIST (Deemed to be University), Bengaluru</h2>
-            <p>
-              Established in 1969 and administered by the Carmelites of Mary Immaculate (CMI). Bengaluru is served by
-              Kempegowda International Airport (BLR) and by rail and inter-city bus.
-            </p>
-            <address>
-              Dharmaram College Post, Hosur Road,
-              <br />
-              Bengaluru – 560029, Karnataka, India
-            </address>
-            <div className="btns">
-              <Link className="btn btn-dark" href="/venue/">
-                Venue and Travel
-              </Link>
-              <a className="btn btn-line" href={conference.directions} target="_blank" rel="noopener">
-                Open directions
-              </a>
-            </div>
-          </div>
-          <div>
-            <Eyebrow>Call for sponsors</Eyebrow>
-            <h2 className="title">Partner with ICONICA 2027</h2>
-            <p>
-              Companies, technology providers, research organisations, publishers and public-sector institutions are
-              invited to explore sponsorship and partnership opportunities.
-            </p>
-            <div className="btns">
-              <Link className="btn btn-line" href="/sponsors/">
-                Sponsorship categories
-              </Link>
-              <a className="btn btn-line" href={`mailto:${conference.email}`}>
-                {conference.email}
-              </a>
-            </div>
-          </div>
+        <div className="wrap grid grid-cols-2 gap-5 max-[860px]:grid-cols-1">
+          <Card className="gap-4 p-2 shadow-xs">
+            <CardHeader>
+              <Eyebrow>Venue and travel</Eyebrow>
+              <CardTitle className="font-heading text-[1.6rem] leading-tight font-medium">
+                <h2>CHRIST (Deemed to be University), Bengaluru</h2>
+              </CardTitle>
+              <CardDescription className="text-[0.98rem] text-foreground/80">
+                Established in 1969 and administered by the Carmelites of Mary Immaculate (CMI). Bengaluru is served by
+                Kempegowda International Airport (BLR) and by rail and inter-city bus.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col gap-5">
+              <address className="flex gap-3 text-[0.95rem]">
+                <MapPin className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>
+                  Dharmaram College Post, Hosur Road,
+                  <br />
+                  Bengaluru – 560029, Karnataka, India
+                </span>
+              </address>
+              <div className="btns mt-auto">
+                <Link className={btn.dark} href="/venue/">
+                  Venue and Travel
+                </Link>
+                <a className={btn.line} href={conference.directions} target="_blank" rel="noopener">
+                  <Navigation aria-hidden="true" /> Open directions
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="gap-4 p-2 shadow-xs">
+            <CardHeader>
+              <Eyebrow>Call for sponsors</Eyebrow>
+              <CardTitle className="font-heading text-[1.6rem] leading-tight font-medium">
+                <h2>Partner with ICONICA 2027</h2>
+              </CardTitle>
+              <CardDescription className="text-[0.98rem] text-foreground/80">
+                Companies, technology providers, research organisations, publishers and public-sector institutions are
+                invited to explore sponsorship and partnership opportunities.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col">
+              <div className="btns mt-auto">
+                <Link className={btn.line} href="/sponsors/">
+                  Sponsorship categories
+                </Link>
+                <a className={btn.line} href={`mailto:${conference.email}`}>
+                  {conference.email}
+                </a>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
-      <section className="closing">
+      <section className="section">
         <div className="wrap">
-          <h2>Full papers are due 31 May 2027.</h2>
-          <div className="btns">
-            <Link className="btn btn-primary" href="/call-for-papers/">
-              Call for Papers
-            </Link>
-            <Link className="btn btn-line" href="/submission-guidelines/">
-              Guidelines for Submission
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-2xl bg-[#0e1d3a] px-[clamp(24px,4vw,56px)] py-[clamp(32px,4vw,52px)] text-white">
+            <div>
+              <p className="font-mono text-[0.7rem] font-medium tracking-[0.09em] text-[#d9b25a] uppercase">Submissions</p>
+              <h2 className="mt-2 font-heading text-[clamp(1.7rem,3.2vw,2.5rem)] leading-tight font-medium tracking-tight">
+                Full papers are due 31 May 2027.
+              </h2>
+            </div>
+            <div className="btns">
+              <Link className={cn(btn.primary, "h-11 bg-white px-5 text-[#0e1d3a] hover:bg-white/90")} href="/call-for-papers/">
+                Call for Papers <ArrowRight aria-hidden="true" />
+              </Link>
+              <Link
+                className={cn(btn.line, "h-11 border-white/30 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white")}
+                href="/submission-guidelines/"
+              >
+                Guidelines for Submission <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

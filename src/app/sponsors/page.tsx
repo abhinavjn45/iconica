@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Note, Page, Title } from "@/components/ui";
+import { Note, Page, Title, btn } from "@/components/blocks";
 import { conference } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -90,7 +90,7 @@ export default function Sponsors() {
         official sponsorship information for ICONICA 2027.
       </p>
       <p className="btns">
-        <a className="btn btn-primary" href={`mailto:${conference.email}?subject=ICONICA%202027%20Sponsorship%20Enquiry`}>
+        <a className={btn.primary} href={`mailto:${conference.email}?subject=ICONICA%202027%20Sponsorship%20Enquiry`}>
           Enquire about sponsorship
         </a>
       </p>

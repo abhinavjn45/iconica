@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title } from "@/components/ui";
+import { Note, Page, Title } from "@/components/blocks";
 import { tracks } from "@/content/site";
 
 export const metadata: Metadata = {

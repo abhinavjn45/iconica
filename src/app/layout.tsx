@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
 
 const display = Literata({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display" });
 const text = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-code" });
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#0e1d3a" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
+    <html lang="en" className={cn(display.variable, text.variable, mono.variable)}>
       <body>
         <a className="skip" href="#main">
           Skip to main content

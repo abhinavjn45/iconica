@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Note, Page, Title } from "@/components/ui";
+import { Note, Page, Title, btn } from "@/components/blocks";
 import { conference, importantDates, tracks } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -79,9 +79,9 @@ export default function CallForPapers() {
         instructions applicable to the 2027 edition.
       </p>
       <p className="btns">
-        <Link className="btn btn-primary" href="/submission-guidelines/">Guidelines for Submission</Link>
-        <Link className="btn btn-dark" href="/important-dates/">Important Dates</Link>
-        <a className="btn btn-line" href={`mailto:${conference.email}`}>Enquire about paper submissions</a>
+        <Link className={btn.primary} href="/submission-guidelines/">Guidelines for Submission</Link>
+        <Link className={btn.dark} href="/important-dates/">Important Dates</Link>
+        <a className={btn.line} href={`mailto:${conference.email}`}>Enquire about paper submissions</a>
       </p>
 
       <p className="small">

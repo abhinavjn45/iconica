@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Portrait from "@/components/Portrait";
 import type { ReactNode } from "react";
-import { Page } from "@/components/ui";
+import { Page } from "@/components/blocks";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees, type Person } from "@/content/committee";
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ function Group({ title, count, note, children }: { title: string; count: number;
     <section className="cm">
       <header className="cm-head">
         <h2 className="title">{title}</h2>
-        <p className="cm-count">{count} members</p>
+        <Badge variant="outline" className="mt-3 font-mono text-[0.66rem] tracking-[0.06em] uppercase">{count} members</Badge>
         {note ? <p className="pf-note">{note}</p> : null}
       </header>
       <div className="cm-body">{children}</div>
@@ -49,7 +51,7 @@ export default function CommitteePage() {
       intro="The people and teams bringing together researchers, practitioners and innovators for the Second International Conference on Next-Gen Intelligent Computing and Applications."
     >
       <Group title="Chief Patron and Patrons" count={patrons.people.length}>
-        <ul className="pf-grid">
+        <ul className="grid grid-cols-5 gap-4 max-[1180px]:grid-cols-4 max-[860px]:grid-cols-3 max-[560px]:grid-cols-2 max-[560px]:gap-3">
           {patrons.people.map((p) => (
             <Portrait key={p.name} person={p} />
           ))}
@@ -57,7 +59,7 @@ export default function CommitteePage() {
       </Group>
 
       <Group title="Conference Leadership" count={leadership.people.length}>
-        <ul className="pf-grid">
+        <ul className="grid grid-cols-5 gap-4 max-[1180px]:grid-cols-4 max-[860px]:grid-cols-3 max-[560px]:grid-cols-2 max-[560px]:gap-3">
           {leadership.people.map((p) => (
             <Portrait key={p.name} person={p} />
           ))}
@@ -65,7 +67,7 @@ export default function CommitteePage() {
       </Group>
 
       <Group title="Technical Programme Committee Chairs" count={tpc.people.length}>
-        <ul className="pf-ledger">
+        <ul className="grid grid-cols-3 gap-3 max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1">
           {tpc.people.map((p) => (
             // The source lists each chair's country in the role field.
             <Portrait key={p.name} person={p} variant="entry" />
@@ -74,7 +76,7 @@ export default function CommitteePage() {
       </Group>
 
       <Group title="Steering Committee" count={steering.people.length}>
-        <ul className="pf-ledger">
+        <ul className="grid grid-cols-3 gap-3 max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1">
           {steering.people.map((p) => (
             <Portrait key={p.name} person={p} variant="entry" />
           ))}
@@ -86,18 +88,23 @@ export default function CommitteePage() {
         count={organising.people.length}
         note="Faculty of CHRIST (Deemed to be University), Bengaluru."
       >
-        <div className="pf-roster">
+        <div className="grid gap-4">
           {[...byRole.entries()].map(([role, people]) => (
-            <section key={role} className="pf-group">
-              <h3>
-                {roleHeadings[role] ?? role} <span>{people.length}</span>
-              </h3>
-              <ul className="pf-members">
-                {people.map((p) => (
-                  <Portrait key={p.name} person={{ ...p, org: "" }} label="" variant="member" />
-                ))}
-              </ul>
-            </section>
+            <Card key={role} className="gap-3 shadow-xs">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <h3>{roleHeadings[role] ?? role}</h3>
+                  <Badge variant="secondary">{people.length}</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="px-2">
+                <ul className="grid grid-cols-3 gap-x-2 gap-y-0.5 max-[1000px]:grid-cols-2 max-[520px]:grid-cols-1">
+                  {people.map((p) => (
+                    <Portrait key={p.name} person={{ ...p, org: "" }} label="" variant="member" />
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </Group>

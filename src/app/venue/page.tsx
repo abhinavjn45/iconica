@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ext, Note, Page, Title } from "@/components/ui";
+import { Ext, Note, Page, Title } from "@/components/blocks";
 import { conference } from "@/content/site";
 
 export const metadata: Metadata = {
