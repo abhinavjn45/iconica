@@ -4,6 +4,14 @@
 // cards all use it. NEXT_PUBLIC_SITE_URL overrides it at build time.
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.christuniversity.in").replace(/\/+$/, "");
 
+// Industry partners, with their logos in public/images/partners.
+export const industryPartners = [
+  { name: "NVIDIA", logo: "/images/partners/nvidia.svg" },
+  { name: "HP", logo: "/images/partners/hp.svg" },
+  { name: "IBM", logo: "/images/partners/ibm.svg" },
+  { name: "Salesforce", logo: "/images/partners/salesforce.svg" },
+];
+
 export const conference = {
   short: "ICONICA 2027",
   edition: "Second International Conference on",
@@ -11,7 +19,7 @@ export const conference = {
   dates: "25–26 November 2027",
   venue: "CHRIST (Deemed to be University), Bengaluru, India",
   organisers: "Department of Computer Science and Centre for Artificial Intelligence",
-  industryPartners: ["NVIDIA", "HP", "IBM", "Salesforce"],
+  industryPartners: industryPartners.map((p) => p.name),
   academicPartner: "Technical University of Applied Sciences Würzburg-Schweinfurt (THWS), Germany",
   city: "Bengaluru, India",
   email: "iconica@christuniversity.in",

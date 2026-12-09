@@ -12,7 +12,7 @@ import Reveal from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
-import { conference, tracks } from "@/content/site";
+import { conference, industryPartners, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -284,11 +284,11 @@ export default function Home() {
           <Reveal className="mt-12">
             <RuleHead>Industry partners</RuleHead>
             <ul className="grid grid-cols-4 gap-3 max-[760px]:grid-cols-2">
-              {conference.industryPartners.map((name) => (
-                <li key={name}>
-                  <Card className={cn(card, "lift grid h-[104px] place-items-center py-0")}>
+              {industryPartners.map((p) => (
+                <li key={p.name}>
+                  <Card className={cn(card, "lift grid h-[112px] place-items-center py-0")}>
                     <CardContent>
-                      <p className="font-heading text-[1.7rem] leading-none font-medium tracking-[-0.01em] text-primary">{name}</p>
+                      <img src={p.logo} alt={p.name} loading="lazy" className="h-[52px] w-auto max-w-[150px] object-contain" />
                     </CardContent>
                   </Card>
                 </li>
