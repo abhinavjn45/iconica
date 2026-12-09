@@ -153,9 +153,9 @@ export default function Home() {
               </Link>
             </p>
           </div>
-          <ul className="portraits">
+          <ul className="pf-row">
             {chairs.map((p) => (
-              <Portrait key={p.name} person={p} />
+              <Portrait key={p.name} person={p} variant="lead" />
             ))}
           </ul>
         </div>
