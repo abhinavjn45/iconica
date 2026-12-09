@@ -8,7 +8,7 @@ const pos = (ms: number) => ((ms - START) / (END - START)) * 100;
 
 const months = Array.from({ length: 13 }, (_, i) => {
   const d = new Date(Date.UTC(2026, 11 + i, 1));
-  return { x: pos(d.getTime()), label: d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" }), year: d.getUTCFullYear() };
+  return { x: pos(d.getTime()), label: d.toLocaleString("en-GB", { month: "long", timeZone: "UTC" }).slice(0, 3), year: d.getUTCFullYear() };
 });
 
 /** Key dates drawn on a time axis. Below 820px it becomes a plain list. */
@@ -27,12 +27,12 @@ export default function Axis() {
       </div>
       <ol className="axis-marks">
         {marks.map((m, i) => (
-          <li key={m.iso} className={i % 2 ? "down" : "up"} style={{ left: `${m.x}%` }}>
+          <li key={m.iso} className={i % 2 ? "high" : "low"} style={{ left: `${m.x}%` }}>
             <time dateTime={m.iso}>
               {m.date.replace(/^0/, "").replace(/ ([A-Z][a-z]{2})[a-z]* (\d{4})$/, " $1")}
               <i> 2027</i>
             </time>
-            <span>{m.event}</span>
+            <span>{m.short}</span>
           </li>
         ))}
       </ol>
