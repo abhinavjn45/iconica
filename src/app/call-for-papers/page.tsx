@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Note, Page, Title, btn, s } from "@/components/blocks";
 import { conference, importantDates, tracks } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Call for Papers",
   description:
     "ICONICA 2027 invites original, unpublished and high-quality research contributions in intelligent computing. Full paper deadline 31 May 2027.",
-};
+  path: "/call-for-papers/",
+});
 
 export default function CallForPapers() {
   return (

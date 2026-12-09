@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Note, Page, Title, s } from "@/components/blocks";
 import { tracks } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Activities at a Glance",
   description:
     "The research, dialogue and innovation activities envisioned for ICONICA 2027: technical tracks, keynotes, student engagement and recognition of excellence.",
-};
+  path: "/programme/",
+});
 
 export default function Programme() {
   return (

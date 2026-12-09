@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { Page, Title, btn, s } from "@/components/blocks";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "IEEE Computational Intelligence Society",
   description:
     "The IEEE Computational Intelligence Society is a technical co-sponsor of ICONICA 2027: neural networks, fuzzy systems and evolutionary computation.",
-};
+  path: "/ieee-cis/",
+});
 
 export default function IeeeCis() {
   return (

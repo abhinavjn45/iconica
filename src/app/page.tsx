@@ -8,15 +8,48 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
 import { conference, tracks } from "@/content/site";
+import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const label = "font-mono text-[0.66rem] font-medium tracking-[0.09em] text-muted-foreground uppercase";
+
+// The conference as an event, so that search engines can show its dates and venue.
+const eventData = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "@id": abs("/#event"),
+  name: `${conference.short}: ${conference.edition} ${conference.title}`,
+  alternateName: conference.short,
+  description: siteDescription,
+  url: abs("/"),
+  image: [abs(shareImage.url)],
+  startDate: "2027-11-25",
+  endDate: "2027-11-26",
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  inLanguage: "en",
+  location: {
+    "@type": "Place",
+    name: "CHRIST (Deemed to be University)",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Dharmaram College Post, Hosur Road",
+      addressLocality: "Bengaluru",
+      addressRegion: "Karnataka",
+      postalCode: "560029",
+      addressCountry: "IN",
+    },
+  },
+  organizer: { "@id": abs("/#organizer") },
+  about: tracks,
+};
 
 export default function Home() {
   const chairs = committees[1].people;
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(eventData)} />
       <section className="border-b">
         <div className="wrap band grid items-center gap-[clamp(28px,5vw,72px)] min-[861px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>

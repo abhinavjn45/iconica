@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { Ext, Page, Title, btn, s } from "@/components/blocks";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "About IEEE",
   description:
     "IEEE is a global technical professional organisation dedicated to advancing technology for the benefit of humanity. ICONICA 2027 is technically co-sponsored by IEEE Bangalore Section.",
-};
+  path: "/ieee/",
+});
 
 export default function Ieee() {
   return (

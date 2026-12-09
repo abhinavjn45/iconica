@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Note, Page, Title, btn, s } from "@/components/blocks";
 import { conference, importantDates } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Important Dates",
   description:
     "Key milestones for ICONICA 2027: full paper submission 31 May 2027, notification of acceptance 06 September 2027, camera-ready papers 15 October 2027.",
-};
+  path: "/important-dates/",
+});
 
 export default function ImportantDates() {
   return (

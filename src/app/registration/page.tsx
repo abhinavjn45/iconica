@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Ext, Note, Page, Title, s } from "@/components/blocks";
 import { conference } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Registration and Fee",
   description:
     "Registration categories, fee structure and payment instructions for ICONICA 2027. Fees for the 2027 edition will be published here when confirmed.",
-};
+  path: "/registration/",
+});
 
 const categories = [
   "IEEE Student Member",

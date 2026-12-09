@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Portrait from "@/components/Portrait";
 import type { ReactNode } from "react";
 import { Page } from "@/components/blocks";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees, type Person } from "@/content/committee";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Organising Committee",
   description:
     "Patrons, conference chairs, technical programme committee, steering committee and organising team of ICONICA 2027.",
-};
+  path: "/committee/",
+});
 
 const roleHeadings: Record<string, string> = {
   "Program Chair": "Program Chairs",

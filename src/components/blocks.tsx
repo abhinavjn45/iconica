@@ -13,6 +13,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { conference, sectionNames, sections, type SectionKey } from "@/content/site";
+import { abs, jsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const btnBase = "h-10 px-4 text-[0.93rem] no-underline max-sm:flex-1";
@@ -109,6 +110,18 @@ export function Page({
   const heading = a ? `${a} ${b}` : b;
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+            { "@type": "ListItem", position: 2, name: sectionNames[section], item: abs(sections[section][0].href) },
+            { "@type": "ListItem", position: 3, name: heading, item: abs(path) },
+          ],
+        })}
+      />
       <div className="border-b">
         <div className="wrap pt-[clamp(28px,3.6vw,48px)] pb-5">
           <Breadcrumb className="mb-4">

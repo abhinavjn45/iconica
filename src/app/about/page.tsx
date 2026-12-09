@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Ext, Page, Title, s } from "@/components/blocks";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "About ICONICA 2027",
   description:
     "About ICONICA 2027, the Second International Conference on Next-Gen Intelligent Computing and Applications, hosted by CHRIST (Deemed to be University), Bengaluru.",
-};
+  path: "/about/",
+});
 
 export default function About() {
   return (

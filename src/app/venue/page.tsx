@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Ext, Note, Page, Title, s } from "@/components/blocks";
 import { conference } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Venue and Travel",
   description:
     "How to reach ICONICA 2027 at CHRIST (Deemed to be University), Hosur Road, Bengaluru: travel by air, rail and bus, accommodation and local attractions.",
-};
+  path: "/venue/",
+});
 
 const attractions = [
   {

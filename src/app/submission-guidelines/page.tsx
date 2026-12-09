@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { Ext, Note, Page, Title, s } from "@/components/blocks";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Guidelines for Submission",
   description:
     "How to prepare and submit a manuscript for ICONICA 2027: IEEE conference template, submission steps, camera-ready requirements and formatting checklist.",
-};
+  path: "/submission-guidelines/",
+});
 
 export default function SubmissionGuidelines() {
   return (

@@ -4,20 +4,79 @@ import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "./globals.css";
+import { siteUrl } from "@/content/site";
+import { abs, jsonLd, shareImage, siteDescription, siteName } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-
 
 const display = Literata({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display" });
 const text = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-code" });
 
+const homeTitle = "ICONICA 2027 | Next-Gen Intelligent Computing and Applications";
+
 export const metadata: Metadata = {
-  title: {
-    default: "ICONICA 2027 | Next-Gen Intelligent Computing and Applications",
-    template: "%s | ICONICA 2027",
-  },
-  description:
-    "ICONICA 2027, the Second International Conference on Next-Gen Intelligent Computing and Applications. 25–26 November 2027, CHRIST (Deemed to be University), Bengaluru, India.",
+  metadataBase: new URL(siteUrl),
+  title: { default: homeTitle, template: "%s | ICONICA 2027" },
+  description: siteDescription,
+  applicationName: siteName,
+  category: "Academic conference",
+  keywords: [
+    "ICONICA 2027",
+    "ICONICA",
+    "Next-Gen Intelligent Computing and Applications",
+    "international conference",
+    "IEEE conference",
+    "call for papers",
+    "artificial intelligence",
+    "machine learning",
+    "computational intelligence",
+    "big data analytics",
+    "cloud and edge computing",
+    "Internet of Things",
+    "trustworthy AI",
+    "CHRIST University",
+    "Bengaluru",
+  ],
+  authors: [{ name: "Centre for Artificial Intelligence, CHRIST (Deemed to be University)", url: "https://christuniversity.in" }],
+  creator: "Centre for Artificial Intelligence, CHRIST (Deemed to be University)",
+  publisher: "CHRIST (Deemed to be University)",
+  formatDetection: { telephone: false, address: false, email: false },
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName, locale: "en_IN", url: "/", title: homeTitle, description: siteDescription, images: [shareImage] },
+  twitter: { card: "summary_large_image", title: homeTitle, description: siteDescription, images: [shareImage] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+};
+
+// The site and its publisher, for search engines.
+const siteData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": abs("/#website"),
+      url: abs("/"),
+      name: siteName,
+      alternateName: "International Conference on Next-Gen Intelligent Computing and Applications",
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": abs("/#organizer") },
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": abs("/#organizer"),
+      name: "CHRIST (Deemed to be University)",
+      url: "https://christuniversity.in",
+      logo: abs("/images/christ-logo.png"),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Dharmaram College Post, Hosur Road",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
+        postalCode: "560029",
+        addressCountry: "IN",
+      },
+    },
+  ],
 };
 
 export const viewport: Viewport = { themeColor: "#0e1d3a" };
@@ -35,6 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteData)} />
       </body>
     </html>
   );
