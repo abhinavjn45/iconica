@@ -6,7 +6,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.chr
 
 // Industry partners, with their logos in public/images/partners.
 export const industryPartners = [
-  { name: "NVIDIA", logo: "/images/partners/nvidia.svg" },
+  { name: "NVIDIA", logo: "/images/partners/nvidia.png" },
   { name: "HP", logo: "/images/partners/hp.svg" },
   { name: "IBM", logo: "/images/partners/ibm.svg" },
   { name: "Salesforce", logo: "/images/partners/salesforce.svg" },
