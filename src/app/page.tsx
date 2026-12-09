@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowRight, CalendarDays, Check, Landmark, MapPin, Navigation } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -49,6 +51,11 @@ const eventData = {
   },
   about: tracks,
 };
+
+// A photograph from the previous edition, shown beside the About text. The page is built with or
+// without it: save the picture as public/images/iconica-2026.jpg and it appears at the next build.
+const lastEdition = "/images/iconica-2026.jpg";
+const hasLastEdition = existsSync(join(process.cwd(), "public", lastEdition));
 
 /** One cell of the facts bar under the banner. */
 function Fact({ icon, name, children }: { icon: ReactNode; name: string; children: ReactNode }) {
@@ -153,6 +160,7 @@ export default function Home() {
 
       <section className="band">
         <div className="wrap">
+          <div className={cn(hasLastEdition && "grid items-center gap-x-[clamp(32px,5vw,72px)] gap-y-10 min-[901px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
           <Reveal className="max-w-[46em]">
             <Eyebrow>About the conference</Eyebrow>
             <h2 className={title.h2}>An academic forum for intelligent computing</h2>
@@ -171,6 +179,27 @@ export default function Home() {
               </Link>
             </p>
           </Reveal>
+          {hasLastEdition ? (
+            <Reveal delay={0.1}>
+              <figure>
+                <img
+                  src={lastEdition}
+                  alt="ICONICA 2026, the previous edition of the conference"
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-md border-b-[3px] border-amber object-cover"
+                />
+                <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.82rem] text-muted-foreground">
+                  <span>
+                    <b className="font-semibold text-foreground">ICONICA 2026.</b> From the previous edition.
+                  </span>
+                  <a href={conference.proceedings2026} target="_blank" rel="noopener">
+                    Proceedings on IEEE Xplore
+                  </a>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ) : null}
+          </div>
 
           <Reveal className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>

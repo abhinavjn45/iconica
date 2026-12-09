@@ -62,7 +62,7 @@ export const committees: Committee[] = [
       {
         "name": "Dr Gobi Ramasamy",
         "role": "Conference Chair",
-        "org": "",
+        "org": "Associate HOD, Department of Computer Science",
         "image": "/images/committee/dr-gobi-r.jpg"
       }
     ]
