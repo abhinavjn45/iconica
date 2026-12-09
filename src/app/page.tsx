@@ -19,7 +19,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-photo">
         <div className="wrap">
           <p className="hero-edition">{conference.edition}</p>
           <h1>
@@ -45,6 +45,9 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <figure className="hero-figure">
+          <img src="/images/campus.jpg" alt="Central Campus of CHRIST (Deemed to be University), Bengaluru" width={1440} height={802} />
+        </figure>
       </section>
 
       <div className="wrap">

@@ -10,31 +10,31 @@ export const committees: Committee[] = [
         "name": "Dr Fr Jose C C",
         "role": "Chief Patron",
         "org": "VC, CHRIST University",
-        "image": "https://lh3.googleusercontent.com/d/1jk6IIVyG1TgEeOdpQ7gcHQMaTj5IDvvC"
+        "image": "/images/committee/dr-fr-jose-c-c.jpg"
       },
       {
         "name": "Dr Fr Viju P D",
         "role": "Patron",
         "org": "Pro-VC, CHRIST University",
-        "image": "https://lh3.googleusercontent.com/d/1jlUzwxEPikDOOVibOoGdC51VqOgteZp0"
+        "image": "/images/committee/dr-fr-viju-p-d.jpg"
       },
       {
         "name": "Dr Anil Joseph Pinto",
         "role": "Patron",
         "org": "Registrar, CHRIST University",
-        "image": "https://lh3.googleusercontent.com/d/1NG_ryZPKAWwArN2lWlg-w5D5US5F5x8d"
+        "image": "/images/committee/dr-anil-joseph-pinto.jpg"
       },
       {
         "name": "Dr Jyothi Kumar",
         "role": "Patron",
         "org": "Academic Registrar, CHRIST",
-        "image": "https://kp.christuniversity.in/KnowledgePro/images/EmployeePhotos/E104.jpg"
+        "image": "/images/committee/dr-jyothi-kumar.jpg"
       },
       {
         "name": "Dr Joseph T V",
         "role": "Patron",
         "org": "Dean, School of Sciences",
-        "image": "https://lh3.googleusercontent.com/d/1YhhIP1YZirQaKLttJRbPgSbOjENs_KsQ"
+        "image": "/images/committee/dr-joseph-t-v.jpg"
       }
     ]
   },
@@ -45,25 +45,25 @@ export const committees: Committee[] = [
         "name": "Dr Fr Jossy P George",
         "role": "General Chair",
         "org": "Director, Bannerghatta Campus",
-        "image": "https://lh3.googleusercontent.com/d/1vjL1wt1-LQan7etAfyc6kDLjA-pS_XJq"
+        "image": "/images/committee/dr-fr-jossy-p-george.jpg"
       },
       {
         "name": "Dr Deepthi Das",
         "role": "General Chair",
         "org": "Associate Dean, School of Sciences",
-        "image": "https://lh3.googleusercontent.com/d/1zpRD5Q7ciQBvTOJ0W8rFE_mNt21XNSOm"
+        "image": "/images/committee/dr-deepthi-das.jpg"
       },
       {
         "name": "Dr Rupali Sunil Wagh",
         "role": "Conference Chair",
         "org": "HOD, Computer Science",
-        "image": "https://lh3.googleusercontent.com/d/1Tqa9DhNlZ9Ez__bTmKS68kO34EWU-B7T"
+        "image": "/images/committee/dr-rupali-sunil-wagh.jpg"
       },
       {
         "name": "Dr Nimitha John",
         "role": "Conference Chair",
         "org": "HOD, Statistics & Data Science",
-        "image": "https://lh3.googleusercontent.com/d/1NJl-DCLuvKRiswo9JWHSyxwkdbeXdY7r"
+        "image": "/images/committee/dr-nimitha-john.jpg"
       }
     ]
   },
@@ -74,37 +74,37 @@ export const committees: Committee[] = [
         "name": "Dr Vijander Singh",
         "role": "Norway",
         "org": "NTNU",
-        "image": "https://lh3.googleusercontent.com/d/1jjj-UT3DEYFupXYIz650lZH2mSc8pSYK"
+        "image": "/images/committee/dr-vijander-singh.jpg"
       },
       {
         "name": "Dr Mukesh Prasad",
         "role": "Australia",
         "org": "UTS Sydney",
-        "image": "https://lh3.googleusercontent.com/d/1d_40rR4f_Zm84B65DlvrkK-HAHJ5hMI_"
+        "image": "/images/committee/dr-mukesh-prasad.jpg"
       },
       {
         "name": "Prof Mohan Jacob",
         "role": "Australia",
         "org": "James Cook University",
-        "image": "https://lh3.googleusercontent.com/d/1ZCgfWdJ8Ji8T07PczgccIiPASK2yDsk1"
+        "image": "/images/committee/prof-mohan-jacob.jpg"
       },
       {
         "name": "Dr Anand Nayyar",
         "role": "Vietnam",
         "org": "Duy Tan University",
-        "image": "https://lh3.googleusercontent.com/d/1eMeWYjAOH8w_JE-Gd_0eOWr-HYFckSud"
+        "image": "/images/committee/dr-anand-nayyar.jpg"
       },
       {
         "name": "Dr Muhammad Hafidz Fazli",
         "role": "Malaysia",
         "org": "UTeM",
-        "image": "https://lh3.googleusercontent.com/d/1jIaqPMySE5_51RFKgr0MghzEGNMIyjug"
+        "image": "/images/committee/dr-muhammad-hafidz-fazli.jpg"
       },
       {
         "name": "Dr S.M. Warusia Mohamed",
         "role": "Malaysia",
         "org": "UTeM",
-        "image": "https://lh3.googleusercontent.com/d/1omMRv9RoaAxK1WitSKKEWHuxUc7yvxsO"
+        "image": "/images/committee/dr-s-m-warusia-mohamed.jpg"
       }
     ]
   },
@@ -115,19 +115,19 @@ export const committees: Committee[] = [
         "name": "Chengappa Munjandira",
         "role": "",
         "org": "HP Enterprise, Bangalore",
-        "image": "https://lh3.googleusercontent.com/d/1xPI9jEr6jUbtZA0v1aiw-K_6i6WPH-np"
+        "image": "/images/committee/chengappa-munjandira.jpg"
       },
       {
         "name": "Manjunath R Kounte",
         "role": "",
         "org": "Dean, HKBK College",
-        "image": "https://lh3.googleusercontent.com/d/1patiHCdOlY9GS3zhFFtyTk-N1_6fXb_k"
+        "image": "/images/committee/manjunath-r-kounte.jpg"
       },
       {
         "name": "Dr Sumana Maradithaya",
         "role": "",
         "org": "Chair, IEEE-CIS Bangalore",
-        "image": "https://lh3.googleusercontent.com/d/1Dza7AGcZ7K19ptBfXPPUG_CNJcDHqwK-"
+        "image": "/images/committee/dr-sumana-maradithaya.jpg"
       }
     ]
   },
@@ -138,349 +138,349 @@ export const committees: Committee[] = [
         "name": "Chandra J",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1FOeoVCV1wJPZUfXZpojA8PgMHoRABVSY"
+        "image": "/images/committee/chandra-j.jpg"
       },
       {
         "name": "Rohini V",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1KLhwLBqg6SLE6MdAx0U_AUWSEDyAb6bL"
+        "image": "/images/committee/rohini-v.jpg"
       },
       {
         "name": "Beaulah Soundarabai P",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1f2vc5AhHwx9h72KeehCocJPkF0xko4yY"
+        "image": "/images/committee/beaulah-soundarabai-p.jpg"
       },
       {
         "name": "Kirubanand V B",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1Ps9_3MJ9b9whzBu6qrMk0cJDq_t_kvjX"
+        "image": "/images/committee/kirubanand-v-b.jpg"
       },
       {
         "name": "Peter Augustin D",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/14uGOEj-KQWGU7H2R-0M-6lJEtwzHNzFE"
+        "image": "/images/committee/peter-augustin-d.jpg"
       },
       {
         "name": "Ashok Immanuel V",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/14pKzpmh8P5fCT4WK94iFRt83by17JFhu"
+        "image": "/images/committee/ashok-immanuel-v.jpg"
       },
       {
         "name": "Shoney Sebastian",
         "role": "Program Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1_pp2Z5GDtnK013AUo07KRlqaKMSoRs-r"
+        "image": "/images/committee/shoney-sebastian.jpg"
       },
       {
         "name": "Nizar Banu P K",
         "role": "Publication",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/14-L4FduOVy3gKtM4chLt8oZfnybhSQU0"
+        "image": "/images/committee/nizar-banu-p-k.jpg"
       },
       {
         "name": "Deepa V Jose",
         "role": "Publication",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1WBpKSnkDeNlRczD40dfbspAfUrPPB2M_"
+        "image": "/images/committee/deepa-v-jose.jpg"
       },
       {
         "name": "Kavitha R",
         "role": "Publication",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1z-eenGDAlrmfKG11TnJAgSr8vkPrF_O2"
+        "image": "/images/committee/kavitha-r.jpg"
       },
       {
         "name": "Nisha Varghese",
         "role": "Publication",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1v9A2t1ROjV0Shr_x_8uMu93Une4pdEzJ"
+        "image": "/images/committee/nisha-varghese.jpg"
       },
       {
         "name": "Somnath Sinha",
         "role": "Publication",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1OurHK5mrpYMPKpohVNNunELH40a2NgC3"
+        "image": "/images/committee/somnath-sinha.jpg"
       },
       {
         "name": "Ramamurthy B",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1oTyze2vQNkZ5EuWWkoxxeMBvmowfkDF6"
+        "image": "/images/committee/ramamurthy-b.jpg"
       },
       {
         "name": "Binayak Dutta",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1Q3OPksxJifHO5p3b8Usly7063d0zxspY"
+        "image": "/images/committee/binayak-dutta.jpg"
       },
       {
         "name": "Limna Das P",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1iMKQSKsROrfeAaWx7zLZ0ylBiCJxzRbc"
+        "image": "/images/committee/limna-das-p.jpg"
       },
       {
         "name": "Meenakshi Malviya",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1xpfIhM7URBSqEusqEewyYj39LhxsdgaN"
+        "image": "/images/committee/meenakshi-malviya.jpg"
       },
       {
         "name": "Neha Singhal",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1vtpYBE5el9K9EkauD1gpf_oqpA-fh--N"
+        "image": "/images/committee/neha-singhal.jpg"
       },
       {
         "name": "Sreeja C S",
         "role": "Track Chair",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1UXEOnMfvANpVyfBOvUuNnEDcw_Wx_8cz"
+        "image": "/images/committee/sreeja-c-s.jpg"
       },
       {
         "name": "Smitha Vinod",
         "role": "Publicity",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1U13MTsT7UoTxSRYYCTxz0cPFHM8bjuAH"
+        "image": "/images/committee/smitha-vinod.jpg"
       },
       {
         "name": "Ashwini Patil",
         "role": "Publicity",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1Q8KyHNmBaT2-GO9Whq3IFp6Sw11LL4wz"
+        "image": "/images/committee/ashwini-patil.jpg"
       },
       {
         "name": "Suresh K",
         "role": "Publicity",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/17M_G53LEKmE5djfEcsA0eyVcTj_dBeKi"
+        "image": "/images/committee/suresh-k.jpg"
       },
       {
         "name": "Vineetha K R",
         "role": "Publicity",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/15IDXJ2s0MJCU6vbbJd55BGAS_vhIbRPP"
+        "image": "/images/committee/vineetha-k-r.jpg"
       },
       {
-        "name": "Dr AMRUTHA K",
+        "name": "Dr Amrutha K",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1HWDFecaPlIIs6szPylf4YDB-WLuwGnxy"
+        "image": ""
       },
       {
-        "name": "Dr AROKIA PAUL RAJAN R",
+        "name": "Dr Arokia Paul Rajan R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1xcpRa_eG4XVyL57KUJfcMa2B4BcfI-zi"
+        "image": "/images/committee/dr-arokia-paul-rajan-r.jpg"
       },
       {
-        "name": "Dr BENITA JAISON",
+        "name": "Dr Benita Jaison",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1LCVy08EaBtanPjI56tBxfS-wYRpw3PlE"
+        "image": "/images/committee/dr-benita-jaison.jpg"
       },
       {
-        "name": "Dr CECIL DONALD A",
+        "name": "Dr Cecil Donald A",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/191n25snzOaixS2PZPY_uwkZ1yhs8WLBu"
+        "image": ""
       },
       {
-        "name": "Dr CHANTI S",
+        "name": "Dr Chanti S",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1Ut6oGtWlzMDKdQAl-o9yACpwKkUVsrZX"
+        "image": "/images/committee/dr-chanti-s.jpg"
       },
       {
-        "name": "Dr CYNTHIA T",
+        "name": "Dr Cynthia T",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1rrq5489DeAEpE78YM0zU_m93mNa8gwVW"
+        "image": "/images/committee/dr-cynthia-t.jpg"
       },
       {
-        "name": "Dr DEBABRATA SAMANTA",
+        "name": "Dr Debabrata Samanta",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1YhlbHMN9_ZXv2FZ1NiTJl1WVfV-mR5sH"
+        "image": "/images/committee/dr-debabrata-samanta.jpg"
       },
       {
-        "name": "Dr GOBI R",
+        "name": "Dr Gobi R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1lr9OrBjVuNDCHqA92W5O4bp63CcJWCjY"
+        "image": "/images/committee/dr-gobi-r.jpg"
       },
       {
-        "name": "Dr HELEN K JOY",
+        "name": "Dr Helen K Joy",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1BFlMRpJE2pneRrYsFea9wkudTNnstWJg"
+        "image": "/images/committee/dr-helen-k-joy.jpg"
       },
       {
-        "name": "Dr HUBERT SHANTHAN",
+        "name": "Dr Hubert Shanthan",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1MPwv-KJ3YRPD1lMMn9ptM_1K7wFwJSAd"
+        "image": "/images/committee/dr-hubert-shanthan.jpg"
       },
       {
-        "name": "Dr JOBIN FRANCIS",
+        "name": "Dr Jobin Francis",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1IniYeHWLFHhJjPBhu6CpusAlQmpX4HGP"
+        "image": "/images/committee/dr-jobin-francis.jpg"
       },
       {
-        "name": "Dr LOGESHWARAN J",
+        "name": "Dr Logeshwaran J",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1S2qqt3PGm--D36KndH1imzEALTA9zz-H"
+        "image": "/images/committee/dr-logeshwaran-j.jpg"
       },
       {
-        "name": "Dr MANASA N KULKARNI",
+        "name": "Dr Manasa N Kulkarni",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1wbDPf8kKmJswOyk95MMYn0Zy-TF5yg7v"
+        "image": "/images/committee/dr-manasa-n-kulkarni.jpg"
       },
       {
-        "name": "Dr MANJUNATHA HIREMATH",
+        "name": "Dr Manjunatha Hiremath",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1bf5QodIz9kbfjwC41RvgZNUX6ARapOTO"
+        "image": "/images/committee/dr-manjunatha-hiremath.jpg"
       },
       {
-        "name": "Dr MOHANA PRIYA T",
+        "name": "Dr Mohana Priya T",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1GQqX5iVroywt2sJ0kJu8MryjVMjYEoE7"
+        "image": "/images/committee/dr-mohana-priya-t.jpg"
       },
       {
-        "name": "Dr NAIVED GEORGE EAPEN",
+        "name": "Dr Naived George Eapen",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1GWRzHH8jAWOc4oMvpumMp09eLuXhNPpJ"
+        "image": "/images/committee/dr-naived-george-eapen.jpg"
       },
       {
-        "name": "Dr NEETHA S S",
+        "name": "Dr Neetha S S",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1Fii71Oes6VpuYglEo3Yt67VGw6YJTGGQ"
+        "image": "/images/committee/dr-neetha-s-s.jpg"
       },
       {
-        "name": "Dr NEW BEGIN M",
+        "name": "Dr New Begin M",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1TB8Ycn92SakFT-vwpmf8sSOShNSk7ZL0"
+        "image": "/images/committee/dr-new-begin-m.jpg"
       },
       {
-        "name": "Dr NISMON RIO R",
+        "name": "Dr Nismon Rio R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1JwPmor0SSm4xfP-F-u1PD1tQ6QcT1Uy_"
+        "image": "/images/committee/dr-nismon-rio-r.jpg"
       },
       {
-        "name": "Dr PRAVEEN V P",
+        "name": "Dr Praveen V P",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1JufYjLa4rqTDXTce7u-xb2FRurePb-ve"
+        "image": "/images/committee/dr-praveen-v-p.jpg"
       },
       {
-        "name": "Dr RAJESH KANNA R",
+        "name": "Dr Rajesh Kanna R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1-LZSr5_IwCp7J-w5ZpIEqne0dHrXcEuv"
+        "image": "/images/committee/dr-rajesh-kanna-r.jpg"
       },
       {
-        "name": "Dr RESMI K R",
+        "name": "Dr Resmi K R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1yMDoCBcimxLTj_6JOOumnFOcIhLwHIN1"
+        "image": "/images/committee/dr-resmi-k-r.jpg"
       },
       {
-        "name": "Dr SAGAYA AURELIA P",
+        "name": "Dr Sagaya Aurelia P",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1edMU88jteutZpAUBVOBvxLUYTsKveHB8"
+        "image": "/images/committee/dr-sagaya-aurelia-p.jpg"
       },
       {
-        "name": "Dr SANDEEP J",
+        "name": "Dr Sandeep J",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1ZrQcpmffoznQgh52VLDTBZ2vOsMQ0jg4"
+        "image": "/images/committee/dr-sandeep-j.jpg"
       },
       {
-        "name": "Dr SANGEETHA G",
+        "name": "Dr Sangeetha G",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1-jEjP61Dk-T4CvNeiWInJxTP4Pw2LO0F"
+        "image": "/images/committee/dr-sangeetha-g.jpg"
       },
       {
-        "name": "Dr SARAVANAN K N",
+        "name": "Dr Saravanan K N",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1cw8nXmBnbv5Z64fWamnI3LBFB_jjjsIJ"
+        "image": "/images/committee/dr-saravanan-k-n.jpg"
       },
       {
-        "name": "Dr SHIVANGI SINGH",
+        "name": "Dr Shivangi Singh",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1wIMSMPswFqTHUUCo9pT4dlUvsb_-bCxb"
+        "image": "/images/committee/dr-shivangi-singh.jpg"
       },
       {
-        "name": "Dr SMERA C",
+        "name": "Dr Smera C",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1219gvH8bq7F1B8t20gbRsRjbD88DZD70"
+        "image": "/images/committee/dr-smera-c.jpg"
       },
       {
-        "name": "Dr SRIDEVI R",
+        "name": "Dr Sridevi R",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1O338nv_X-tQ3nTaVJASTrg96KCMl2PyB"
+        "image": "/images/committee/dr-sridevi-r.jpg"
       },
       {
-        "name": "Dr SUDHAKAR T",
+        "name": "Dr Sudhakar T",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1ebqQkpJCPzm9ZXrAF5kLxgcofoGY3jG5"
+        "image": "/images/committee/dr-sudhakar-t.jpg"
       },
       {
-        "name": "Dr SURABHI SAXENA",
+        "name": "Dr Surabhi Saxena",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1AIZtUJmI_bw8a_5IBBWQv3Sd8owfEGyn"
+        "image": "/images/committee/dr-surabhi-saxena.jpg"
       },
       {
-        "name": "Dr SYAM MOHAN E",
+        "name": "Dr Syam Mohan E",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1_tQmjjNp-1BP9MtkTe6MaUFeWRsCIHk5"
+        "image": "/images/committee/dr-syam-mohan-e.jpg"
       },
       {
-        "name": "Dr TEGIL J JOHN",
+        "name": "Dr Tegil J John",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1kUwS6BDq6GzvAzDoJuns7PGqPXJSMzhZ"
+        "image": "/images/committee/dr-tegil-j-john.jpg"
       },
       {
-        "name": "Dr THIRUNAVUKKARASU V",
+        "name": "Dr Thirunavukkarasu V",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1cP1VNurEJ5on_ntRi-V0qShs7jGleTh0"
+        "image": "/images/committee/dr-thirunavukkarasu-v.jpg"
       },
       {
-        "name": "Dr VAIDHEHI V",
+        "name": "Dr Vaidhehi V",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/122S5EIOZ9qgUDibrYmqblLakQ1PgTfai"
+        "image": "/images/committee/dr-vaidhehi-v.jpg"
       },
       {
-        "name": "Dr VIJAY ARPUTHARAJ J",
+        "name": "Dr Vijay Arputharaj J",
         "role": "Committee Member",
         "org": "",
-        "image": "https://lh3.googleusercontent.com/d/1DIL0zMsrG2zK3zwIsWxafap-tO6aeOJm"
+        "image": ""
       }
     ]
   }

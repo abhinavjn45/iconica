@@ -17,7 +17,7 @@ export default function Portrait({ person, label }: { person: Person; label?: st
   return (
     <li className="portrait">
       <div className="frame">
-        {failed ? (
+        {failed || !person.image ? (
           <span aria-hidden="true">{initials(person.name)}</span>
         ) : (
           <img src={person.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
