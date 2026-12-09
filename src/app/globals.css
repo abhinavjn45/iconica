@@ -120,3 +120,11 @@
     animation: none;
   }
 }
+
+/* Blocks that fade in on scroll (Reveal.tsx) are shown at once for people who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

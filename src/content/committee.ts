@@ -60,10 +60,10 @@ export const committees: Committee[] = [
         "image": "/images/committee/dr-rupali-sunil-wagh.jpg"
       },
       {
-        "name": "Dr Nimitha John",
+        "name": "Dr Gobi Ramasamy",
         "role": "Conference Chair",
-        "org": "HOD, Statistics & Data Science",
-        "image": "/images/committee/dr-nimitha-john.jpg"
+        "org": "",
+        "image": "/images/committee/dr-gobi-r.jpg"
       }
     ]
   },
@@ -313,12 +313,6 @@ export const committees: Committee[] = [
         "role": "Committee Member",
         "org": "",
         "image": "/images/committee/dr-debabrata-samanta.jpg"
-      },
-      {
-        "name": "Dr Gobi R",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-gobi-r.jpg"
       },
       {
         "name": "Dr Helen K Joy",

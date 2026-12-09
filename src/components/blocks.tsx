@@ -1,4 +1,4 @@
-import { CalendarDays, FileText, Info, Mail, MapPin } from "lucide-react";
+import { CalendarDays, FileText, Info, Landmark, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -224,6 +224,9 @@ export function Page({
                   </Fact>
                   <Fact icon={<MapPin aria-hidden="true" />} label="Venue">
                     {conference.venue}
+                  </Fact>
+                  <Fact icon={<Landmark aria-hidden="true" />} label="Organised by">
+                    {conference.organisers}
                   </Fact>
                   <Fact icon={<FileText aria-hidden="true" />} label="Full papers due">
                     31 May 2027

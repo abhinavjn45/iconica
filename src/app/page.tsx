@@ -42,7 +42,11 @@ const eventData = {
       addressCountry: "IN",
     },
   },
-  organizer: { "@id": abs("/#organizer") },
+  organizer: {
+    "@type": "Organization",
+    name: `${conference.organisers}, CHRIST (Deemed to be University)`,
+    parentOrganization: { "@id": abs("/#organizer") },
+  },
   about: tracks,
 };
 
@@ -106,7 +110,7 @@ export default function Home() {
               Next-Gen Intelligent Computing and Applications
             </h1>
             <p className="mt-6 max-w-[38em] text-[1.02rem] text-white/80">
-              Organised by the Centre for Artificial Intelligence and the Department of Computer Science. Technically
+              Organised by the Department of Computer Science and the Centre for Artificial Intelligence. Technically
               co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society.
             </p>
             <div className={cn(s.btns, "mt-9")}>
@@ -132,7 +136,7 @@ export default function Home() {
       {/* Facts bar: sits across the bottom edge of the banner. */}
       <div className="wrap relative z-10 -mt-[58px] max-md:-mt-12">
         <Card className="block gap-0 rounded-lg p-0 shadow-[0_24px_48px_-28px_rgba(8,19,48,0.45)] ring-0">
-          <dl className="grid grid-cols-[1fr_1.15fr_1.15fr_1.4fr] gap-px bg-border text-base max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
+          <dl className="grid grid-cols-[1fr_1.1fr_1.5fr_1.3fr] gap-px bg-border text-base max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
           <Fact icon={<CalendarDays aria-hidden="true" />} name="Date">
             {conference.dates}
           </Fact>
@@ -140,7 +144,7 @@ export default function Home() {
             CHRIST (Deemed to be University), Bengaluru
           </Fact>
           <Fact icon={<Landmark aria-hidden="true" />} name="Organised by">
-            Centre for Artificial Intelligence
+            {conference.organisers}
           </Fact>
           <Countdown />
           </dl>
@@ -153,8 +157,8 @@ export default function Home() {
             <Eyebrow>About the conference</Eyebrow>
             <h2 className={title.h2}>An academic forum for intelligent computing</h2>
             <p className="mt-5">
-              ICONICA is the International Conference on Next-Gen Intelligent Computing and Applications, hosted at
-              CHRIST (Deemed to be University), Bengaluru. The 2027 edition takes place on {conference.dates}.
+              ICONICA is the International Conference on Next-Gen Intelligent Computing and Applications, organised by the{" "}
+              {conference.organisers} at CHRIST (Deemed to be University), Bengaluru. The 2027 edition takes place on {conference.dates}.
             </p>
             <p className="mt-3 text-[0.94rem] text-muted-foreground">
               It brings together researchers, academicians, industry experts and practitioners through peer-reviewed
@@ -209,14 +213,14 @@ export default function Home() {
           </Reveal>
 
           <Reveal className="mt-14">
-            <RuleHead note="The conference is organised by CHRIST (Deemed to be University) with its technical co-sponsor and partner.">
+            <RuleHead note="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and partner.">
               Organisers and partners
             </RuleHead>
             <ul className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
               {[
-                { name: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190 },
-                { name: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107 },
-                { name: "With", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120 },
+                { name: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: conference.organisers },
+                { name: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107, text: "IEEE Bangalore Section and IEEE Computational Intelligence Society" },
+                { name: "With", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
               ].map((p) => (
                 <li key={p.name}>
                   <Card className={cn(card, "gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
@@ -225,6 +229,7 @@ export default function Home() {
                     </CardHeader>
                     <CardContent className="grid place-items-center">
                       <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
+                      {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">{p.text}</p> : null}
                     </CardContent>
                   </Card>
                 </li>
@@ -247,7 +252,7 @@ export default function Home() {
               <Card key={p.name} className={cn(card, "py-5 text-base [--card-spacing:--spacing(5)]")}>
                 <CardContent>
                   <ul>
-                    <Portrait person={p} detail={`${p.role} · ${p.org}`} />
+                    <Portrait person={p} detail={[p.role, p.org].filter(Boolean).join(" · ")} />
                   </ul>
                 </CardContent>
               </Card>

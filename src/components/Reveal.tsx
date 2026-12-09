@@ -1,15 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 /**
- * Fades its content up the first time it scrolls into view. People who ask for reduced motion get
- * the content as it is, and without JavaScript the layout's <noscript> rule shows it.
+ * Fades its content up the first time it scrolls into view. The same markup is rendered for everyone;
+ * a rule in globals.css shows the content at once for people who ask for reduced motion, and the
+ * layout's <noscript> rule does the same without JavaScript.
  */
 export default function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  const still = useReducedMotion();
-  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div
       data-reveal

@@ -10,6 +10,7 @@ export const conference = {
   title: "Next-Gen Intelligent Computing and Applications",
   dates: "25–26 November 2027",
   venue: "CHRIST (Deemed to be University), Bengaluru, India",
+  organisers: "Department of Computer Science and Centre for Artificial Intelligence",
   city: "Bengaluru, India",
   email: "iconica@christuniversity.in",
   proceedings2026: "https://ieeexplore.ieee.org/xpl/conhome/11736170/proceeding",

@@ -32,7 +32,7 @@ export default function Footer() {
             <img src="/images/ieee-logo-white.png" alt="IEEE" width={75} height={42} className="h-[42px] w-auto" />
           </div>
           <p className="mt-5 max-w-[26em]">
-            Centre for Artificial Intelligence and Department of Computer Science, CHRIST (Deemed to be University).
+            {conference.organisers}, CHRIST (Deemed to be University).
             Technically co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society.
           </p>
           <p className="mt-3">
@@ -94,7 +94,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[0.75rem] text-white/55">
-          <p>© 2027 ICONICA. Centre for Artificial Intelligence, CHRIST (Deemed to be University).</p>
+          <p>© 2027 ICONICA. {conference.organisers}, CHRIST (Deemed to be University).</p>
           <a href="#top" className="inline-flex items-center gap-1.5 font-semibold">
             Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
           </a>
