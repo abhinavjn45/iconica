@@ -63,7 +63,7 @@ export default function CommitteePage() {
         </Group>
       ))}
 
-      <Group title={tpc.title}>
+      <Group title="Technical Programme Committee">
         {tpc.people.map((p) => (
           // The source lists each chair's country in the role field.
           <Portrait key={p.name} person={p} detail={[p.org, p.role].filter(Boolean).join(", ")} />

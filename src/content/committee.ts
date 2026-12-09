@@ -71,6 +71,18 @@ export const committees: Committee[] = [
     "title": "Technical Programme Committee Chairs",
     "people": [
       {
+        "name": "Dr Arokia Paul Rajan R",
+        "role": "India",
+        "org": "CHRIST (Deemed to be University)",
+        "image": "/images/committee/dr-arokia-paul-rajan-r.jpg"
+      },
+      {
+        "name": "Dr Helen K Joy",
+        "role": "India",
+        "org": "CHRIST (Deemed to be University)",
+        "image": "/images/committee/dr-helen-k-joy.jpg"
+      },
+      {
         "name": "Dr Vijander Singh",
         "role": "Norway",
         "org": "NTNU",
@@ -139,6 +151,12 @@ export const committees: Committee[] = [
         "role": "Organising Chair",
         "org": "",
         "image": "/images/committee/dr-rajesh-kanna-r.jpg"
+      },
+      {
+        "name": "Dr Sudhakar T",
+        "role": "Finance Chair",
+        "org": "",
+        "image": "/images/committee/dr-sudhakar-t.jpg"
       },
       {
         "name": "Chandra J",
@@ -273,16 +291,16 @@ export const committees: Committee[] = [
         "image": "/images/committee/vineetha-k-r.jpg"
       },
       {
+        "name": "Dr Syam Mohan E",
+        "role": "Publicity",
+        "org": "",
+        "image": "/images/committee/dr-syam-mohan-e.jpg"
+      },
+      {
         "name": "Dr Amrutha K",
         "role": "Committee Member",
         "org": "",
         "image": ""
-      },
-      {
-        "name": "Dr Arokia Paul Rajan R",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-arokia-paul-rajan-r.jpg"
       },
       {
         "name": "Dr Benita Jaison",
@@ -313,12 +331,6 @@ export const committees: Committee[] = [
         "role": "Committee Member",
         "org": "",
         "image": "/images/committee/dr-debabrata-samanta.jpg"
-      },
-      {
-        "name": "Dr Helen K Joy",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-helen-k-joy.jpg"
       },
       {
         "name": "Dr Hubert Shanthan",
@@ -435,22 +447,10 @@ export const committees: Committee[] = [
         "image": "/images/committee/dr-sridevi-r.jpg"
       },
       {
-        "name": "Dr Sudhakar T",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-sudhakar-t.jpg"
-      },
-      {
         "name": "Dr Surabhi Saxena",
         "role": "Committee Member",
         "org": "",
         "image": "/images/committee/dr-surabhi-saxena.jpg"
-      },
-      {
-        "name": "Dr Syam Mohan E",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-syam-mohan-e.jpg"
       },
       {
         "name": "Dr Tegil J John",

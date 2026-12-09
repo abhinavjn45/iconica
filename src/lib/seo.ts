@@ -3,7 +3,7 @@ import { conference, siteUrl } from "@/content/site";
 
 export const siteName = conference.short;
 export const siteDescription =
-  "ICONICA 2027, the Second International Conference on Next-Gen Intelligent Computing and Applications. 25–26 November 2027, CHRIST (Deemed to be University), Bengaluru, India. Organised by the Department of Computer Science and Centre for Artificial Intelligence. Technically co-sponsored by IEEE.";
+  "ICONICA 2027, the Second International Conference on Next-Gen Intelligent Computing and Applications. 25–26 November 2027, CHRIST (Deemed to be University), Bengaluru, India. Organised by the Department of Computer Science and Centre for Artificial Intelligence. Technically co-sponsored by IEEE. Academic partner: THWS.";
 
 /** The share card shown when a link to the site is posted (1200 × 630). */
 export const shareImage = {

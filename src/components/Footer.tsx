@@ -33,7 +33,9 @@ export default function Footer() {
           </div>
           <p className="mt-5 max-w-[26em]">
             {conference.organisers}, CHRIST (Deemed to be University).
-            Technically co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society.
+            Technically co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society. Academic
+            partner: {conference.academicPartner}. Industry partners:{" "}
+            {conference.industryPartners.join(", ")}.
           </p>
           <p className="mt-3">
             <a

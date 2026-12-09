@@ -11,6 +11,8 @@ export const conference = {
   dates: "25–26 November 2027",
   venue: "CHRIST (Deemed to be University), Bengaluru, India",
   organisers: "Department of Computer Science and Centre for Artificial Intelligence",
+  industryPartners: ["NVIDIA", "HP", "IBM", "Salesforce"],
+  academicPartner: "Technical University of Applied Sciences Würzburg-Schweinfurt (THWS), Germany",
   city: "Bengaluru, India",
   email: "iconica@christuniversity.in",
   proceedings2026: "https://ieeexplore.ieee.org/xpl/conhome/11736170/proceeding",

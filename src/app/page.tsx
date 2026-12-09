@@ -122,7 +122,8 @@ export default function Home() {
             </h1>
             <p className="rise mt-6 max-w-[38em] text-[1.02rem] text-white/80 [--d:260ms]">
               Organised by the Department of Computer Science and the Centre for Artificial Intelligence. Technically
-              co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society.
+              co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society. Academic partner:
+              THWS. Industry partners: {conference.industryPartners.join(", ")}.
             </p>
             <div className={cn(s.btns, "rise mt-9 [--d:380ms]")}>
               <Link className={cn(btn.primary, "h-12 px-7 text-[0.94rem]")} href="/call-for-papers/">
@@ -233,6 +234,14 @@ export default function Home() {
                 </dd>
               </div>
               <div>
+                <dt>Academic partner</dt>
+                <dd>{conference.academicPartner}</dd>
+              </div>
+              <div>
+                <dt>Industry partners</dt>
+                <dd>{conference.industryPartners.join(", ")}</dd>
+              </div>
+              <div>
                 <dt>Format</dt>
                 <dd>Peer-reviewed sessions, invited talks, industry forums</dd>
               </div>
@@ -248,14 +257,14 @@ export default function Home() {
           </Reveal>
 
           <Reveal className="mt-14">
-            <RuleHead note="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and partner.">
+            <RuleHead note="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and academic partner.">
               Organisers and partners
             </RuleHead>
             <ul className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
               {[
                 { name: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: conference.organisers },
                 { name: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107, text: "IEEE Bangalore Section and IEEE Computational Intelligence Society" },
-                { name: "With", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
+                { name: "Academic partner", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
               ].map((p) => (
                 <li key={p.name}>
                   <Card className={cn(card, "lift gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
@@ -265,6 +274,21 @@ export default function Home() {
                     <CardContent className="grid place-items-center">
                       <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
                       {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">{p.text}</p> : null}
+                    </CardContent>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal className="mt-12">
+            <RuleHead>Industry partners</RuleHead>
+            <ul className="grid grid-cols-4 gap-3 max-[760px]:grid-cols-2">
+              {conference.industryPartners.map((name) => (
+                <li key={name}>
+                  <Card className={cn(card, "lift grid h-[104px] place-items-center py-0")}>
+                    <CardContent>
+                      <p className="font-heading text-[1.7rem] leading-none font-medium tracking-[-0.01em] text-primary">{name}</p>
                     </CardContent>
                   </Card>
                 </li>
