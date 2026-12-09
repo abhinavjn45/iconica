@@ -59,6 +59,21 @@ export default function Header() {
   const [sheet, setSheet] = useState(false); // the phone and tablet menu
 
   // Close everything after navigating.
+  // A link to the page you are already on scrolls back to the top.
+  useEffect(() => {
+    const same = (a: string, b: string) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target === "_blank" || link.origin !== location.origin || link.hash) return;
+      if (!same(link.pathname, location.pathname)) return;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useEffect(() => {
     setMenu("");
     setSheet(false);

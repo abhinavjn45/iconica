@@ -1,4 +1,4 @@
-import { ArrowUp, CalendarDays, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, CalendarDays, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { conference } from "@/content/site";
 
@@ -99,8 +99,10 @@ export default function Footer() {
           <p>© 2027 ICONICA. {conference.organisers}, CHRIST (Deemed to be University).</p>
           <p>
             Designed and developed by{" "}
-            <a href="https://adarshg.dev" target="_blank" rel="noopener" className="font-semibold text-white/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold">
+            <a href="https://adarshg.dev" target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 font-semibold underline! decoration-gold decoration-1 underline-offset-4 transition-colors">
               Adarsh Gupta
+              <ArrowUpRight className="size-3.5 text-gold" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
           <a href="#top" className="inline-flex items-center gap-1.5 font-semibold">
