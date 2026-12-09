@@ -14,10 +14,10 @@ export const conference = {
 };
 
 export const importantDates = [
-  { event: "Full paper submission deadline", date: "31 May 2027", note: "Deadline for submitting full research papers." },
-  { event: "Notification of acceptance", date: "06 September 2027", note: "Authors receive the outcome of the review process." },
-  { event: "Camera-ready paper submission", date: "15 October 2027", note: "Deadline for submitting the camera-ready paper." },
-  { event: "Conference", date: "25–26 November 2027", note: "CHRIST (Deemed to be University), Bengaluru, India." },
+  { event: "Full paper submission deadline", short: "Full papers due", iso: "2027-05-31", date: "31 May 2027", note: "Deadline for submitting full research papers." },
+  { event: "Notification of acceptance", short: "Acceptance notified", iso: "2027-09-06", date: "06 September 2027", note: "Authors receive the outcome of the review process." },
+  { event: "Camera-ready paper submission", short: "Camera-ready papers", iso: "2027-10-15", date: "15 October 2027", note: "Deadline for submitting the camera-ready paper." },
+  { event: "Conference", short: "Conference", iso: "2027-11-25", date: "25–26 November 2027", note: "CHRIST (Deemed to be University), Bengaluru, India." },
 ];
 
 export const tracks = [
@@ -59,6 +59,7 @@ const partners: NavLink[] = [
 ];
 
 export const sections = { about, authors, partners };
+export const sectionNames = { about: "About", authors: "For authors", partners: "Partners" };
 export type SectionKey = keyof typeof sections;
 
 export const mainNav: NavEntry[] = [

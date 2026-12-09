@@ -1,84 +1,80 @@
 import Link from "next/link";
+import Axis from "@/components/Axis";
+import { DaysTo } from "@/components/AxisNow";
 import Portrait from "@/components/Portrait";
-import { ArrowList, Title } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { committees } from "@/content/committee";
-import { conference, importantDates, tracks } from "@/content/site";
-
-const quickLinks = [
-  { label: "Call for Papers", href: "/call-for-papers/" },
-  { label: "Guidelines for Submission", href: "/submission-guidelines/" },
-  { label: "Important Dates", href: "/important-dates/" },
-  { label: "Registration and Fee", href: "/registration/" },
-  { label: "Venue and Travel", href: "/venue/" },
-  { label: "Organising Committee", href: "/committee/" },
-  { label: "Call for Sponsors", href: "/sponsors/" },
-];
+import { conference, tracks } from "@/content/site";
 
 export default function Home() {
   const chairs = committees[1].people;
 
   return (
     <>
-      <section className="hero hero-photo">
-        <div className="wrap">
-          <p className="hero-edition">{conference.edition}</p>
-          <h1>
-            Next-Gen Intelligent Computing <span>and Applications</span>
-          </h1>
-          <p className="hero-when">
-            {conference.short} · {conference.dates} · {conference.city}
-          </p>
-          <p className="hero-by">
-            Organised by the Centre for Artificial Intelligence and the Department of Computer Science, CHRIST (Deemed
-            to be University), Bengaluru. Technically co-sponsored by IEEE Bangalore Section and IEEE Computational
-            Intelligence Society.
-          </p>
-          <div className="btns">
-            <Link className="btn btn-amber" href="/call-for-papers/">
-              Call for Papers
-            </Link>
-            <Link className="btn btn-navy" href="/important-dates/">
-              Important Dates
-            </Link>
-            <Link className="btn btn-line" href="/programme/">
-              Activities at a Glance
-            </Link>
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <Eyebrow>{conference.short} · Second International Conference on</Eyebrow>
+            <h1>Next-Gen Intelligent Computing and Applications</h1>
+            <p className="hero-by">
+              Organised by the Centre for Artificial Intelligence and the Department of Computer Science, CHRIST
+              (Deemed to be University), Bengaluru. Technically co-sponsored by IEEE Bangalore Section and IEEE
+              Computational Intelligence Society.
+            </p>
+            <div className="btns">
+              <Link className="btn btn-primary" href="/call-for-papers/">
+                Call for Papers
+              </Link>
+              <Link className="btn btn-line" href="/programme/">
+                Activities at a Glance
+              </Link>
+            </div>
+            <dl className="hero-facts">
+              <div>
+                <dt>Dates</dt>
+                <dd>{conference.dates}</dd>
+              </div>
+              <div>
+                <dt>Venue</dt>
+                <dd>CHRIST (Deemed to be University), Bengaluru</dd>
+              </div>
+            </dl>
           </div>
+          <figure className="hero-figure">
+            <img
+              src="/images/campus.jpg"
+              alt="Central Campus of CHRIST (Deemed to be University), Bengaluru"
+              width={1440}
+              height={802}
+            />
+            <figcaption>Central Campus, CHRIST (Deemed to be University), Bengaluru</figcaption>
+          </figure>
         </div>
-        <figure className="hero-figure">
-          <img src="/images/campus.jpg" alt="Central Campus of CHRIST (Deemed to be University), Bengaluru" width={1440} height={802} />
-        </figure>
       </section>
 
-      <div className="wrap">
-        <dl className="facts">
-          <div>
-            <dt>Conference dates</dt>
-            <dd>25–26 November 2027</dd>
+      <section className="dates-band" aria-labelledby="dates-h">
+        <div className="wrap">
+          <div className="dates-head">
+            <div>
+              <Eyebrow>Key dates</Eyebrow>
+              <h2 id="dates-h">From submission to conference</h2>
+            </div>
+            <DaysTo />
           </div>
-          <div>
-            <dt>Full paper submission</dt>
-            <dd>31 May 2027</dd>
-          </div>
-          <div>
-            <dt>Notification of acceptance</dt>
-            <dd>06 September 2027</dd>
-          </div>
-          <div>
-            <dt>Camera-ready paper</dt>
-            <dd>15 October 2027</dd>
-          </div>
-        </dl>
-      </div>
+          <Axis />
+          <p className="dates-foot">
+            Any changes or extensions will be announced on this website. <Link href="/important-dates/">Important dates →</Link>
+          </p>
+        </div>
+      </section>
 
       <section className="section">
-        <div className="wrap cols">
-          <div className="flow">
-            <Title a="About" b="ICONICA 2027" />
-            <p>
-              The International Conference on Next-Gen Intelligent Computing and Applications (ICONICA 2027) is an
-              academic forum dedicated to advancing research in artificial intelligence, computational intelligence,
-              data-driven systems and emerging computing architectures.
+        <div className="wrap split">
+          <div>
+            <Eyebrow>About the conference</Eyebrow>
+            <p className="statement">
+              An academic forum for research in artificial intelligence, computational intelligence, data-driven
+              systems and emerging computing architectures.
             </p>
             <p>
               The conference brings together researchers, academicians, industry experts and practitioners through
@@ -89,111 +85,112 @@ export default function Home() {
             </p>
             <p>
               <Link className="more" href="/about/">
-                Read more about the conference
+                About ICONICA 2027
               </Link>
             </p>
           </div>
-          <div>
-            <Title as="h3" a="Quick" b="Links" />
-            <div style={{ marginTop: 12 }}>
-              <ArrowList links={quickLinks} />
+          <dl className="ledger">
+            <div>
+              <dt>Organised by</dt>
+              <dd>Centre for Artificial Intelligence and Department of Computer Science, CHRIST (Deemed to be University)</dd>
             </div>
-          </div>
+            <div>
+              <dt>Technical co-sponsors</dt>
+              <dd>
+                <Link href="/ieee/">IEEE Bangalore Section</Link> and{" "}
+                <Link href="/ieee-cis/">IEEE Computational Intelligence Society</Link>
+              </dd>
+            </div>
+            <div>
+              <dt>Format</dt>
+              <dd>Peer-reviewed technical sessions, invited talks, industry forums and student innovation platforms</dd>
+            </div>
+            <div>
+              <dt>Previous edition</dt>
+              <dd>
+                <a href={conference.proceedings2026} target="_blank" rel="noopener">
+                  ICONICA 2026 proceedings on IEEE Xplore
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="section section-pale">
-        <div className="wrap cols cols-even">
-          <div className="flow">
-            <Title a="Important" b="Dates" />
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Milestone</th>
-                    <th scope="col">Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {importantDates.map((d) => (
-                    <tr key={d.event}>
-                      <th scope="row">{d.event}</th>
-                      <td className="date">{d.date}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      <section className="section section-panel">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <Eyebrow>Research tracks</Eyebrow>
+              <h2 className="title">Eight areas of intelligent computing</h2>
             </div>
-            <p className="small">
-              Any changes or extensions will be announced on this website.{" "}
-              <Link href="/important-dates/">Full timeline</Link>
-            </p>
-          </div>
-          <div className="flow">
-            <Title a="Research" b="Tracks" />
-            <ul className="tracks">
-              {tracks.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <p className="small">
+            <p>
               Indicative topics from the previous edition. The confirmed scope will be published in the{" "}
               <Link href="/call-for-papers/">Call for Papers</Link>.
             </p>
           </div>
+          <ol className="index">
+            {tracks.map((t, i) => (
+              <li key={t}>
+                <span>T{String(i + 1).padStart(2, "0")}</span>
+                {t}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap flow">
-          <Title a="Conference" b="Leadership" />
-          <ul className="portraits portraits-lg">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <Eyebrow>Conference leadership</Eyebrow>
+              <h2 className="title">General and conference chairs</h2>
+            </div>
+            <p>
+              <Link className="more" href="/committee/">
+                Full organising committee
+              </Link>
+            </p>
+          </div>
+          <ul className="portraits">
             {chairs.map((p) => (
               <Portrait key={p.name} person={p} />
             ))}
           </ul>
-          <p>
-            <Link className="more" href="/committee/">
-              View the full organising committee
-            </Link>
-          </p>
         </div>
       </section>
 
-      <section className="section section-pale">
-        <div className="wrap flow">
-          <Title a="Organisers and" b="Technical Co-Sponsors" />
-          <div className="logos-caption">
+      <section className="section section-tight">
+        <div className="wrap">
+          <div className="partners">
             <div>
-              <img src="/images/christ-logo.png" alt="CHRIST (Deemed to be University)" width={190} height={60} />
               <span className="label">Organised by</span>
-              <p>
-                Centre for Artificial Intelligence and Department of Computer Science, CHRIST (Deemed to be
-                University), Bengaluru
-              </p>
+              <img src="/images/christ-logo.png" alt="CHRIST (Deemed to be University)" width={190} height={60} />
+              <p>Centre for Artificial Intelligence and Department of Computer Science</p>
             </div>
             <div>
-              <img src="/images/ieee-logo.svg" alt="IEEE" width={107} height={60} />
               <span className="label">Technically co-sponsored by</span>
+              <img src="/images/ieee-logo.svg" alt="IEEE" width={107} height={60} />
               <p>IEEE Bangalore Section and IEEE Computational Intelligence Society</p>
             </div>
             <div>
-              <img src="/images/thws-logo.png" alt="THWS" width={120} height={60} />
               <span className="label">With</span>
-              <p>THWS, Technical University of Applied Sciences Würzburg-Schweinfurt</p>
+              <img src="/images/thws-logo.png" alt="THWS" width={120} height={60} />
+              <p>Technical University of Applied Sciences Würzburg-Schweinfurt</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap cols cols-even">
-          <div className="flow">
-            <Title a="Venue and" b="Travel" />
+      <section className="section section-panel">
+        <div className="wrap split split-even">
+          <div>
+            <Eyebrow>Venue and travel</Eyebrow>
+            <h2 className="title">CHRIST (Deemed to be University), Bengaluru</h2>
             <p>
-              ICONICA 2027 is hosted by CHRIST (Deemed to be University), established in 1969 and administered by the
-              Carmelites of Mary Immaculate (CMI). Bengaluru is served by Kempegowda International Airport (BLR) and
-              by rail and inter-city bus.
+              Established in 1969 and administered by the Carmelites of Mary Immaculate (CMI). Bengaluru is served by
+              Kempegowda International Airport (BLR) and by rail and inter-city bus.
             </p>
             <address>
               Dharmaram College Post, Hosur Road,
@@ -201,7 +198,7 @@ export default function Home() {
               Bengaluru – 560029, Karnataka, India
             </address>
             <div className="btns">
-              <Link className="btn btn-navy" href="/venue/">
+              <Link className="btn btn-dark" href="/venue/">
                 Venue and Travel
               </Link>
               <a className="btn btn-line" href={conference.directions} target="_blank" rel="noopener">
@@ -209,11 +206,12 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="flow">
-            <Title a="Call for" b="Sponsors" />
+          <div>
+            <Eyebrow>Call for sponsors</Eyebrow>
+            <h2 className="title">Partner with ICONICA 2027</h2>
             <p>
               Companies, technology providers, research organisations, publishers and public-sector institutions are
-              invited to explore sponsorship and partnership opportunities with ICONICA 2027.
+              invited to explore sponsorship and partnership opportunities.
             </p>
             <div className="btns">
               <Link className="btn btn-line" href="/sponsors/">
@@ -223,6 +221,20 @@ export default function Home() {
                 {conference.email}
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="closing">
+        <div className="wrap">
+          <h2>Full papers are due 31 May 2027.</h2>
+          <div className="btns">
+            <Link className="btn btn-primary" href="/call-for-papers/">
+              Call for Papers
+            </Link>
+            <Link className="btn btn-line" href="/submission-guidelines/">
+              Guidelines for Submission
+            </Link>
           </div>
         </div>
       </section>

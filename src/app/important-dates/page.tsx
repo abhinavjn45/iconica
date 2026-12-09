@@ -19,7 +19,7 @@ export default function ImportantDates() {
       intro="Key milestones for paper submission, acceptance notifications and camera-ready preparation."
     >
       <div className="table-wrap">
-        <table>
+        <table className="stack">
           <thead>
             <tr>
               <th scope="col">Milestone</th>
@@ -49,8 +49,8 @@ export default function ImportantDates() {
         Authors should read the Call for Papers and the Guidelines for Submission before preparing a manuscript.
       </p>
       <p className="btns">
-        <Link className="btn btn-amber" href="/call-for-papers/">Call for Papers</Link>
-        <Link className="btn btn-navy" href="/submission-guidelines/">Guidelines for Submission</Link>
+        <Link className="btn btn-primary" href="/call-for-papers/">Call for Papers</Link>
+        <Link className="btn btn-dark" href="/submission-guidelines/">Guidelines for Submission</Link>
         <a className="btn btn-line" href={`mailto:${conference.email}`}>Contact the conference team</a>
       </p>
     </Page>

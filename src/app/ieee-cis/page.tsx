@@ -22,7 +22,7 @@ export default function IeeeCis() {
         systems, genetic algorithms and fuzzy logic.
       </p>
       <p className="btns">
-        <a className="btn btn-navy" href="https://cis.ieee.org/" target="_blank" rel="noopener">Global CIS website</a>
+        <a className="btn btn-dark" href="https://cis.ieee.org/" target="_blank" rel="noopener">Global CIS website</a>
         <a className="btn btn-line" href="https://cis-ieeebangalore-org.vercel.app/" target="_blank" rel="noopener">CIS Bangalore Chapter</a>
       </p>
 

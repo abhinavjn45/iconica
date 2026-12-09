@@ -47,7 +47,7 @@ export default function CommitteePage() {
       </ul>
 
       <Title a="Technical Programme" b="Committee Chairs" />
-      <ul className="portraits">
+      <ul className="portraits portraits-sm">
         {tpc.people.map((p) => (
           // The source lists each chair's country in the role field.
           <Portrait key={p.name} person={{ ...p, org: `${p.org}, ${p.role}` }} label="" />
@@ -68,9 +68,9 @@ export default function CommitteePage() {
           <h3 className="sub" style={{ marginBottom: 8 }}>
             {roleHeadings[role] ?? role}
           </h3>
-          <ul className="names">
+          <ul className="people">
             {people.map((p) => (
-              <li key={p.name}>{p.name}</li>
+              <Portrait key={p.name} person={{ ...p, org: "" }} label="" compact />
             ))}
           </ul>
         </section>

@@ -1,39 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { sections, type NavLink, type SectionKey } from "@/content/site";
+import { conference, sectionNames, sections, type SectionKey } from "@/content/site";
 
-/** Two-tone heading in the university's style: amber lead-in, blue remainder. */
+/** Section heading. `a` and `b` are joined; they are separate only so that callers can keep natural phrasing. */
 export function Title({ a, b, as: Tag = "h2" }: { a?: string; b: string; as?: "h1" | "h2" | "h3" }) {
   return (
     <Tag className={Tag === "h3" ? "title title-sm" : Tag === "h1" ? "title title-lg" : "title"}>
-      {a ? <span>{a} </span> : null}
-      {b}
+      {a ? `${a} ${b}` : b}
     </Tag>
   );
 }
 
-/** Hairline-ruled list of links with arrows, as used in the university's side menus. */
-export function ArrowList({ links, current }: { links: NavLink[]; current?: string }) {
-  return (
-    <ul className="arrow-list">
-      {links.map((l) => (
-        <li key={l.href}>
-          {l.external ? (
-            <a href={l.href} target="_blank" rel="noopener">
-              <span>{l.label}</span>
-            </a>
-          ) : (
-            <Link href={l.href} aria-current={l.href === current ? "page" : undefined}>
-              <span>{l.label}</span>
-            </Link>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
+/** Small mono label that sits above a heading. */
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
 }
 
-/** Inner page frame: pale banner with the page title, section menu on the left, content on the right. */
+/** Inner page frame: title banner, tabs for the sibling pages, then the content beside a short facts column. */
 export function Page({
   a,
   b,
@@ -54,22 +37,44 @@ export function Page({
       <div className="banner">
         <div className="wrap">
           <p className="crumbs">
-            <Link href="/">Home</Link> / {a ? `${a} ${b}` : b}
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span> {sectionNames[section]}
           </p>
           <Title as="h1" a={a} b={b} />
           {intro ? <p className="banner-intro">{intro}</p> : null}
         </div>
+        <nav className="tabs" aria-label={sectionNames[section]}>
+          <ul className="wrap">
+            {sections[section]
+              .filter((l) => !l.external)
+              .map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={l.href === path ? "page" : undefined}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
       </div>
       <div className="wrap page">
-        <aside className="side" aria-label="In this section">
-          <ArrowList links={sections[section]} current={path} />
-          <div className="side-box">
-            <strong>25–26 November 2027</strong>
-            CHRIST (Deemed to be University), Bengaluru
-            <a href="mailto:iconica@christuniversity.in">iconica@christuniversity.in</a>
-          </div>
-        </aside>
         <div className="content">{children}</div>
+        <aside className="side" aria-label="Conference details">
+          <dl>
+            <dt>Dates</dt>
+            <dd>{conference.dates}</dd>
+            <dt>Venue</dt>
+            <dd>{conference.venue}</dd>
+            <dt>Full papers due</dt>
+            <dd>31 May 2027</dd>
+            <dt>Contact</dt>
+            <dd>
+              <a href={`mailto:${conference.email}`}>{conference.email}</a>
+            </dd>
+          </dl>
+          <Link className="btn btn-primary" href="/call-for-papers/">
+            Call for Papers
+          </Link>
+        </aside>
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { conference } from "@/content/site";
 
 export default function Footer() {
@@ -10,8 +11,8 @@ export default function Footer() {
             <img src="/images/ieee-logo-white.png" alt="IEEE" width={86} height={48} />
           </div>
           <p>
-            ICONICA 2027 brings together researchers and practitioners to explore emerging technologies and the future
-            of intelligent computing.
+            ICONICA 2027 is organised by the Centre for Artificial Intelligence and the Department of Computer Science,
+            CHRIST (Deemed to be University), Bengaluru.
           </p>
           <p>
             <a
@@ -25,7 +26,19 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2>Useful Links</h2>
+          <h2>Conference</h2>
+          <ul>
+            <li><Link href="/about/">About ICONICA 2027</Link></li>
+            <li><Link href="/call-for-papers/">Call for Papers</Link></li>
+            <li><Link href="/important-dates/">Important Dates</Link></li>
+            <li><Link href="/registration/">Registration and Fee</Link></li>
+            <li><Link href="/committee/">Organising Committee</Link></li>
+            <li><Link href="/sponsors/">Call for Sponsors</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Related</h2>
           <ul>
             <li><a href="https://www.ieee.org/" target="_blank" rel="noopener">IEEE</a></li>
             <li><a href="https://ieeebangalore.org/" target="_blank" rel="noopener">IEEE Bangalore Section</a></li>
@@ -36,39 +49,25 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2>University Contact</h2>
-          <address>
-            Dharmaram College Post, Hosur Road,
-            <br />
-            Bengaluru – 560029, Karnataka, India
-          </address>
-          <ul>
-            <li>Tel: <a href="tel:+918040129100">+91 80 4012 9100</a></li>
-            <li>Email: <a href="mailto:mail@christuniversity.in">mail@christuniversity.in</a></li>
-            <li>Web: <a href="https://www.christuniversity.in" target="_blank" rel="noopener">christuniversity.in</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2>Conference Help</h2>
+          <h2>Contact</h2>
           <ul>
             <li><a href={`mailto:${conference.email}`}>{conference.email}</a></li>
             <li>Dr Helen: <a href="tel:+919845691317">+91 98456 91317</a></li>
             <li>Dr Naived Eapen: <a href="tel:+917902272267">+91 79022 72267</a></li>
           </ul>
+          <address>
+            CHRIST (Deemed to be University)
+            <br />
+            Dharmaram College Post, Hosur Road,
+            <br />
+            Bengaluru – 560029, Karnataka, India
+          </address>
         </div>
       </div>
 
-      <div className="footer-rule" />
       <div className="wrap footer-base">
-        <p>
-          <strong>Vision:</strong> Excellence and Service. <strong>Mission:</strong> CHRIST is a nurturing ground for an
-          individual’s holistic development to make effective contribution to the society in a dynamic environment.
-        </p>
-        <p>
-          © 2027 ICONICA. Designed and developed by the Centre for Artificial Intelligence, CHRIST (Deemed to be
-          University).
-        </p>
+        <p>© 2027 ICONICA. Centre for Artificial Intelligence, CHRIST (Deemed to be University).</p>
+        <p>Excellence and Service</p>
       </div>
     </footer>
   );

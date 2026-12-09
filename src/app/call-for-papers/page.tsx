@@ -79,8 +79,8 @@ export default function CallForPapers() {
         instructions applicable to the 2027 edition.
       </p>
       <p className="btns">
-        <Link className="btn btn-amber" href="/submission-guidelines/">Guidelines for Submission</Link>
-        <Link className="btn btn-navy" href="/important-dates/">Important Dates</Link>
+        <Link className="btn btn-primary" href="/submission-guidelines/">Guidelines for Submission</Link>
+        <Link className="btn btn-dark" href="/important-dates/">Important Dates</Link>
         <a className="btn btn-line" href={`mailto:${conference.email}`}>Enquire about paper submissions</a>
       </p>
 

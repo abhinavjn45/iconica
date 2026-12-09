@@ -30,15 +30,13 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="utility">
+      <div className="strip">
         <div className="wrap">
-          <span>CHRIST (Deemed to be University) | Centre for Artificial Intelligence</span>
-          <span className="utility-links">
-            <a href={`mailto:${conference.email}`}>{conference.email}</a>
-            <a href={conference.proceedings2026} target="_blank" rel="noopener">
-              ICONICA 2026 Proceedings on IEEE Xplore
-            </a>
+          <span>
+            25–26 November 2027 <i>·</i> Bengaluru, India <i className="strip-extra">·</i>{" "}
+            <span className="strip-extra">Technically co-sponsored by IEEE</span>
           </span>
+          <Link href="/important-dates/">Full papers due 31 May 2027 →</Link>
         </div>
       </div>
 
@@ -47,7 +45,10 @@ export default function Header() {
           <Link href="/" className="brand" aria-label="ICONICA 2027 home">
             <img src="/images/christ-logo.png" alt="CHRIST (Deemed to be University)" width={177} height={56} />
             <span className="brand-name">
-              ICONICA <b>2027</b>
+              <b>
+                ICONICA <span>2027</span>
+              </b>
+              <small>Intelligent Computing and Applications</small>
             </span>
           </Link>
 
@@ -93,7 +94,7 @@ export default function Header() {
                 ),
               )}
             </ul>
-            <Link href="/call-for-papers/" className="btn btn-amber">
+            <Link href="/call-for-papers/" className="btn btn-primary">
               Submit Paper
             </Link>
           </nav>

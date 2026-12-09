@@ -39,7 +39,7 @@ export default function Ieee() {
         </table>
       </div>
       <p className="btns">
-        <a className="btn btn-navy" href="https://www.ieee.org/" target="_blank" rel="noopener">Explore IEEE</a>
+        <a className="btn btn-dark" href="https://www.ieee.org/" target="_blank" rel="noopener">Explore IEEE</a>
         <a className="btn btn-line" href="https://www.ieee.org/membership/join" target="_blank" rel="noopener">Become a member</a>
         <a className="btn btn-line" href="https://www.ieee.org/membership/benefits/index.html" target="_blank" rel="noopener">Member benefits</a>
       </p>
