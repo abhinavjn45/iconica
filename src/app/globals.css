@@ -277,7 +277,7 @@ td.tba { color: var(--ink-2); font-style: italic; }
    roster of names (organising committee). */
 
 .pf-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--panel); outline: 1px solid var(--rule); outline-offset: -1px; container-type: inline-size; }
-.pf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.06); mix-blend-mode: multiply; }
+.pf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .pf-none { display: grid; place-items: center; }
 .pf-none span { font-family: var(--display); font-weight: 400; font-size: 24cqi; line-height: 1; letter-spacing: 0.03em; color: #a29e92; }
 
