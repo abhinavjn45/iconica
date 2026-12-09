@@ -287,8 +287,8 @@ export default function Home() {
               {industryPartners.map((p) => (
                 <li key={p.name}>
                   <Card className={cn(card, "lift grid h-[112px] place-items-center py-0")}>
-                    <CardContent>
-                      <img src={p.logo} alt={p.name} loading="lazy" className="h-[52px] w-auto max-w-[min(190px,100%)] object-contain" />
+                    <CardContent className="flex w-full items-center justify-center">
+                      <img src={p.logo} alt={p.name} loading="lazy" className="h-auto max-h-[52px] w-auto max-w-[min(190px,100%)] object-contain" />
                     </CardContent>
                   </Card>
                 </li>

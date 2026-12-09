@@ -37,7 +37,10 @@ export const metadata: Metadata = {
     "CHRIST University",
     "Bengaluru",
   ],
-  authors: [{ name: "Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University)", url: "https://christuniversity.in" }],
+  authors: [
+    { name: "Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University)", url: "https://christuniversity.in" },
+    { name: "Adarsh Gupta", url: "https://adarshg.dev" },
+  ],
   creator: "Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University)",
   publisher: "CHRIST (Deemed to be University)",
   formatDetection: { telephone: false, address: false, email: false },
@@ -60,6 +63,8 @@ const siteData = {
       description: siteDescription,
       inLanguage: "en",
       publisher: { "@id": abs("/#organizer") },
+      // Who designed and built the website.
+      creator: { "@type": "Person", name: "Adarsh Gupta", url: "https://adarshg.dev" },
     },
     {
       "@type": "CollegeOrUniversity",

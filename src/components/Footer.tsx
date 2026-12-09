@@ -97,6 +97,12 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[0.75rem] text-white/55">
           <p>© 2027 ICONICA. {conference.organisers}, CHRIST (Deemed to be University).</p>
+          <p>
+            Designed and developed by{" "}
+            <a href="https://adarshg.dev" target="_blank" rel="noopener" className="font-semibold text-white/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold">
+              Adarsh Gupta
+            </a>
+          </p>
           <a href="#top" className="inline-flex items-center gap-1.5 font-semibold">
             Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
           </a>
