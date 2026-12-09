@@ -1,8 +1,8 @@
 // Shared facts for the whole site. Change a date or a contact here and every page follows.
 
-// Public address of the site, without a trailing slash. Set NEXT_PUBLIC_SITE_URL at build time
-// once the conference has its own domain; canonical links, the sitemap and share cards all use it.
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.fly.dev").replace(/\/+$/, "");
+// Public address of the site, without a trailing slash. Canonical links, the sitemap and share
+// cards all use it. NEXT_PUBLIC_SITE_URL overrides it at build time.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.christuniversity.in").replace(/\/+$/, "");
 
 export const conference = {
   short: "ICONICA 2027",

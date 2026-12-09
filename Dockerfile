@@ -4,9 +4,8 @@
 FROM node:24-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-# Public address used for canonical links, the sitemap and share cards. Override when the
-# conference has its own domain: fly deploy --build-arg NEXT_PUBLIC_SITE_URL=https://example.org
-ARG NEXT_PUBLIC_SITE_URL=https://iconica.fly.dev
+# Public address used for canonical links, the sitemap and share cards.
+ARG NEXT_PUBLIC_SITE_URL=https://iconica.christuniversity.in
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY package.json package-lock.json ./
 RUN npm ci

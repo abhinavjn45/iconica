@@ -2,9 +2,8 @@
 
 import { useState, type CSSProperties } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import type { Person } from "@/content/committee";
+import { cn } from "@/lib/utils";
 
 /** Where a face sits in a typical committee photo, as a percentage of the frame. */
 const FACE = { x: 50, y: 31 };
@@ -36,94 +35,33 @@ function initials(name: string) {
   return (parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "");
 }
 
-export type PortraitVariant = "card" | "entry" | "member";
-
 /**
- * One person: photograph, name, a small label (role or country) and affiliation.
- * `card` is a portrait card with the text below, `entry` is a card row with a round photo, and `member`
- * is a compact row for the long roster. Without a photograph the initials are shown.
+ * One person as a row: a small square photograph, the name, and a line of detail beneath it.
+ * Without a photograph the initials are shown. `size="sm"` is for the long rosters.
  */
-export default function Portrait({
-  person,
-  label,
-  variant = "card",
-}: {
-  person: Person;
-  label?: string;
-  variant?: PortraitVariant;
-}) {
+export default function Portrait({ person, detail, size = "md" }: { person: Person; detail?: string; size?: "md" | "sm" }) {
   const [failed, setFailed] = useState(false);
-  const role = label ?? person.role;
-  const photo = person.image && !failed;
-
-  if (variant === "card") {
-    return (
-      <li className="flex">
-        <Card className="w-full gap-0 py-0 shadow-xs transition-shadow hover:shadow-md">
-          <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-            {photo ? (
-              // The name is printed beside the photograph, so the image itself is decorative.
-              <img
-                src={person.image}
-                alt=""
-                width={360}
-                height={450}
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover object-[50%_25%]"
-                style={framing(person.image)}
-                onError={() => setFailed(true)}
-              />
-            ) : (
-              <span aria-hidden="true" className="grid size-full place-items-center font-heading text-4xl text-muted-foreground">
-                {initials(person.name)}
-              </span>
-            )}
-          </div>
-          <CardContent className="py-3.5">
-            <p className="font-heading text-[1.05rem] leading-snug font-medium text-balance">{person.name}</p>
-            {role ? (
-              <Badge variant="secondary" className="mt-2 h-auto bg-accent py-0.5 font-mono text-[0.62rem] tracking-[0.07em] text-accent-foreground uppercase">
-                {role}
-              </Badge>
-            ) : null}
-            {person.org ? <p className="mt-2 text-[0.84rem] leading-snug text-muted-foreground">{person.org}</p> : null}
-          </CardContent>
-        </Card>
-      </li>
-    );
-  }
-
-  const avatar = (
-    <Avatar className={variant === "entry" ? "size-14" : "size-9"}>
-      {person.image ? <AvatarImage src={person.image} alt="" className="object-[50%_20%]" /> : null}
-      <AvatarFallback className={variant === "entry" ? "font-heading text-base" : "text-[0.7rem]"}>
-        {initials(person.name)}
-      </AvatarFallback>
-    </Avatar>
-  );
-
-  if (variant === "entry") {
-    return (
-      <li className="flex">
-        <Card className="w-full flex-row items-center gap-3.5 px-4 py-3.5 shadow-xs">
-          {avatar}
-          <div className="min-w-0">
-            <p className="font-heading text-[1.02rem] leading-snug font-medium">{person.name}</p>
-            {person.org ? <p className="mt-0.5 text-[0.84rem] leading-snug text-muted-foreground">{person.org}</p> : null}
-            {role ? (
-              <p className="mt-1 font-mono text-[0.62rem] font-medium tracking-[0.08em] text-[#8f6a14] uppercase">{role}</p>
-            ) : null}
-          </div>
-        </Card>
-      </li>
-    );
-  }
-
+  const line = detail ?? person.org;
   return (
-    <li className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted">
-      {avatar}
-      <p className="text-[0.93rem] leading-snug font-medium">{person.name}</p>
+    <li className="flex items-center gap-3.5">
+      <Avatar className={cn("overflow-hidden rounded-md after:rounded-md", size === "md" ? "size-14" : "size-11")}>
+        {person.image && !failed ? (
+          // The name is printed beside the photograph, so the image itself is decorative.
+          <AvatarImage
+            src={person.image}
+            alt=""
+            loading="lazy"
+            className="rounded-md object-cover object-[50%_20%]"
+            style={framing(person.image)}
+            onError={() => setFailed(true)}
+          />
+        ) : null}
+        <AvatarFallback className="rounded-md bg-accent font-heading text-base text-primary">{initials(person.name)}</AvatarFallback>
+      </Avatar>
+      <div className="min-w-0">
+        <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>
+        {line ? <p className="mt-0.5 text-[0.82rem] leading-snug text-muted-foreground">{line}</p> : null}
+      </div>
     </li>
   );
 }

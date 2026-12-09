@@ -7,12 +7,16 @@
 @theme inline {
     --font-heading: var(--font-display), Georgia, serif;
     --font-sans: var(--font-text), "Segoe UI", Arial, sans-serif;
-    --color-deep: #0e1d3a;
-    --color-brass: #8f6a14;
-    --color-gold: #d9b25a;
-    --color-mist: #c9d2e3;
+    --color-deep: #081330;
+    --color-brass: #a67f1d;
+    --color-gold: #d9b44a;
+    --color-amber: #c49a2c;
+    --color-navy: #1a3466;
+    --color-paper: #f6f4ee;
+    --color-mist: #c3cbdc;
     --color-slate: #5d6d8e;
-    --font-mono: var(--font-code), ui-monospace, Consolas, monospace;
+    /* Labels use the text face in capitals, so there is no separate mono face. */
+    --font-mono: var(--font-text), "Segoe UI", Arial, sans-serif;
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -41,25 +45,25 @@
 }
 
 :root {
-    --background: #fbfaf7;
-    --foreground: #111a2e;
+    --background: #ffffff;
+    --foreground: #081330;
     --card: #ffffff;
-    --card-foreground: #111a2e;
+    --card-foreground: #081330;
     --popover: #ffffff;
-    --popover-foreground: #111a2e;
-    --primary: #2446b5;
+    --popover-foreground: #081330;
+    --primary: #1a3466;
     --primary-foreground: #ffffff;
-    --secondary: #f2f0e9;
-    --secondary-foreground: #111a2e;
-    --muted: #f2f0e9;
-    --muted-foreground: #4b5467;
-    --accent: #eef1fb;
-    --accent-foreground: #1a3590;
+    --secondary: #f6f4ee;
+    --secondary-foreground: #081330;
+    --muted: #f6f4ee;
+    --muted-foreground: #5b6474;
+    --accent: #eef3fb;
+    --accent-foreground: #1a3466;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #e3e0d6;
-    --input: #d6d2c6;
-    --ring: #2446b5;
-    --radius: 0.625rem;
+    --border: #e5e2d8;
+    --input: #d5d1c4;
+    --ring: #25447f;
+    --radius: 0.2rem;
 }
 
 @layer base {
@@ -78,7 +82,7 @@
     @apply text-primary underline decoration-1 underline-offset-[3px] hover:text-accent-foreground;
   }
   [id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 76px;
   }
 }
 
@@ -90,17 +94,29 @@
   padding-inline: clamp(18px, 4vw, 40px);
 }
 
-/* Small mono label used above headings and beside facts. */
+/* Small capital label used above headings and beside facts. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 /* Vertical padding shared by every full-width band. */
 @utility band {
-  padding-block: clamp(40px, 4.6vw, 64px);
+  padding-block: clamp(56px, 6vw, 88px);
+}
+
+/* News ticker in the top bar. It stands still for people who ask for reduced motion. */
+@keyframes ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@utility ticker {
+  animation: ticker 48s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }

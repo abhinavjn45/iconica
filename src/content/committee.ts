@@ -135,6 +135,12 @@ export const committees: Committee[] = [
     "title": "Organising Committee Chairs",
     "people": [
       {
+        "name": "Dr Rajesh Kanna R",
+        "role": "Organising Chair",
+        "org": "",
+        "image": "/images/committee/dr-rajesh-kanna-r.jpg"
+      },
+      {
         "name": "Chandra J",
         "role": "Program Chair",
         "org": "",
@@ -385,12 +391,6 @@ export const committees: Committee[] = [
         "role": "Committee Member",
         "org": "",
         "image": "/images/committee/dr-praveen-v-p.jpg"
-      },
-      {
-        "name": "Dr Rajesh Kanna R",
-        "role": "Committee Member",
-        "org": "",
-        "image": "/images/committee/dr-rajesh-kanna-r.jpg"
       },
       {
         "name": "Dr Resmi K R",
