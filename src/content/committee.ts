@@ -201,91 +201,91 @@ export const committees: Committee[] = [
         "image": "/images/committee/shoney-sebastian.jpg"
       },
       {
-        "name": "Nizar Banu P K",
+        "name": "Dr Nizar Banu P K",
         "role": "Publication",
         "org": "",
         "image": "/images/committee/nizar-banu-p-k.jpg"
       },
       {
-        "name": "Deepa V Jose",
+        "name": "Dr Deepa V Jose",
         "role": "Publication",
         "org": "",
         "image": "/images/committee/deepa-v-jose.jpg"
       },
       {
-        "name": "Kavitha R",
+        "name": "Dr Kavitha R",
         "role": "Publication",
         "org": "",
         "image": "/images/committee/kavitha-r.jpg"
       },
       {
-        "name": "Nisha Varghese",
+        "name": "Dr Nisha Varghese",
         "role": "Publication",
         "org": "",
         "image": "/images/committee/nisha-varghese.jpg"
       },
       {
-        "name": "Somnath Sinha",
+        "name": "Dr Somnath Sinha",
         "role": "Publication",
         "org": "",
         "image": "/images/committee/somnath-sinha.jpg"
       },
       {
-        "name": "Ramamurthy B",
+        "name": "Dr Ramamurthy B",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/ramamurthy-b.jpg"
       },
       {
-        "name": "Binayak Dutta",
+        "name": "Dr Binayak Dutta",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/binayak-dutta.jpg"
       },
       {
-        "name": "Limna Das P",
+        "name": "Dr Limna Das P",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/limna-das-p.jpg"
       },
       {
-        "name": "Meenakshi Malviya",
+        "name": "Dr Meenakshi Malviya",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/meenakshi-malviya.jpg"
       },
       {
-        "name": "Neha Singhal",
+        "name": "Dr Neha Singhal",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/neha-singhal.jpg"
       },
       {
-        "name": "Sreeja C S",
+        "name": "Dr Sreeja C S",
         "role": "Track Chair",
         "org": "",
         "image": "/images/committee/sreeja-c-s.jpg"
       },
       {
-        "name": "Smitha Vinod",
+        "name": "Dr Smitha Vinod",
         "role": "Publicity",
         "org": "",
         "image": "/images/committee/smitha-vinod.jpg"
       },
       {
-        "name": "Ashwini Patil",
+        "name": "Dr Ashwini Patil",
         "role": "Publicity",
         "org": "",
         "image": "/images/committee/ashwini-patil.jpg"
       },
       {
-        "name": "Suresh K",
+        "name": "Dr Suresh K",
         "role": "Publicity",
         "org": "",
         "image": "/images/committee/suresh-k.jpg"
       },
       {
-        "name": "Vineetha K R",
+        "name": "Dr Vineetha K R",
         "role": "Publicity",
         "org": "",
         "image": "/images/committee/vineetha-k-r.jpg"
