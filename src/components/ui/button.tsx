@@ -22,7 +22,7 @@ const buttonVariants = cva(
         gold: "shine bg-gold font-semibold text-deep hover:-translate-y-0.5 hover:bg-amber hover:shadow-[0_12px_24px_-12px_rgba(166,127,29,0.9)]",
         navy: "bg-navy font-semibold text-white hover:-translate-y-0.5 hover:bg-deep hover:shadow-[0_12px_24px_-14px_rgba(8,19,48,0.9)]",
         line: "border-primary/25 bg-card font-semibold text-primary hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent",
-        light: "border-white/45 bg-transparent font-semibold text-white hover:-translate-y-0.5 hover:bg-white hover:text-deep",
+        light: "border-white/45 bg-transparent font-medium text-white hover:-translate-y-0.5 hover:bg-white hover:text-deep",
       },
       size: {
         default:
