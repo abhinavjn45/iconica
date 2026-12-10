@@ -154,7 +154,7 @@ export default function Home() {
             {conference.dates}
           </Fact>
           <Fact icon={<MapPin aria-hidden="true" />} name="Venue">
-            <QuietLink href={conference.directions}>CHRIST (Deemed to be University), Bengaluru</QuietLink>
+            <QuietLink href={conference.map}>CHRIST (Deemed to be University), Bengaluru</QuietLink>
           </Fact>
           <Fact icon={<Landmark aria-hidden="true" />} name="Organised by">
             <OrgLinks text={conference.organisers} quiet />
@@ -422,9 +422,6 @@ export default function Home() {
               <Link className={more} href="/sponsors/">
                 Sponsorship categories <ArrowRight aria-hidden="true" />
               </Link>
-              <a className={more} href={`mailto:${conference.email}`}>
-                {conference.email}
-              </a>
             </>
             }
           >

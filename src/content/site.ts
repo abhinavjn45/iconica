@@ -25,7 +25,11 @@ export const conference = {
   email: "iconica@christuniversity.in",
   proceedings2026: "https://ieeexplore.ieee.org/xpl/conhome/11736170/proceeding",
   site2026: "https://sites.google.com/christuniversity.in/iconica-2026/home",
-  directions: "https://maps.app.goo.gl/9uTzU6YqGq2yB8s8A",
+  /** The campus on Google Maps. */
+  map: "https://maps.google.com/?cid=9822789731671190480",
+  /** Google Maps directions to the campus, from wherever the visitor is. */
+  directions:
+    "https://www.google.com/maps/dir//Christ+University,+Hosur+Main+Road,+Bhavani+Nagar,+Post,+Bengaluru,+Karnataka+560029/@12.9333824,77.5998971,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bae15b277a93807:0x88518f37b39dabd0!2m2!1d77.6059112!2d12.9344479",
 };
 
 export const importantDates = [

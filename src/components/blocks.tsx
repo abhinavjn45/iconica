@@ -230,7 +230,7 @@ export function Page({
                     {conference.dates}
                   </Fact>
                   <Fact icon={<MapPin aria-hidden="true" />} label="Venue">
-                    <QuietLink href={conference.directions}>{conference.venue}</QuietLink>
+                    <QuietLink href={conference.map}>{conference.venue}</QuietLink>
                   </Fact>
                   <Fact icon={<Landmark aria-hidden="true" />} label="Organised by">
                     <OrgLinks text={conference.organisers} quiet />
