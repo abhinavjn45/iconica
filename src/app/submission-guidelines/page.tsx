@@ -22,9 +22,6 @@ export default function SubmissionGuidelines() {
         is complete, clearly written and correctly formatted. The submission portal and conference-specific
         instructions for ICONICA 2027 will be announced by the organisers.
       </p>
-      <Note title="2027 submission portal">
-        The submission portal for ICONICA 2027 will be announced on this website when submissions open.
-      </Note>
 
       <Title a="Initial" b="Submission" />
       <ol className={s.steps}>
