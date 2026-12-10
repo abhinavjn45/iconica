@@ -25,8 +25,7 @@ export default function ImportantDates() {
       />
 
       <Note title="Please note">
-        These dates are displayed as provided by the conference organisers. Any later changes or extensions will be
-        announced on this website.
+        Any later changes or extensions will be announced on this website.
       </Note>
 
       <Title a="Next" b="Steps" />
