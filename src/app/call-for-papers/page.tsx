@@ -43,8 +43,7 @@ export default function CallForPapers() {
       </dl>
 
       <Note title="Paper submission portal">
-        The submission portal for 2027 will be posted on this page. The Microsoft CMT link and poster from the 2026
-        edition are not current 2027 resources.
+        The submission portal for 2027 will be posted on this page.
       </Note>
 
       <Title a="Invitation to" b="Contribute" />

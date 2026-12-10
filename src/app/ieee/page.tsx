@@ -24,14 +24,19 @@ export default function Ieee() {
         ideas across engineering, computing and technology.
       </p>
       <DataTable
-        head={["IEEE at a glance*", "Figure"]}
+        head={["IEEE at a glance", "Figure"]}
         rows={[
-          ["Global members", "450,000+"],
-          ["Countries", "160+"],
-          ["Annual conferences", "2,000+"],
-          ["Documents in IEEE Xplore", "5 million+"],
+          ["Members", "533,000+"],
+          ["Countries", "190+"],
+          ["Conferences and events a year", "2,000+"],
+          ["Documents in IEEE Xplore", "7 million+"],
+          ["Technical societies", "39"],
+          ["Active standards", "1,358"],
         ].map(([name, text]) => ({ key: name, cells: [name, text] }))}
       />
+      <p className={s.small}>
+        Source: <Ext href="https://www.ieee.org/about/at-a-glance">IEEE at a Glance</Ext>, updated March 2026.
+      </p>
       <p className={s.btns}>
         <a className={btn.dark} href="https://www.ieee.org/" target="_blank" rel="noopener">Explore IEEE</a>
         <a className={btn.line} href="https://www.ieee.org/membership/join" target="_blank" rel="noopener">Become a member</a>
@@ -73,15 +78,16 @@ export default function Ieee() {
       <Title a="IEEE" b="Bangalore Section" />
       <p>
         The IEEE Bangalore Section connects members and technical communities across Karnataka through professional
-        activities, technical engagement and student participation. The Section was established in 1976* and marked
-        its golden jubilee in 2026*. Mission 31, a regional initiative of 2026, is an effort to expand IEEE’s presence
-        across all 31 districts of Karnataka.
+        activities, technical engagement and student participation. Established in 1976, the Section marked its 50th
+        anniversary in 2026 and launched Mission 31, its flagship initiative for the year, to build an inclusive IEEE
+        presence across all 31 districts of Karnataka.
       </p>
       <p>
         <Ext href="https://ieeebangalore.org/">Visit IEEE Bangalore Section</Ext>
       </p>
       <p className={s.small}>
-        *Figures and historical details are approximate. See ieee.org and ieeebangalore.org for current numbers.
+        Sources: <Ext href="https://ieeebangalore.org/about/">About IEEE Bangalore Section</Ext> and the{" "}
+        <Ext href="https://ieeebangalore.org/message-from-chair/">2026 Chair’s Message</Ext>.
       </p>
     </Page>
   );

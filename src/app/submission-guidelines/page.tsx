@@ -23,8 +23,7 @@ export default function SubmissionGuidelines() {
         instructions for ICONICA 2027 will be announced by the organisers.
       </p>
       <Note title="2027 submission portal">
-        The Microsoft CMT link used for the 2026 edition is not a confirmed submission link for ICONICA 2027. Please
-        use the portal announced on this website when submissions open.
+        The submission portal for ICONICA 2027 will be announced on this website when submissions open.
       </Note>
 
       <Title a="Initial" b="Submission" />
