@@ -2,7 +2,6 @@
 
 import { useState, type CSSProperties } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import OrgLinks from "@/components/OrgLinks";
 import type { Person } from "@/content/committee";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +69,7 @@ export default function Portrait({ person, detail, size = "md" }: { person: Pers
       <Photo person={person} className={size === "md" ? "size-14" : "size-11"} />
       <div className="min-w-0">
         <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>
-        {line ? <p className="mt-0.5 text-[0.82rem] leading-snug text-muted-foreground"><OrgLinks text={line} /></p> : null}
+        {line ? <p className="mt-0.5 text-[0.82rem] leading-snug text-muted-foreground">{line}</p> : null}
       </div>
     </li>
   );
@@ -90,7 +89,7 @@ export function PersonCard({ person, label }: { person: Person; label?: string }
       <div className="border-t-[3px] border-amber px-4 pt-3.5 pb-4">
         {label ? <p className="eyebrow text-brass">{label}</p> : null}
         <p className="mt-1.5 font-heading text-[1.15rem] leading-tight font-medium">{person.name}</p>
-        {person.org ? <p className="mt-1 text-[0.82rem] leading-snug text-muted-foreground"><OrgLinks text={person.org} /></p> : null}
+        {person.org ? <p className="mt-1 text-[0.82rem] leading-snug text-muted-foreground">{person.org}</p> : null}
       </div>
     </li>
   );
@@ -108,7 +107,7 @@ export function PersonTile({ person, label, detail, compact }: { person: Person;
       <div className="min-w-0">
         {label ? <p className="mb-1 eyebrow text-[0.66rem]! tracking-[0.12em]! text-brass">{label}</p> : null}
         <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>
-        {line ? <p className="mt-0.5 text-[0.8rem] leading-snug text-muted-foreground"><OrgLinks text={line} /></p> : null}
+        {line ? <p className="mt-0.5 text-[0.8rem] leading-snug text-muted-foreground">{line}</p> : null}
       </div>
     </li>
   );

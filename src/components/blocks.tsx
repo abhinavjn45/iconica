@@ -1,7 +1,7 @@
 import { CalendarDays, FileText, Info, Landmark, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import OrgLinks from "@/components/OrgLinks";
+import OrgLinks, { QuietLink } from "@/components/OrgLinks";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Breadcrumb,
@@ -122,7 +122,7 @@ const flow =
 
 function Fact({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3 py-3 [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-amber">
+    <div className="flex gap-3 py-3 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-amber">
       {icon}
       <div className="min-w-0">
         <dt className="font-mono text-[0.66rem] font-medium tracking-[0.09em] text-muted-foreground uppercase">{label}</dt>
@@ -230,12 +230,10 @@ export function Page({
                     {conference.dates}
                   </Fact>
                   <Fact icon={<MapPin aria-hidden="true" />} label="Venue">
-                    <a href={conference.directions} target="_blank" rel="noopener">
-                      {conference.venue}
-                    </a>
+                    <QuietLink href={conference.directions}>{conference.venue}</QuietLink>
                   </Fact>
                   <Fact icon={<Landmark aria-hidden="true" />} label="Organised by">
-                    <OrgLinks text={conference.organisers} />
+                    <OrgLinks text={conference.organisers} quiet />
                   </Fact>
                   <Fact icon={<FileText aria-hidden="true" />} label="Full papers due">
                     31 May 2027

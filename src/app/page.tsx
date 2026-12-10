@@ -7,7 +7,7 @@ import { btn, Eyebrow, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
 import CountUp from "@/components/CountUp";
 import KeyDates from "@/components/KeyDates";
-import OrgLinks from "@/components/OrgLinks";
+import OrgLinks, { QuietLink } from "@/components/OrgLinks";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
@@ -62,7 +62,7 @@ const hasLastEdition = existsSync(join(process.cwd(), "public", lastEdition));
 /** One cell of the facts bar under the banner. */
 function Fact({ icon, name, children }: { icon: ReactNode; name: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-4 bg-white px-[clamp(18px,2.2vw,28px)] py-6 [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-amber">
+    <div className="flex items-center gap-4 bg-white px-[clamp(18px,2.2vw,28px)] py-6 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-amber">
       {icon}
       <div>
         <dt className={label}>{name}</dt>
@@ -154,12 +154,10 @@ export default function Home() {
             {conference.dates}
           </Fact>
           <Fact icon={<MapPin aria-hidden="true" />} name="Venue">
-            <a href={conference.directions} target="_blank" rel="noopener">
-              CHRIST (Deemed to be University), Bengaluru
-            </a>
+            <QuietLink href={conference.directions}>CHRIST (Deemed to be University), Bengaluru</QuietLink>
           </Fact>
           <Fact icon={<Landmark aria-hidden="true" />} name="Organised by">
-            <OrgLinks text={conference.organisers} />
+            <OrgLinks text={conference.organisers} quiet />
           </Fact>
           <Countdown />
           </dl>
@@ -335,12 +333,12 @@ export default function Home() {
             Key dates
           </h2>
           <KeyDates />
-          <p className="mt-7 text-[0.86rem] text-white/60">
-            Any changes or extensions will be announced on this website.{" "}
-            <Link href="/important-dates/" className="font-semibold text-white underline decoration-amber decoration-2 underline-offset-4">
-              Important dates
-            </Link>
-          </p>
+          <Link
+            href="/important-dates/"
+            className="mt-8 inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] font-semibold text-white no-underline transition-colors hover:border-gold hover:text-gold [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
+          >
+            View all dates <ArrowRight aria-hidden="true" />
+          </Link>
         </Reveal>
       </section>
 
@@ -349,7 +347,7 @@ export default function Home() {
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
             <h2 className={title.h2}>Research tracks</h2>
             <p className="max-w-[30em] text-[0.86rem] text-muted-foreground">
-              Indicative topics from the previous edition. The confirmed scope will be published in the{" "}
+              Read more about the tracks and how to submit in the{" "}
               <Link href="/call-for-papers/">Call for Papers</Link>.
             </p>
           </div>
