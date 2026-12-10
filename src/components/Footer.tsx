@@ -154,24 +154,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Partners, as a single labelled line. */}
-      <div className="wrap">
-        <dl className="grid grid-cols-3 gap-x-10 gap-y-4 border-t border-white/10 py-7 text-[0.8rem] max-[900px]:grid-cols-1 [&_dt]:mb-1 [&_dt]:font-mono [&_dt]:text-[0.66rem] [&_dt]:tracking-[0.12em] [&_dt]:text-white/40 [&_dt]:uppercase">
-          <div>
-            <dt>Technical co-sponsors</dt>
-            <dd>IEEE Bangalore Section · IEEE Computational Intelligence Society</dd>
-          </div>
-          <div>
-            <dt>Academic partner</dt>
-            <dd>{conference.academicPartner}</dd>
-          </div>
-          <div>
-            <dt>Industry partners</dt>
-            <dd>{conference.industryPartners.join(" · ")}</dd>
-          </div>
-        </dl>
-      </div>
-
       <div className="border-t border-white/10 bg-black/15">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 text-[0.78rem] text-white/50">
           <p>© 2027 ICONICA · CHRIST (Deemed to be University), Bengaluru</p>
