@@ -107,15 +107,6 @@ export function DataTable({ head, rows }: { head: string[]; rows: { key: string;
   );
 }
 
-/** A short kicker above a heading, set in the heading serif's italic. `light` is for dark backgrounds. */
-export function Eyebrow({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
-  return (
-    <p className={cn("mb-2.5 font-heading text-[1.08rem] leading-snug italic", light ? "text-gold" : "text-brass", className)}>
-      {children}
-    </p>
-  );
-}
-
 // Rhythm for flowing content: one gap between blocks, more before a heading, less after one.
 const flow =
   "min-w-0 [&>*+*]:mt-[1.1em] [&>h2]:mt-[clamp(40px,3.4vw,48px)] [&>h2:first-child]:mt-0 [&>h2+*]:mt-3! [&>h3]:mt-[clamp(24px,2vw,28px)] [&>h3+*]:mt-2! [&>ol]:max-w-[44em] [&>p]:max-w-[44em] [&>ul]:max-w-[44em]";

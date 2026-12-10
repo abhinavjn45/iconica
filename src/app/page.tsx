@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ArrowRight, CalendarDays, Check, Landmark, MapPin, Navigation } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { btn, Eyebrow, more, s, title } from "@/components/blocks";
+import { btn, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
 import CountUp from "@/components/CountUp";
 import KeyDates from "@/components/KeyDates";
@@ -84,12 +84,11 @@ function RuleHead({ children, note }: { children: ReactNode; note?: ReactNode })
 
 const card = "rounded-xl shadow-none ring-0 border";
 
-/** A card with a navy top edge: label, heading, text, and its actions in the footer. */
-function Panel({ eyebrow, heading, children, actions }: { eyebrow: string; heading: string; children: ReactNode; actions: ReactNode }) {
+/** A card with a navy top edge: heading, text, and its actions in the footer. */
+function Panel({ heading, children, actions }: { heading: string; children: ReactNode; actions: ReactNode }) {
   return (
     <Card className={cn(card, "lift gap-0 border-0 border-t-[3px] border-navy py-[clamp(24px,3vw,40px)] text-base [--card-spacing:clamp(24px,3vw,40px)]")}>
       <CardHeader className="gap-0">
-        <Eyebrow>{eyebrow}</Eyebrow>
         <CardTitle className={title.h3}>
           <h2>{heading}</h2>
         </CardTitle>
@@ -115,9 +114,6 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.92),rgba(8,19,48,0.72)_45%,rgba(8,19,48,0.4))] max-md:bg-none max-md:bg-deep/80" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-10 pt-[clamp(56px,9vw,150px)] pb-[clamp(110px,13vw,190px)] min-[1001px]:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <Eyebrow light className="rise">
-              {conference.edition.replace(/ on$/, "")}
-            </Eyebrow>
             <h1 className="rise max-w-[12.5em] [--d:120ms] font-heading text-[clamp(2.5rem,6vw,5.1rem)] leading-[0.98] font-normal tracking-[-0.03em] text-balance">
               Next-Gen Intelligent Computing and Applications
             </h1>
@@ -168,7 +164,6 @@ export default function Home() {
         <div className="wrap">
           <div className={cn(hasLastEdition && "grid items-center gap-x-[clamp(32px,5vw,72px)] gap-y-10 min-[901px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
           <Reveal className="max-w-[46em]">
-            <Eyebrow>About the conference</Eyebrow>
             <h2 className={title.h2}>An academic forum for intelligent computing</h2>
             <p className="mt-5">
               ICONICA is the International Conference on Next-Gen Intelligent Computing and Applications, organised by the{" "}
@@ -209,7 +204,6 @@ export default function Home() {
 
           <Reveal from="left" className="mt-14 grid gap-x-16 gap-y-10 min-[901px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div>
-              <Eyebrow>At a glance</Eyebrow>
               <dl className="grid grid-cols-2 gap-6">
                 {[
                   [String(tracks.length), "Research tracks", "Indicative, from the previous edition"],
@@ -377,7 +371,7 @@ export default function Home() {
 
       <section className="band bg-paper">
         <Reveal className="wrap grid grid-cols-3 gap-4 max-[1000px]:grid-cols-1">
-          <Panel eyebrow="Call for papers" heading="Submit your research"
+          <Panel heading="Submit your research"
             actions={
               <>
               <Link className={btn.dark} href="/call-for-papers/">
@@ -395,7 +389,7 @@ export default function Home() {
               <li><Check aria-hidden="true" /> Peer-reviewed technical sessions</li>
             </ul>
           </Panel>
-          <Panel eyebrow="Venue and travel" heading="CHRIST (Deemed to be University), Bengaluru"
+          <Panel heading="CHRIST (Deemed to be University), Bengaluru"
             actions={
               <>
               <Link className={more} href="/venue/">
@@ -416,7 +410,7 @@ export default function Home() {
               Dharmaram College Post, Hosur Road, Bengaluru – 560029, Karnataka, India
             </address>
           </Panel>
-          <Panel eyebrow="Call for sponsors" heading="Partner with ICONICA 2027"
+          <Panel heading="Partner with ICONICA 2027"
             actions={
               <>
               <Link className={more} href="/sponsors/">
