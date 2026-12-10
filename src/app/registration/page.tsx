@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { conference } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -72,9 +73,8 @@ export default function Registration() {
       </p>
       <h3 className={s.sub}>Refunds, cancellations and accommodation</h3>
       <p>
-        The 2027 refund and cancellation policy, accommodation arrangements, travel guidance and any guest-house
-        availability will be announced by the organisers. Please do not assume that policies from the previous edition
-        apply to ICONICA 2027.
+        The refund and cancellation policy, along with accommodation options for delegates, will be published on this
+        page when registration opens. For getting to the campus, see <Link href="/venue/">Venue and Travel</Link>.
       </p>
 
       <Title a="Registration" b="Queries" />
