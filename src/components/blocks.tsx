@@ -1,6 +1,7 @@
 import { CalendarDays, FileText, Info, Landmark, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import OrgLinks from "@/components/OrgLinks";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Breadcrumb,
@@ -232,7 +233,7 @@ export function Page({
                     {conference.venue}
                   </Fact>
                   <Fact icon={<Landmark aria-hidden="true" />} label="Organised by">
-                    {conference.organisers}
+                    <OrgLinks text={conference.organisers} />
                   </Fact>
                   <Fact icon={<FileText aria-hidden="true" />} label="Full papers due">
                     31 May 2027

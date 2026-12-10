@@ -7,6 +7,7 @@ import { btn, Eyebrow, more, s, title } from "@/components/blocks";
 import Countdown from "@/components/Countdown";
 import CountUp from "@/components/CountUp";
 import KeyDates from "@/components/KeyDates";
+import OrgLinks from "@/components/OrgLinks";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
@@ -72,7 +73,7 @@ function Fact({ icon, name, children }: { icon: ReactNode; name: string; childre
 }
 
 /** A section heading on a navy rule, with an optional note at the right. */
-function RuleHead({ children, note }: { children: ReactNode; note?: string }) {
+function RuleHead({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 border-t-2 border-deep pt-5">
       <h3 className={title.h3}>{children}</h3>
@@ -121,7 +122,12 @@ export default function Home() {
               Next-Gen Intelligent Computing and Applications
             </h1>
             <p className="rise mt-6 max-w-[38em] text-[1.02rem] text-white/80 [--d:260ms]">
-              Organised by the Department of Computer Science and the Centre for Artificial Intelligence. Technically
+              Organised by the{" "}
+              <OrgLinks
+                text="Department of Computer Science and the Centre for Artificial Intelligence"
+                className="text-white underline decoration-gold decoration-1 underline-offset-[3px] transition-colors hover:text-gold"
+              />
+              . Technically
               co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society. Academic partner:
               THWS. Industry partners: {conference.industryPartners.join(", ")}.
             </p>
@@ -156,7 +162,7 @@ export default function Home() {
             CHRIST (Deemed to be University), Bengaluru
           </Fact>
           <Fact icon={<Landmark aria-hidden="true" />} name="Organised by">
-            {conference.organisers}
+            <OrgLinks text={conference.organisers} />
           </Fact>
           <Countdown />
           </dl>
@@ -171,7 +177,7 @@ export default function Home() {
             <h2 className={title.h2}>An academic forum for intelligent computing</h2>
             <p className="mt-5">
               ICONICA is the International Conference on Next-Gen Intelligent Computing and Applications, organised by the{" "}
-              {conference.organisers} at CHRIST (Deemed to be University), Bengaluru. The 2027 edition takes place on {conference.dates}.
+              <OrgLinks text={conference.organisers} /> at CHRIST (Deemed to be University), Bengaluru. The 2027 edition takes place on {conference.dates}.
             </p>
             <p className="mt-3 text-[0.94rem] text-muted-foreground">
               It brings together researchers, academicians, industry experts and practitioners through peer-reviewed
@@ -257,7 +263,11 @@ export default function Home() {
           </Reveal>
 
           <Reveal className="mt-14">
-            <RuleHead note="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and academic partner.">
+            <RuleHead
+              note={
+                <OrgLinks text="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and academic partner." />
+              }
+            >
               Organisers and partners
             </RuleHead>
             <ul className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
@@ -273,7 +283,9 @@ export default function Home() {
                     </CardHeader>
                     <CardContent className="grid place-items-center">
                       <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
-                      {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">{p.text}</p> : null}
+                      {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">
+                          <OrgLinks text={p.text} />
+                        </p> : null}
                     </CardContent>
                   </Card>
                 </li>
