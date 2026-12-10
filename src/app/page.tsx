@@ -122,14 +122,9 @@ export default function Home() {
               Next-Gen Intelligent Computing and Applications
             </h1>
             <p className="rise mt-6 max-w-[38em] text-[1.02rem] text-white/80 [--d:260ms]">
-              Organised by the{" "}
-              <OrgLinks
-                text="Department of Computer Science and the Centre for Artificial Intelligence"
-                className="text-white underline decoration-gold decoration-1 underline-offset-[3px] transition-colors hover:text-gold"
-              />
-              . Technically
-              co-sponsored by IEEE Bangalore Section and IEEE Computational Intelligence Society. Academic partner:
-              THWS. Industry partners: {conference.industryPartners.join(", ")}.
+              A two-day international forum for peer-reviewed research on artificial intelligence, computational
+              intelligence and the systems they power, from big data and edge computing to the Internet of Things,
+              trustworthy AI and intelligent healthcare.
             </p>
             <div className={cn(s.btns, "rise mt-9 [--d:380ms]")}>
               <Link className={cn(btn.primary, "h-12 px-7 text-[0.94rem]")} href="/call-for-papers/">
@@ -159,7 +154,9 @@ export default function Home() {
             {conference.dates}
           </Fact>
           <Fact icon={<MapPin aria-hidden="true" />} name="Venue">
-            CHRIST (Deemed to be University), Bengaluru
+            <a href={conference.directions} target="_blank" rel="noopener">
+              CHRIST (Deemed to be University), Bengaluru
+            </a>
           </Fact>
           <Fact icon={<Landmark aria-hidden="true" />} name="Organised by">
             <OrgLinks text={conference.organisers} />
