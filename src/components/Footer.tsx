@@ -54,31 +54,6 @@ export default function Footer() {
         aria-hidden="true"
       />
 
-      {/* Lead: the conference, its dates and place, and the organisers' LinkedIn. */}
-      <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-7 border-b border-white/10 py-[clamp(40px,4.5vw,60px)]">
-        <div>
-          <p className="font-heading text-[clamp(1.9rem,3.4vw,2.6rem)] leading-none tracking-[0.04em] text-white">
-            ICONICA <span className="text-gold">2027</span>
-          </p>
-          <p className="mt-3 max-w-[34em] text-white/70">
-            {conference.edition} {conference.title}
-          </p>
-          <p className="mt-1.5 font-mono text-[0.72rem] tracking-[0.1em] text-gold/90 uppercase">
-            {conference.dates} · {conference.city}
-          </p>
-        </div>
-        <a
-          href={linkedIn}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold"
-        >
-          <LinkedInMark />
-          Follow the Centre for AI
-          <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
-        </a>
-      </div>
-
       <div className="wrap grid grid-cols-[1.5fr_1fr_1fr_1.45fr] gap-x-[clamp(28px,4vw,56px)] gap-y-12 py-[clamp(44px,5vw,64px)] max-[1000px]:grid-cols-2 max-sm:grid-cols-1">
         {/* The organisers. */}
         <div>
@@ -91,6 +66,16 @@ export default function Footer() {
           <p className="mt-5 max-w-[24em]">
             {conference.organisers}, CHRIST (Deemed to be University), Bengaluru.
           </p>
+          <a
+            href={linkedIn}
+            target="_blank"
+            rel="noopener"
+            className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold"
+          >
+            <LinkedInMark />
+            Follow the Centre for AI
+            <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+          </a>
         </div>
 
         <nav aria-label="Conference">
