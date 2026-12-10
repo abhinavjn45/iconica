@@ -1,4 +1,4 @@
-import { Ext, Note, Page, Title, s } from "@/components/blocks";
+import { Ext, Page, Title, s } from "@/components/blocks";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -98,10 +98,6 @@ export default function SubmissionGuidelines() {
         </li>
         <li>Complete the applicable IEEE copyright process and any publication checks communicated to accepted authors.</li>
       </ul>
-      <Note>
-        The camera-ready requirements above include items used in the previous edition. The official ICONICA 2027
-        acceptance and camera-ready instructions will take precedence if any requirements differ.
-      </Note>
 
       <Title a="Formatting" b="Checklist" />
       <ul className={s.bullets}>
