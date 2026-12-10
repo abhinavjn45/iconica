@@ -1,4 +1,4 @@
-import { DataTable, Ext, Note, Page, s, Title } from "@/components/blocks";
+import { DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { conference } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,11 +31,6 @@ export default function Registration() {
         ICONICA 2027. Participants attending without presenting a paper should use the appropriate registration
         category once it is made available.
       </p>
-      <Note title="2027 fees are not yet confirmed">
-        The fee amounts and payment details from ICONICA 2026 have not been carried forward as 2027 rates. Please
-        check this page for the official fee schedule before making a payment.
-      </Note>
-
       <Title a="Registration" b="Fee Structure" />
       <DataTable
         head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
