@@ -36,11 +36,6 @@ export default function Registration() {
         head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
         rows={categories.map((c) => ({ key: c, cells: [c, "To be announced", "To be announced"], className: ["", s.tba, s.tba] }))}
       />
-      <p className={s.small}>
-        The final schedule will specify Indian and international delegate fees, early-bird and regular deadlines, and
-        any author-specific conditions. Any GST or other taxes, additional-page charges, membership eligibility
-        conditions and early-bird cut-off dates will be specified in the official 2027 registration notice.
-      </p>
 
       <Title a="Payment" b="Instructions" />
       <p>Use only payment instructions published through official ICONICA channels.</p>
