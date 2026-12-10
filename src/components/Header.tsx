@@ -118,7 +118,7 @@ export default function Header() {
       ) : null}
 
       {/* Logos: the university, the conference, and the technical co-sponsor. */}
-      <div className="border-b bg-white max-[1023px]:sticky max-[1023px]:top-0 max-[1023px]:z-40 print:static">
+      <div className="border-b bg-white [view-transition-name:site-band] max-[1023px]:sticky max-[1023px]:top-0 max-[1023px]:z-40 print:static">
         <div className="wrap grid h-[108px] grid-cols-[1fr_auto_1fr] items-center gap-4 max-[1023px]:flex max-[1023px]:h-[68px] max-[1023px]:justify-between">
           <a href="https://christuniversity.in/" target="_blank" rel="noopener" className="justify-self-start">
             <img
@@ -208,7 +208,7 @@ export default function Header() {
       </div>
 
       {/* Navigation: stays at the top of the window while the page scrolls. */}
-      <header className="sticky top-0 z-40 border-b bg-[#f1f2f5]/95 backdrop-blur-md max-[1023px]:hidden print:hidden">
+      <header className="sticky top-0 z-40 border-b bg-[#f1f2f5]/95 backdrop-blur-md [view-transition-name:site-nav] max-[1023px]:hidden print:hidden">
         <div className="wrap grid grid-cols-[1fr_auto_1fr] items-center">
           <span />
           <NavigationMenu viewport={false} value={menu} onValueChange={setMenu} aria-label="Main">
