@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -9,8 +9,20 @@ import { siteUrl } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription, siteName } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const display = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display" });
-const text = Inter({ subsets: ["latin"], variable: "--font-text" });
+// Inter for text and Newsreader for headings, kept in the repository (Latin subset, variable weight) so that
+// neither the build nor the dev server has to reach Google Fonts.
+const display = localFont({
+  src: "./fonts/newsreader-latin.woff2",
+  weight: "200 800",
+  variable: "--font-display",
+  fallback: ["Georgia", "serif"],
+});
+const text = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-text",
+  fallback: ["Segoe UI", "Arial", "sans-serif"],
+});
 
 const homeTitle = "ICONICA 2027 | Next-Gen Intelligent Computing and Applications";
 
