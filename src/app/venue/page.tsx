@@ -144,7 +144,7 @@ export default function Venue() {
           <figure className={s.photo} key={a.name}>
             <img src={a.src} alt={a.alt} loading="lazy" />
             <figcaption>
-              <strong>{a.name}.</strong> {a.text}
+              <span className="text-foreground">{a.name}.</span> {a.text}
             </figcaption>
           </figure>
         ))}

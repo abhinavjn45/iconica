@@ -28,7 +28,7 @@ const linkedIn = "https://www.linkedin.com/company/centre-for-artificial-intelli
 /** A column heading: small capitals with a short gold rule beneath. */
 function Heading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-5 text-[0.7rem] font-bold tracking-[0.16em] text-white uppercase after:mt-2.5 after:block after:h-0.5 after:w-6 after:bg-gold">
+    <h2 className="mb-5 text-[0.7rem] font-medium tracking-[0.16em] text-white uppercase after:mt-2.5 after:block after:h-0.5 after:w-6 after:bg-gold">
       {children}
     </h2>
   );
@@ -143,7 +143,7 @@ export default function Footer() {
                   href={conference.directions}
                   target="_blank"
                   rel="noopener"
-                  className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-gold hover:text-white [&_svg]:size-3.5"
+                  className="mt-2 inline-flex items-center gap-1.5 text-[0.8rem] text-gold hover:text-white [&_svg]:size-3.5"
                 >
                   <Navigation aria-hidden="true" /> Get directions
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -164,13 +164,13 @@ export default function Footer() {
                 href="https://adarshg.dev"
                 target="_blank"
                 rel="noopener"
-                className="font-semibold text-white/85 underline! decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold"
+                className="text-white/85 underline! decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold"
               >
                 Adarsh Gupta
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>
-            <a href="#top" className="group inline-flex items-center gap-1.5 font-semibold text-white/85 transition-colors hover:text-gold">
+            <a href="#top" className="group inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-gold">
               Back to top <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>

@@ -68,7 +68,7 @@ export default function Portrait({ person, detail, size = "md" }: { person: Pers
     <li className="flex items-center gap-3.5">
       <Photo person={person} className={size === "md" ? "size-14" : "size-11"} />
       <div className="min-w-0">
-        <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>
+        <p className="text-[0.95rem] leading-snug text-foreground">{person.name}</p>
         {line ? <p className="mt-0.5 text-[0.82rem] leading-snug text-muted-foreground">{line}</p> : null}
       </div>
     </li>
@@ -106,7 +106,7 @@ export function PersonTile({ person, label, detail, compact }: { person: Person;
       <Photo person={person} className={cn("shrink-0", compact ? "h-[65px] w-[52px]" : "h-[76px] w-[61px]")} />
       <div className="min-w-0">
         {label ? <p className="mb-1 eyebrow text-[0.66rem]! tracking-[0.12em]! text-brass">{label}</p> : null}
-        <p className="text-[0.95rem] leading-snug font-semibold">{person.name}</p>
+        <p className="text-[0.95rem] leading-snug text-foreground">{person.name}</p>
         {line ? <p className="mt-0.5 text-[0.8rem] leading-snug text-muted-foreground">{line}</p> : null}
       </div>
     </li>

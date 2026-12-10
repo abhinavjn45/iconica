@@ -121,7 +121,7 @@ export default function CommitteePage() {
                 className="group flex h-full flex-col gap-1 px-4 py-3.5 no-underline transition-colors hover:bg-accent/50"
               >
                 <span className="font-mono text-[0.7rem] tracking-[0.08em] text-amber">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[0.9rem] leading-snug font-semibold text-foreground group-hover:text-primary">{s.label}</span>
+                <span className="text-[0.9rem] leading-snug text-foreground group-hover:text-primary">{s.label}</span>
                 <span className="text-[0.78rem] text-muted-foreground">{s.count} members</span>
               </a>
             </li>

@@ -16,7 +16,7 @@ import { conference, industryPartners, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const label = "text-[0.68rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase";
+const label = "text-[0.68rem] font-medium tracking-[0.14em] text-muted-foreground uppercase";
 
 // The conference as an event, so that search engines can show its dates and venue.
 const eventData = {
@@ -65,7 +65,7 @@ function Fact({ icon, name, children }: { icon: ReactNode; name: string; childre
       {icon}
       <div>
         <dt className={label}>{name}</dt>
-        <dd className="mt-0.5 leading-snug font-semibold">{children}</dd>
+        <dd className="mt-0.5 leading-snug">{children}</dd>
       </div>
     </div>
   );
@@ -136,7 +136,7 @@ export default function Home() {
             <span className="mt-3 flex w-full items-center gap-4 text-[1.9rem] leading-none font-light tracking-[0.3em] text-gold before:h-px before:flex-1 before:bg-white/60 after:h-px after:flex-1 after:bg-white/60">
               2027
             </span>
-            <span className="mt-4 text-[0.66rem] font-semibold tracking-[0.3em] uppercase">Intelligent Computing and Applications</span>
+            <span className="mt-4 text-[0.66rem] font-medium tracking-[0.3em] uppercase">Intelligent Computing and Applications</span>
           </p>
         </div>
       </section>
@@ -190,7 +190,7 @@ export default function Home() {
                 />
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.82rem] text-muted-foreground">
                   <span>
-                    <b className="font-semibold text-foreground">ICONICA 2026.</b> From the previous edition.
+                    <span className="text-foreground">ICONICA 2026.</span> From the previous edition.
                   </span>
                   <a href={conference.proceedings2026} target="_blank" rel="noopener">
                     Proceedings on IEEE Xplore
@@ -210,7 +210,7 @@ export default function Home() {
                 ].map(([n, name, note]) => (
                   <div key={name} className="flex flex-col-reverse justify-end border-t-2 border-deep pt-2">
                     <dt>
-                      <span className="block text-[0.9rem] font-semibold">{name}</span>
+                      <span className="block text-[0.9rem]">{name}</span>
                       <span className="block text-[0.8rem] text-muted-foreground">{note}</span>
                     </dt>
                     <dd className="mb-3 font-heading text-[clamp(3rem,5vw,4.2rem)] leading-none tracking-[-0.02em]">
@@ -308,7 +308,7 @@ export default function Home() {
           <KeyDates />
           <Link
             href="/important-dates/"
-            className="mt-8 inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] font-semibold text-white no-underline transition-colors hover:border-gold hover:text-gold [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
+            className="mt-8 inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] text-white no-underline transition-colors hover:border-gold hover:text-gold [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
           >
             View all dates <ArrowRight aria-hidden="true" />
           </Link>

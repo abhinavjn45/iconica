@@ -40,14 +40,14 @@ export const title = {
 
 /** A text link with a gold underline and an arrow, for "read more" links. */
 export const more =
-  "inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] font-semibold text-primary no-underline transition-colors hover:border-deep hover:text-deep [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1";
+  "inline-flex items-center gap-2 border-b-2 border-amber pb-0.5 text-[0.875rem] text-primary no-underline transition-colors hover:border-deep hover:text-deep [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1";
 
 /**
  * Looks for plain content markup, so that pages can stay simple HTML:
  * `<ul className={s.bullets}>`, `<dl className={s.defs}>` with one `<div>` per term, and so on.
  */
 export const s = {
-  sub: "text-[1.05rem] leading-snug font-semibold text-primary",
+  sub: "text-[1.05rem] leading-snug font-medium text-primary",
   small: "text-[0.9rem] text-muted-foreground",
   btns: "flex flex-wrap gap-3",
   more: "border-b border-current pb-0.5 font-medium text-primary no-underline after:content-['_→']",
@@ -59,8 +59,8 @@ export const s = {
   tracks:
     "grid max-w-none! grid-cols-2 gap-x-12 [counter-reset:t] max-sm:grid-cols-1 [&>li]:flex [&>li]:items-baseline [&>li]:gap-4 [&>li]:border-b [&>li]:py-3 [&>li]:font-medium [&>li]:[counter-increment:t] [&>li]:before:shrink-0 [&>li]:before:font-mono [&>li]:before:text-[0.72rem] [&>li]:before:tracking-[0.08em] [&>li]:before:text-primary [&>li]:before:content-['T'_counter(t,decimal-leading-zero)]",
   /** Term and description rows in a card. */
-  defs: "divide-y rounded-xl border bg-card px-5 shadow-none [&_dt]:font-semibold [&>div]:grid [&>div]:grid-cols-[210px_minmax(0,1fr)] [&>div]:gap-x-6 [&>div]:gap-y-1 [&>div]:py-3.5 max-sm:[&>div]:grid-cols-1",
-  date: "font-semibold whitespace-nowrap text-primary",
+  defs: "divide-y rounded-xl border bg-card px-5 shadow-none [&_dt]:text-foreground [&>div]:grid [&>div]:grid-cols-[210px_minmax(0,1fr)] [&>div]:gap-x-6 [&>div]:gap-y-1 [&>div]:py-3.5 max-sm:[&>div]:grid-cols-1",
+  date: "whitespace-nowrap text-primary",
   tba: "text-muted-foreground italic",
   photos: "grid max-w-none! grid-cols-3 gap-5 max-sm:grid-cols-1",
   photo: "[&_figcaption]:pt-2 [&_figcaption]:text-[0.86rem] [&_figcaption]:leading-normal [&_figcaption]:text-muted-foreground [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:rounded-xl [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-500 hover:[&_img]:scale-[1.03]",
@@ -90,7 +90,7 @@ export function DataTable({ head, rows }: { head: string[]; rows: { key: string;
             <TableRow key={r.key} className="hover:bg-accent/40">
               {r.cells.map((c, i) =>
                 i === 0 ? (
-                  <th key={i} scope="row" className="px-[18px] py-3.5 text-left align-top font-semibold">
+                  <th key={i} scope="row" className="px-[18px] py-3.5 text-left align-top font-normal">
                     {c}
                   </th>
                 ) : (
@@ -205,7 +205,7 @@ export function Page({
                 <Link
                   href={l.href}
                   aria-current={l.href === path ? "page" : undefined}
-                  className="block border-b-2 border-transparent py-3.5 text-[0.875rem] font-medium whitespace-nowrap text-muted-foreground no-underline hover:text-foreground aria-[current=page]:border-amber aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+                  className="block border-b-2 border-transparent py-3.5 text-[0.875rem] font-medium whitespace-nowrap text-muted-foreground no-underline hover:text-foreground aria-[current=page]:border-amber aria-[current=page]:text-foreground"
                 >
                   {l.label}
                 </Link>

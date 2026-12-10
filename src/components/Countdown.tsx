@@ -32,7 +32,7 @@ export default function Countdown() {
               {value === null ? "–" : String(value).padStart(2, "0")}
             </span>
           </b>
-          <span className="mt-2.5 block text-[0.68rem] font-semibold tracking-[0.14em] text-white/60 uppercase">{label}</span>
+          <span className="mt-2.5 block text-[0.68rem] font-medium tracking-[0.14em] text-white/60 uppercase">{label}</span>
         </div>
       ))}
     </div>

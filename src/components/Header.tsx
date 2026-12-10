@@ -49,7 +49,7 @@ const updates = [
 // A gold underline that marks the current page in the desktop navigation.
 const navItem =
   "relative h-[52px] rounded-none bg-transparent px-3.5 text-[0.875rem] font-medium text-foreground/75 no-underline after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amber after:transition-transform hover:bg-transparent hover:text-foreground hover:after:scale-x-100 focus:bg-transparent data-[state=open]:bg-transparent data-open:bg-transparent data-popup-open:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent";
-const navHere = "font-semibold text-foreground after:scale-x-100";
+const navHere = "text-foreground after:scale-x-100";
 
 export default function Header() {
   const [bar, setBar] = useState(true); // the updates bar, until it is closed
@@ -86,7 +86,7 @@ export default function Header() {
       {bar ? (
         <div className="bg-deep text-[0.78rem] text-white print:hidden">
           <div className="wrap flex h-9 items-center gap-4">
-            <Badge variant="outline" className="h-auto shrink-0 gap-1.5 border-gold/35 bg-amber/20 px-2.5 py-[3px] text-[0.62rem] font-bold tracking-[0.08em] text-gold uppercase">
+            <Badge variant="outline" className="h-auto shrink-0 gap-1.5 border-gold/35 bg-amber/20 px-2.5 py-[3px] text-[0.62rem] font-medium tracking-[0.08em] text-gold uppercase">
               <span className="size-1.5 animate-pulse rounded-full bg-gold" aria-hidden="true" />
               Updates
             </Badge>
@@ -96,7 +96,7 @@ export default function Header() {
                 {[0, 1].map((copy) => (
                   <ul key={copy} className={cn("flex shrink-0", copy === 1 && "motion-reduce:hidden")} aria-hidden={copy === 1}>
                     {updates.map((u, i) => (
-                      <li key={i} className="flex items-center after:mx-10 after:size-1 after:rounded-full after:bg-gold [&_b]:mr-1 [&_b]:font-semibold">
+                      <li key={i} className="flex items-center after:mx-10 after:size-1 after:rounded-full after:bg-gold [&_b]:mr-1 [&_b]:font-normal">
                         <span>{u}</span>
                       </li>
                     ))}
@@ -133,12 +133,12 @@ export default function Header() {
             <span className="font-heading text-[2.35rem] leading-none tracking-[0.14em] max-[1023px]:text-[1.2rem] max-[1023px]:font-medium max-[1023px]:tracking-[0.06em]">
               ICONICA <span className="text-amber">2027</span>
             </span>
-            <span className="mt-2 flex items-center gap-2.5 text-[0.56rem] font-semibold tracking-[0.2em] text-primary uppercase before:h-px before:w-6 before:bg-primary/40 after:h-px after:w-6 after:bg-primary/40 max-[1023px]:hidden">
+            <span className="mt-2 flex items-center gap-2.5 text-[0.56rem] font-medium tracking-[0.2em] text-primary uppercase before:h-px before:w-6 before:bg-primary/40 after:h-px after:w-6 after:bg-primary/40 max-[1023px]:hidden">
               Next-Gen Intelligent Computing and Applications
             </span>
           </Link>
           <Link href="/ieee/" className="flex flex-col items-end gap-1.5 justify-self-end no-underline max-[1023px]:hidden">
-            <span className="text-[0.62rem] font-bold tracking-[0.12em] text-brass uppercase">Technical co-sponsor</span>
+            <span className="text-[0.62rem] font-medium tracking-[0.12em] text-brass uppercase">Technical co-sponsor</span>
             <img src="/images/ieee-logo.svg" alt="IEEE" width={92} height={52} className="h-[52px] w-auto" />
           </Link>
 

@@ -39,10 +39,10 @@ export default function KeyDates() {
               <span className={cn("absolute inset-y-0 left-1/2 w-px -translate-x-1/2", main ? "bg-deep/30" : "bg-gold/40")} />
               <span className={cn("absolute top-1/2 left-1/2 size-[9px] -translate-1/2 rounded-full border-2", main ? "border-deep bg-deep" : i === next ? "border-gold bg-gold" : "border-gold bg-deep")} />
             </span>
-            <span className={cn("ml-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] font-bold tracking-[0.1em] uppercase max-sm:col-start-2 max-sm:mt-1 max-sm:ml-0", main ? "text-deep" : "text-gold")}>
+            <span className={cn("ml-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] font-medium tracking-[0.1em] uppercase max-sm:col-start-2 max-sm:mt-1 max-sm:ml-0", main ? "text-deep" : "text-gold")}>
               {d.event}
               {i === next && !main ? (
-                <Badge className="h-auto bg-gold px-2.5 py-0.5 text-[0.62rem] font-bold tracking-[0.12em] text-deep">Next</Badge>
+                <Badge className="h-auto bg-gold px-2.5 py-0.5 text-[0.62rem] font-medium tracking-[0.12em] text-deep">Next</Badge>
               ) : null}
             </span>
           </motion.li>
