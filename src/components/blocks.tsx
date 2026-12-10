@@ -71,7 +71,6 @@ export function Title({ a, b, as: Tag = "h2" }: { a?: string; b: string; as?: "h
   return <Tag className={title[Tag]}>{a ? `${a} ${b}` : b}</Tag>;
 }
 
-/** Small capital label with a gold line, set above a heading. `light` is for dark backgrounds. */
 /** A table in a card: a caption-less data table with a row header in the first column. */
 export function DataTable({ head, rows }: { head: string[]; rows: { key: string; cells: ReactNode[]; className?: string[] }[] }) {
   return (
@@ -108,9 +107,10 @@ export function DataTable({ head, rows }: { head: string[]; rows: { key: string;
   );
 }
 
+/** A short kicker above a heading, set in the heading serif's italic. `light` is for dark backgrounds. */
 export function Eyebrow({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
-    <p className={cn("mb-3.5 flex items-center gap-3 eyebrow before:h-0.5 before:w-8 before:bg-current", light ? "text-gold" : "text-brass", className)}>
+    <p className={cn("mb-2.5 font-heading text-[1.08rem] leading-snug italic", light ? "text-gold" : "text-brass", className)}>
       {children}
     </p>
   );
@@ -182,14 +182,24 @@ export function Page({
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
+              {/* The section, unless this page is the section's first page. */}
+              {sections[section][0].href !== path ? (
+                <>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link href={sections[section][0].href} className="text-white no-underline hover:text-gold">
+                        {sectionNames[section]}
+                      </Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                </>
+              ) : null}
               <BreadcrumbItem>
                 <BreadcrumbPage className="text-white/65">{heading}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <Eyebrow light className="rise [--d:80ms]">
-            {sectionNames[section]}
-          </Eyebrow>
           <h1 className={cn(title.h1, "rise [--d:160ms]")}>{heading}</h1>
           {intro ? <p className="rise mt-4 max-w-[44em] text-[1.05rem] text-white/80 [--d:260ms]">{intro}</p> : null}
         </div>
