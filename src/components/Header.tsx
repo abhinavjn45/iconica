@@ -43,7 +43,7 @@ const updates = [
   <><b>Full papers due</b> 31 May 2027.</>,
   <><b>Conference dates:</b> {conference.dates}, {conference.venue}.</>,
   <><b>Technically co-sponsored</b> by IEEE Bangalore Section and IEEE Computational Intelligence Society.</>,
-  <><b>Acceptance notified</b> 6 September 2027.</>,
+  <><b>Acceptance notified</b> 15 July 2027.</>,
 ];
 
 // A gold underline that marks the current page in the desktop navigation.
