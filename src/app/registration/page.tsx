@@ -29,7 +29,7 @@ export default function Registration() {
       <p>
         Authors whose papers are accepted should follow the registration instructions and deadlines announced by
         ICONICA 2027. Participants attending without presenting a paper should use the appropriate registration
-        category once it is made available.
+        category.
       </p>
       <Title a="Registration" b="Fee Structure" />
       <DataTable
