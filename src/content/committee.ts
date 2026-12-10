@@ -159,43 +159,43 @@ export const committees: Committee[] = [
         "image": "/images/committee/dr-sudhakar-t.jpg"
       },
       {
-        "name": "Chandra J",
+        "name": "Dr Chandra J",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/chandra-j.jpg"
       },
       {
-        "name": "Rohini V",
+        "name": "Dr Rohini V",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/rohini-v.jpg"
       },
       {
-        "name": "Beaulah Soundarabai P",
+        "name": "Dr Beaulah Soundarabai P",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/beaulah-soundarabai-p.jpg"
       },
       {
-        "name": "Kirubanand V B",
+        "name": "Dr Kirubanand V B",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/kirubanand-v-b.jpg"
       },
       {
-        "name": "Peter Augustin D",
+        "name": "Dr Peter Augustin D",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/peter-augustin-d.jpg"
       },
       {
-        "name": "Ashok Immanuel V",
+        "name": "Dr Ashok Immanuel V",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/ashok-immanuel-v.jpg"
       },
       {
-        "name": "Shoney Sebastian",
+        "name": "Dr Shoney Sebastian",
         "role": "Program Chair",
         "org": "",
         "image": "/images/committee/shoney-sebastian.jpg"
