@@ -10,7 +10,6 @@ import KeyDates from "@/components/KeyDates";
 import OrgLinks, { QuietLink } from "@/components/OrgLinks";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
 import { conference, industryPartners, tracks } from "@/content/site";
@@ -206,7 +205,7 @@ export default function Home() {
             <div>
               <dl className="grid grid-cols-2 gap-6">
                 {[
-                  [String(tracks.length), "Research tracks", "Indicative, from the previous edition"],
+                  [String(tracks.length), "Research tracks", "From AI and machine learning to intelligent healthcare"],
                   ["2", "Days", "Technical sessions and invited talks"],
                 ].map(([n, name, note]) => (
                   <div key={name} className="flex flex-col-reverse justify-end border-t-2 border-deep pt-2">
@@ -223,20 +222,6 @@ export default function Home() {
             </div>
             <dl className="self-end border-t [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-6 [&>div]:border-b [&>div]:py-3.5 [&_dd]:text-right [&_dd]:text-[0.86rem] [&_dd]:text-muted-foreground [&_dt]:font-heading [&_dt]:text-[1.08rem] [&_dt]:font-medium">
               <div>
-                <dt>Technical co-sponsors</dt>
-                <dd>
-                  <Link href="/ieee/">IEEE Bangalore Section</Link> and <Link href="/ieee-cis/">IEEE CIS</Link>
-                </dd>
-              </div>
-              <div>
-                <dt>Academic partner</dt>
-                <dd>{conference.academicPartner}</dd>
-              </div>
-              <div>
-                <dt>Industry partners</dt>
-                <dd>{conference.industryPartners.join(", ")}</dd>
-              </div>
-              <div>
                 <dt>Format</dt>
                 <dd>Peer-reviewed sessions, invited talks, industry forums</dd>
               </div>
@@ -252,13 +237,7 @@ export default function Home() {
           </Reveal>
 
           <Reveal className="mt-14">
-            <RuleHead
-              note={
-                <OrgLinks text="Organised by the Department of Computer Science and Centre for Artificial Intelligence, CHRIST (Deemed to be University), with its technical co-sponsor and academic partner." />
-              }
-            >
-              Organisers and partners
-            </RuleHead>
+            <RuleHead>Organisers and partners</RuleHead>
             <ul className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
               {[
                 { name: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: conference.organisers },
@@ -273,7 +252,7 @@ export default function Home() {
                     <CardContent className="grid place-items-center">
                       <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
                       {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">
-                          <OrgLinks text={p.text} />
+                          {p.text}
                         </p> : null}
                     </CardContent>
                   </Card>
@@ -354,9 +333,7 @@ export default function Home() {
                     <span className="font-heading text-[2.75rem] leading-none tracking-[-0.02em] text-[#b9cceb]" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <Badge variant="outline" className="h-auto rounded-md border-amber/40 px-2 py-0.5 text-[0.66rem] font-bold tracking-[0.14em] text-brass uppercase">
-                      Track {i + 1}
-                    </Badge>
+                    <span className="sr-only">Track {i + 1}</span>
                   </CardHeader>
                   <CardContent>
                     <p className="font-heading text-[1.15rem] leading-snug font-medium text-balance">{t}</p>

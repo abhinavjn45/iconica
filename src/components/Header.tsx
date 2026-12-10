@@ -48,7 +48,7 @@ const updates = [
 
 // A gold underline that marks the current page in the desktop navigation.
 const navItem =
-  "relative h-[52px] rounded-none bg-transparent px-3.5 text-[0.875rem] font-medium text-foreground/75 no-underline after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amber after:transition-transform hover:bg-transparent hover:text-foreground hover:after:scale-x-100 focus:bg-transparent data-[state=open]:bg-transparent data-open:bg-transparent data-popup-open:bg-transparent";
+  "relative h-[52px] rounded-none bg-transparent px-3.5 text-[0.875rem] font-medium text-foreground/75 no-underline after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amber after:transition-transform hover:bg-transparent hover:text-foreground hover:after:scale-x-100 focus:bg-transparent data-[state=open]:bg-transparent data-open:bg-transparent data-popup-open:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent";
 const navHere = "font-semibold text-foreground after:scale-x-100";
 
 export default function Header() {
@@ -240,7 +240,7 @@ export default function Header() {
                     <NavigationMenuLink
                       asChild
                       active={entry.href === here}
-                      className={cn(navigationMenuTriggerStyle(), navItem, "data-active:bg-transparent", entry.href === here && navHere)}
+                      className={cn(navigationMenuTriggerStyle(), navItem, entry.href === here && navHere)}
                     >
                       <Link href={entry.href} aria-current={entry.href === here ? "page" : undefined}>
                         {entry.label}
