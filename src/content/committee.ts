@@ -56,13 +56,13 @@ export const committees: Committee[] = [
       {
         "name": "Dr Rupali Sunil Wagh",
         "role": "Conference Chair",
-        "org": "HOD, Department of Computer Applications",
+        "org": "HOD, Department of Computer Science",
         "image": "/images/committee/dr-rupali-sunil-wagh.jpg"
       },
       {
         "name": "Dr Gobi Ramasamy",
         "role": "Conference Chair",
-        "org": "Associate HOD, Department of Computer Applications",
+        "org": "Associate HOD, Department of Computer Science",
         "image": "/images/committee/dr-gobi-r.jpg"
       }
     ]
