@@ -1,0 +1,42 @@
+[
+  {
+    "key": "submission",
+    "event": "Full paper submission deadline",
+    "short": "Full papers due",
+    "date": "2027-05-31",
+    "end": "",
+    "shown": "31 May 2027",
+    "note": "Deadline for submitting full research papers.",
+    "bar": true
+  },
+  {
+    "key": "acceptance",
+    "event": "Notification of acceptance",
+    "short": "Acceptance notified",
+    "date": "2027-07-15",
+    "end": "",
+    "shown": "15 July 2027",
+    "note": "Authors receive the outcome of the review process.",
+    "bar": true
+  },
+  {
+    "key": "cameraReady",
+    "event": "Camera-ready paper submission",
+    "short": "Camera-ready papers",
+    "date": "2027-10-15",
+    "end": "",
+    "shown": "15 October 2027",
+    "note": "Deadline for submitting the camera-ready paper.",
+    "bar": false
+  },
+  {
+    "key": "conference",
+    "event": "Conference",
+    "short": "Conference",
+    "date": "2027-11-25",
+    "end": "2027-11-26",
+    "shown": "25–26 November 2027",
+    "note": "CHRIST (Deemed to be University), Bengaluru, India.",
+    "bar": false
+  }
+]

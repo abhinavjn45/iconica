@@ -1,0 +1,39 @@
+"use client";
+
+import Link from "next/link";
+import { btn, DataTable, Note, Page, s, Title } from "@/components/blocks";
+import { useSite } from "@/components/LiveContent";
+
+/** The page itself, kept up to date from the sheet while it is open. */
+export default function ImportantDatesBody() {
+  const site = useSite();
+  const { conference, importantDates } = site;
+  return (
+    <Page
+      a="Important"
+      b="Dates"
+      section="authors"
+      path="/important-dates/"
+      intro="Key milestones for paper submission, acceptance notifications and camera-ready preparation."
+    >
+      <DataTable
+        head={["Milestone", "Date", "Details"]}
+        rows={importantDates.map((d) => ({ key: d.event, cells: [d.event, d.date, d.note], className: ["", s.date, ""] }))}
+      />
+
+      <Note title="Please note">
+        Any later changes or extensions will be announced on this website.
+      </Note>
+
+      <Title a="Next" b="Steps" />
+      <p>
+        Authors should read the Call for Papers and the Guidelines for Submission before preparing a manuscript.
+      </p>
+      <p className={s.btns}>
+        <Link className={btn.primary} href="/call-for-papers/">Call for Papers</Link>
+        <Link className={btn.dark} href="/submission-guidelines/">Guidelines for Submission</Link>
+        <a className={btn.line} href={`mailto:${conference.email}`}>Contact the conference team</a>
+      </p>
+    </Page>
+  );
+}

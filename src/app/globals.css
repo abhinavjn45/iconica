@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-display), Georgia, serif;
+    --font-sans: var(--font-text), "Segoe UI", Arial, sans-serif;
+    --color-deep: #081330;
+    --color-brass: #a67f1d;
+    --color-gold: #d9b44a;
+    --color-amber: #c49a2c;
+    --color-navy: #1a3466;
+    --color-paper: #f6f4ee;
+    --color-mist: #c3cbdc;
+    --color-slate: #5d6d8e;
+    /* Labels use the text face in capitals, so there is no separate mono face. */
+    --font-mono: var(--font-text), "Segoe UI", Arial, sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #ffffff;
+    --foreground: #081330;
+    --card: #ffffff;
+    --card-foreground: #081330;
+    --popover: #ffffff;
+    --popover-foreground: #081330;
+    --primary: #1a3466;
+    --primary-foreground: #ffffff;
+    --secondary: #f6f4ee;
+    --secondary-foreground: #081330;
+    --muted: #f6f4ee;
+    --muted-foreground: #5b6474;
+    --accent: #eef3fb;
+    --accent-foreground: #1a3466;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #e5e2d8;
+    --input: #d5d1c4;
+    --ring: #25447f;
+    --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-[17px] leading-[1.65] text-foreground max-sm:text-base;
+  }
+  /* A link with no classes is a link in running text. */
+  a:not([class]) {
+    @apply text-primary underline decoration-1 underline-offset-[3px] hover:text-accent-foreground;
+  }
+  [id] {
+    scroll-margin-top: 76px;
+  }
+}
+
+/* Page container: 1200px of content plus a fluid gutter. */
+@utility wrap {
+  width: 100%;
+  max-width: calc(1200px + 2 * clamp(18px, 4vw, 40px));
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* Small capital label used above headings and beside facts. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Vertical padding shared by every full-width band. */
+@utility band {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+
+/* News ticker in the top bar. It stands still for people who ask for reduced motion. */
+@keyframes ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@utility ticker {
+  animation: ticker 48s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Blocks that fade in on scroll (Reveal.tsx) are shown at once for people who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Motion ----------
+   Everything here is switched off for people who ask for reduced motion. */
+
+/* Entrance on page load: fade up. Stagger with a delay, for example class="rise [--d:120ms]". */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@utility rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A slow drift on the banner photograph. */
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translate3d(-1.2%, -1%, 0); }
+}
+@utility kenburns {
+  animation: kenburns 28s ease-in-out infinite alternate;
+  will-change: transform;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A digit of the countdown dropping into place when it changes. */
+@keyframes tick {
+  from { opacity: 0; transform: translateY(-0.35em); }
+  to { opacity: 1; transform: none; }
+}
+@utility tick {
+  display: inline-block;
+  animation: tick 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A light sweeping across an empty photo frame while the gallery waits for its photos. */
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@utility shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  animation: shimmer 2.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A photo fading in as the viewer moves to it. */
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@utility fade-in {
+  animation: fade-in 0.4s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Cards rise a little under the pointer. */
+@utility lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease, background-color 0.25s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -22px rgba(8, 19, 48, 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* A light sweeping across the gold button under the pointer. */
+@utility shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Page transitions ----------
+   On each navigation (src/app/template.tsx) the new page fades in over the old one, which stays put
+   underneath and fades only once it is mostly covered. Nothing scales, slides or blurs, and nothing
+   waits, so the white page behind never shows through at the edges of the dark banners. The header
+   holds still, and the page's own entrance ("rise") carries the new content up into place. */
+::view-transition {
+  pointer-events: none;
+}
+/* Everything outside the page (the scroll bar, the footer) swaps at once rather than crossfading. */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(.page-out) {
+  z-index: 1;
+}
+::view-transition-group(.page-in) {
+  z-index: 2;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 320ms linear both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-out {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The logo band and the navigation bar stay put, above the content as it changes. */
+::view-transition-group(site-band),
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-band),
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-band),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Links that open in a new tab ----------
+   Pointing at one shows a small gold arrow after its text. The arrow takes no room (its negative
+   margin cancels its width), so text wraps as if it were not there and nothing moves on hover.
+   Links that already carry an icon or a logo are left alone. */
+@layer components {
+  a[target="_blank"]:not(:has(svg, img))::after {
+    content: "";
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-left: 0.1em;
+    margin-right: -0.72em;
+    /* Raised like a superscript, above the x-height, so it clears the letters of any word that follows. */
+    vertical-align: 0.6em;
+    background-color: var(--color-gold);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    transform: translate(-0.2em, 0.2em);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  a[target="_blank"]:not(:has(svg, img)):is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: none;
+  }
+  /* Buttons lay their content out in a row; theirs sits in the right-hand padding instead. */
+  a[target="_blank"]:not(:has(svg, img)):is(.flex, .inline-flex) {
+    position: relative;
+  }
+  a[target="_blank"]:not(:has(svg, img)):is(.flex, .inline-flex)::after {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    margin: -0.31em 0 0;
+    vertical-align: baseline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a[target="_blank"]::after {
+      transform: none !important;
+      transition: none;
+    }
+  }
+}
