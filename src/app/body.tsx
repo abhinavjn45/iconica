@@ -12,6 +12,7 @@ import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSite } from "@/components/LiveContent";
+import type { Photo } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const label = "text-[0.68rem] font-medium tracking-[0.14em] text-muted-foreground uppercase";
@@ -70,7 +71,7 @@ const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg
 
 /** The home page, kept up to date from the sheet while it is open. */
 export default function HomeBody({ lastEdition }: { lastEdition: string | null }) {
-  const { committees, conference, dateOf, industryPartners, media, partnerList, tracks } = useSite();
+  const { committees, conference, dateOf, featuredPhotos, industryPartners, media, partnerList, photoSrc, tracks } = useSite();
   const chairs = committees[1].people;
   const hasLastEdition = lastEdition !== null;
 
@@ -251,6 +252,8 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
         </div>
       </section>
 
+      {featuredPhotos.length > 0 ? <Featured photos={featuredPhotos} src={photoSrc} /> : null}
+
       <section className="band bg-paper">
         <Reveal className="wrap">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
@@ -392,5 +395,70 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
         </Reveal>
       </section>
     </>
+  );
+}
+
+/**
+ * Photos marked "Featured on home page" in the sheet's Gallery tab, in sheet order: the first large, up
+ * to four more beside it. Each opens the full ICONICA 2026 gallery.
+ */
+function Featured({ photos, src }: { photos: Photo[]; src: (p: Photo, size: "thumb" | "large") => string }) {
+  const shown = photos.slice(0, 5);
+  const mosaic = shown.length === 5;
+  return (
+    <section className="band bg-deep text-white" aria-labelledby="featured-h">
+      <div className="wrap">
+        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+          <div>
+            <p className="text-[0.72rem] font-medium tracking-[0.18em] text-amber uppercase">Previous edition</p>
+            <h2 id="featured-h" className={cn(title.h2, "mt-2 text-white")}>
+              ICONICA 2026 in pictures
+            </h2>
+          </div>
+          <Link className={cn(more, "text-white")} href="/iconica-2026/">
+            See the full gallery <ArrowRight aria-hidden="true" />
+          </Link>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <ul
+            className={cn(
+              "grid gap-3",
+              mosaic
+                ? "grid-cols-4 grid-rows-[repeat(2,clamp(150px,17vw,240px))] max-[760px]:grid-cols-2 max-[760px]:grid-rows-none max-[760px]:auto-rows-[150px]"
+                : shown.length === 1
+                  ? "grid-cols-1"
+                  : shown.length === 2
+                    ? "grid-cols-2"
+                    : shown.length === 3
+                      ? "grid-cols-2 min-[901px]:grid-cols-3"
+                      : "grid-cols-2 min-[901px]:grid-cols-4",
+            )}
+          >
+            {shown.map((p, i) => (
+              <li
+                key={p.name}
+                className={cn(
+                  "group relative overflow-hidden rounded-xl bg-white/5",
+                  mosaic && i === 0 && "col-span-2 row-span-2 max-[760px]:row-span-2",
+                  !mosaic && (shown.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"),
+                )}
+              >
+                <Link href="/iconica-2026/" className="block size-full" aria-label={`${p.alt}. Open the ICONICA 2026 gallery`}>
+                  <img
+                    src={src(p, mosaic && i === 0 ? "large" : "thumb")}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(8,19,48,0.85),transparent)] px-4 pt-10 pb-3 text-[0.8rem] leading-snug opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    {p.alt}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
   );
 }

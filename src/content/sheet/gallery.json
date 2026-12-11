@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "edition": "2026",
+    "id": "iconica/2026/inauguration-hall",
+    "caption": "The auditorium fills for the ICONICA 2026 inaugural ceremony",
+    "w": 2667,
+    "h": 4000,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/invocation-dance-01",
+    "caption": "Classical dance invocation opening the conference",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/invocation-dance-02",
+    "caption": "Dancers perform the invocation at the inaugural ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/lamp-lighting-01",
+    "caption": "Lighting of the lamp to inaugurate ICONICA 2026",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/lamp-lighting-02",
+    "caption": "A dignitary lights the ceremonial lamp",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/dais",
+    "caption": "Dignitaries on the dais at the inaugural ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/welcome-address",
+    "caption": "Welcome address at the inaugural ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/inaugural-address",
+    "caption": "Address to delegates at the inaugural ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/chief-guest-address",
+    "caption": "Chief guest's address at ICONICA 2026",
+    "w": 2667,
+    "h": 4000,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/publication-release",
+    "caption": "Release of the ICONICA 2026 conference publication",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/delegates",
+    "caption": "Delegates and students at the inaugural session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  }
+]
