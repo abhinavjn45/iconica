@@ -4,30 +4,20 @@ import { Play } from "lucide-react";
 import { useState } from "react";
 
 /**
- * A YouTube video that costs one thumbnail image until it is played: the player itself loads only
- * after the click. With no id, it shows a "coming soon" frame.
+ * A wide, cinematic YouTube frame that costs one thumbnail image until it is played: the player itself
+ * loads only after the click. With no id, it shows a "coming soon" frame over the campus photograph.
  */
-export default function Aftermovie({ id, title }: { id: string; title: string }) {
+export default function Aftermovie({ id, title, note }: { id: string; title: string; note?: string }) {
   const [playing, setPlaying] = useState(false);
-  const frame = "relative aspect-video w-full overflow-hidden rounded-xl border-b-[3px] border-amber bg-deep";
-
-  if (!id) {
-    return (
-      <div className={`${frame} grid place-items-center text-center text-white`}>
-        <div>
-          <Play aria-hidden="true" className="mx-auto size-10 text-gold" />
-          <p className="mt-3 text-[0.9rem] text-white/75">The aftermovie will be added here soon.</p>
-        </div>
-      </div>
-    );
-  }
+  const frame =
+    "relative aspect-video w-full overflow-hidden rounded-2xl bg-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] ring-1 ring-white/10";
 
   if (playing) {
     return (
       <div className={frame}>
         <iframe
           className="absolute inset-0 size-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
@@ -36,20 +26,45 @@ export default function Aftermovie({ id, title }: { id: string; title: string })
     );
   }
 
+  const ready = Boolean(id);
+  const Tag = ready ? "button" : "div";
   return (
-    <button type="button" className={`${frame} group block cursor-pointer`} onClick={() => setPlaying(true)} aria-label={`Play ${title}`}>
-      <img
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-        alt=""
-        loading="lazy"
-        onError={(e) => (e.currentTarget.hidden = true)}
-        className="absolute inset-0 size-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
-      />
+    <Tag
+      {...(ready ? { type: "button" as const, onClick: () => setPlaying(true), "aria-label": `Play ${title}` } : {})}
+      className={`${frame} group block text-left ${ready ? "cursor-pointer" : ""}`}
+    >
+      {ready ? (
+        <img
+          src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+          alt=""
+          loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.src.includes("maxres")) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+            else img.hidden = true;
+          }}
+          className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <div className="kenburns absolute inset-0 bg-[url(/images/campus.jpg)] bg-cover bg-center opacity-40" aria-hidden="true" />
+      )}
+      <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,19,48,0.92),rgba(8,19,48,0.2)_55%,rgba(8,19,48,0.35))]" aria-hidden="true" />
       <span className="absolute inset-0 grid place-items-center">
-        <span className="grid size-16 place-items-center rounded-full bg-amber text-deep shadow-lg transition-transform group-hover:scale-110">
-          <Play aria-hidden="true" className="ml-1 size-7 fill-current" />
+        <span
+          className={`grid size-[clamp(64px,9vw,96px)] place-items-center rounded-full transition-transform duration-300 ${
+            ready ? "bg-amber text-deep group-hover:scale-110" : "border border-white/40 text-white/80 backdrop-blur-sm"
+          }`}
+        >
+          <Play aria-hidden="true" className="ml-1 size-[40%] fill-current" />
         </span>
       </span>
-    </button>
+      <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 p-[clamp(18px,3vw,36px)] text-white">
+        <span>
+          <span className="block text-[0.7rem] tracking-[0.22em] text-gold uppercase">Aftermovie</span>
+          <span className="mt-1.5 block font-heading text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight">{title}</span>
+        </span>
+        <span className="text-[0.85rem] text-white/70">{ready ? note ?? "Watch the film" : "Coming soon"}</span>
+      </span>
+    </Tag>
   );
 }

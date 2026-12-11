@@ -2,7 +2,7 @@
 //
 //   node scripts/prepare-photos.mjs <folder of original photos> [edition, default 2026]
 //
-// For each JPEG, PNG or WebP in the folder it writes media-out/<edition>/thumb/<name>.webp (600 px wide)
+// For each JPEG, PNG or WebP in the folder it writes media-out/<edition>/thumb/<name>.webp (within 900 x 700 px)
 // and media-out/<edition>/large/<name>.webp (at most 1800 px on the long side), then prints the
 // entries to paste into src/content/gallery.ts. Fill in each `alt` by hand. Upload media-out/<edition>
 // to the media bucket; media-out itself is not committed.
@@ -26,7 +26,7 @@ const entries = [];
 for (const [i, file] of files.entries()) {
   const name = `${edition}-${String(i + 1).padStart(3, "0")}`;
   const input = sharp(join(src, file)).rotate(); // apply the camera's orientation
-  await input.clone().resize({ width: 600, height: 450, fit: "cover" }).webp({ quality: 72 }).toFile(join(out, "thumb", `${name}.webp`));
+  await input.clone().resize({ width: 900, height: 700, fit: "inside", withoutEnlargement: true }).webp({ quality: 72 }).toFile(join(out, "thumb", `${name}.webp`));
   const large = await input
     .clone()
     .resize({ width: 1800, height: 1800, fit: "inside", withoutEnlargement: true })
