@@ -16,7 +16,6 @@ const FACE = { x: 50, y: 31 };
 // or from Cloudinary.
 const reframe: Record<string, { x: number; y: number; zoom: number }> = {
   "dr-anand-nayyar": { x: 47, y: 19, zoom: 1.9 },
-  "dr-fr-jossy-p-george": { x: 42, y: 39, zoom: 1.7 },
   "dr-muhammad-hafidz-fazli": { x: 49, y: 33, zoom: 2.2 },
   "manjunath-r-kounte": { x: 46, y: 41, zoom: 1.6 },
 };

@@ -70,7 +70,9 @@ async function upload(file, publicId) {
   const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/upload`, { method: "POST", body: form });
   const body = await res.json();
   if (!res.ok) throw new Error(body.error?.message ?? `HTTP ${res.status}`);
-  return body.public_id;
+  // With its version in the address, a replaced image gets a new address, so browsers that kept the old
+  // one fetch it afresh.
+  return `v${body.version}/${body.public_id}`;
 }
 
 const jobs = [];

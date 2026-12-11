@@ -72,10 +72,10 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
  * leadership from the sheet. `detail` and `image` replace what the sheet says, for this row only.
  */
 const LEADERS: { name: string; detail?: string; image?: string }[] = [
-  { name: "Dr Fr Jose C C", detail: "Vice Chancellor · CHRIST (Deemed to be University)" },
-  { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor · CHRIST (Deemed to be University)" },
-  { name: "Dr Fr Jossy P George", image: "iconica/committee/dr-fr-jossy-p-george-stage" },
-  { name: "Dr Anil Joseph Pinto", detail: "Registrar · CHRIST (Deemed to be University)" },
+  { name: "Dr Fr Jose C C", detail: "Vice Chancellor, CHRIST (Deemed to be University)" },
+  { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor, CHRIST (Deemed to be University)" },
+  { name: "Dr Fr Jossy P George" },
+  { name: "Dr Anil Joseph Pinto", detail: "Registrar, CHRIST (Deemed to be University)" },
   { name: "Dr Joseph T V" },
 ];
 
@@ -88,9 +88,9 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
   const leaders = [
     ...LEADERS.flatMap(({ name, detail, image }) => {
       const p = everyone.find((q) => q.name === name);
-      return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? [p.role, p.org].filter(Boolean).join(" · ") }] : [];
+      return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? [p.role, p.org].filter(Boolean).join(", ") }] : [];
     }),
-    ...committees[1].people.filter((p) => !LEADERS.some((l) => l.name === p.name)).map((p) => ({ ...p, detail: [p.role, p.org].filter(Boolean).join(" · ") })),
+    ...committees[1].people.filter((p) => !LEADERS.some((l) => l.name === p.name)).map((p) => ({ ...p, detail: [p.role, p.org].filter(Boolean).join(", ") })),
   ];
   const hasLastEdition = lastEdition !== null;
 

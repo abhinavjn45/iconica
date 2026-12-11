@@ -41,7 +41,7 @@ and in the site's scripts, because browsers read it directly.
 Images are served by Cloudinary, sized and converted for each screen. `npm run images` uploads every file in
 `public/images` (and the venue photographs kept on other websites) to `iconica/<path>` and records them in
 `src/content/cloudinary.json`; anything not listed there is served from this site instead. Run it after
-adding or replacing an image (`npm run images -- --all` uploads everything again), then commit the list.
+adding or replacing an image (`npm run images -- committee/jane.jpg` uploads just the files named, e.g. a replaced photo; `npm run images -- --all` uploads everything again), then commit the list.
 A photo cell in the sheet may hold a file name from `public/images/<folder>`, a Cloudinary public id or a
 full link. Gallery photos are uploaded to Cloudinary directly and named in the Gallery tab.
 
