@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Note, Page, Title, btn, s } from "@/components/blocks";
-import { conference, importantDates, tracks } from "@/content/site";
+import { conference, dateOf, submission, tracks } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Call for Papers",
   description:
-    "ICONICA 2027 invites original, unpublished and high-quality research contributions in intelligent computing. Full paper deadline 31 May 2027.",
+    `ICONICA 2027 invites original, unpublished and high-quality research contributions in intelligent computing. Full paper deadline ${dateOf("submission")?.date ?? "to be announced"}.`,
   path: "/call-for-papers/",
 });
 
@@ -34,17 +34,31 @@ export default function CallForPapers() {
         </div>
         <div>
           <dt>Full paper deadline</dt>
-          <dd>{importantDates[0].date}</dd>
+          <dd>{dateOf("submission")?.date ?? "To be announced"}</dd>
         </div>
         <div>
           <dt>Submission portal</dt>
-          <dd>ICONICA 2027 Microsoft CMT link to be announced</dd>
+          <dd>
+            {submission.portal ? (
+              <a href={submission.portal} target="_blank" rel="noopener">
+                Submit on Microsoft CMT
+              </a>
+            ) : (
+              "ICONICA 2027 Microsoft CMT link to be announced"
+            )}
+          </dd>
         </div>
       </dl>
 
-      <Note title="Paper submission portal">
-        The submission portal for 2027 will be posted on this page.
-      </Note>
+      {submission.portal ? (
+        <p className={s.btns}>
+          <a className={btn.primary} href={submission.portal} target="_blank" rel="noopener">
+            Submit your paper
+          </a>
+        </p>
+      ) : (
+        <Note title="Paper submission portal">The submission portal for 2027 will be posted on this page.</Note>
+      )}
 
       <Title a="Invitation to" b="Contribute" />
       <p>

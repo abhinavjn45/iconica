@@ -1,0 +1,527 @@
+[
+  {
+    "committee": "Chief Patron & Patrons",
+    "role": "Chief Patron",
+    "name": "Dr Fr Jose C C",
+    "org": "VC, CHRIST University",
+    "photo": "dr-fr-jose-c-c.jpg"
+  },
+  {
+    "committee": "Chief Patron & Patrons",
+    "role": "Patron",
+    "name": "Dr Fr Viju P D",
+    "org": "Pro-VC, CHRIST University",
+    "photo": "dr-fr-viju-p-d.jpg"
+  },
+  {
+    "committee": "Chief Patron & Patrons",
+    "role": "Patron",
+    "name": "Dr Anil Joseph Pinto",
+    "org": "Registrar, CHRIST University",
+    "photo": "dr-anil-joseph-pinto.jpg"
+  },
+  {
+    "committee": "Chief Patron & Patrons",
+    "role": "Patron",
+    "name": "Dr Jyothi Kumar",
+    "org": "Academic Registrar, CHRIST",
+    "photo": "dr-jyothi-kumar.jpg"
+  },
+  {
+    "committee": "Chief Patron & Patrons",
+    "role": "Patron",
+    "name": "Dr Joseph T V",
+    "org": "Dean, School of Sciences",
+    "photo": "dr-joseph-t-v.jpg"
+  },
+  {
+    "committee": "Conference Leadership",
+    "role": "General Chair",
+    "name": "Dr Fr Jossy P George",
+    "org": "Director, Bannerghatta Campus",
+    "photo": "dr-fr-jossy-p-george.jpg"
+  },
+  {
+    "committee": "Conference Leadership",
+    "role": "General Chair",
+    "name": "Dr Deepthi Das",
+    "org": "Associate Dean, School of Sciences",
+    "photo": "dr-deepthi-das.jpg"
+  },
+  {
+    "committee": "Conference Leadership",
+    "role": "Conference Chair",
+    "name": "Dr Rupali Sunil Wagh",
+    "org": "HOD, Department of Computer Science",
+    "photo": "dr-rupali-sunil-wagh.jpg"
+  },
+  {
+    "committee": "Conference Leadership",
+    "role": "Conference Chair",
+    "name": "Dr Gobi Ramasamy",
+    "org": "Associate HOD, Department of Computer Science",
+    "photo": "dr-gobi-r.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "India",
+    "name": "Dr Arokia Paul Rajan R",
+    "org": "CHRIST (Deemed to be University)",
+    "photo": "dr-arokia-paul-rajan-r.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "India",
+    "name": "Dr Helen K Joy",
+    "org": "CHRIST (Deemed to be University)",
+    "photo": "dr-helen-k-joy.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Norway",
+    "name": "Dr Vijander Singh",
+    "org": "NTNU",
+    "photo": "dr-vijander-singh.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Australia",
+    "name": "Dr Mukesh Prasad",
+    "org": "UTS Sydney",
+    "photo": "dr-mukesh-prasad.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Australia",
+    "name": "Prof Mohan Jacob",
+    "org": "James Cook University",
+    "photo": "prof-mohan-jacob.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Vietnam",
+    "name": "Dr Anand Nayyar",
+    "org": "Duy Tan University",
+    "photo": "dr-anand-nayyar.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Malaysia",
+    "name": "Dr Muhammad Hafidz Fazli",
+    "org": "UTeM",
+    "photo": "dr-muhammad-hafidz-fazli.jpg"
+  },
+  {
+    "committee": "Technical Programme Committee Chairs",
+    "role": "Malaysia",
+    "name": "Dr S.M. Warusia Mohamed",
+    "org": "UTeM",
+    "photo": "dr-s-m-warusia-mohamed.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Chengappa Munjandira",
+    "org": "HP Enterprise, Bangalore",
+    "photo": "chengappa-munjandira.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Manjunath R Kounte",
+    "org": "Dean, HKBK College",
+    "photo": "manjunath-r-kounte.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Dr Sumana Maradithaya",
+    "org": "Chair, IEEE-CIS Bangalore",
+    "photo": "dr-sumana-maradithaya.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Organising Chair",
+    "name": "Dr Rajesh Kanna R",
+    "org": "",
+    "photo": "dr-rajesh-kanna-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Finance Chair",
+    "name": "Dr Sudhakar T",
+    "org": "",
+    "photo": "dr-sudhakar-t.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Chandra J",
+    "org": "",
+    "photo": "chandra-j.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Rohini V",
+    "org": "",
+    "photo": "rohini-v.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Beaulah Soundarabai P",
+    "org": "",
+    "photo": "beaulah-soundarabai-p.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Kirubanand V B",
+    "org": "",
+    "photo": "kirubanand-v-b.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Peter Augustin D",
+    "org": "",
+    "photo": "peter-augustin-d.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Ashok Immanuel V",
+    "org": "",
+    "photo": "ashok-immanuel-v.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Program Chair",
+    "name": "Dr Shoney Sebastian",
+    "org": "",
+    "photo": "shoney-sebastian.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Nizar Banu P K",
+    "org": "",
+    "photo": "nizar-banu-p-k.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Deepa V Jose",
+    "org": "",
+    "photo": "deepa-v-jose.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Kavitha R",
+    "org": "",
+    "photo": "kavitha-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Nisha Varghese",
+    "org": "",
+    "photo": "nisha-varghese.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Somnath Sinha",
+    "org": "",
+    "photo": "somnath-sinha.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Ramamurthy B",
+    "org": "",
+    "photo": "ramamurthy-b.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Binayak Dutta",
+    "org": "",
+    "photo": "binayak-dutta.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Limna Das P",
+    "org": "",
+    "photo": "limna-das-p.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Meenakshi Malviya",
+    "org": "",
+    "photo": "meenakshi-malviya.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Neha Singhal",
+    "org": "",
+    "photo": "neha-singhal.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Track Chair",
+    "name": "Dr Sreeja C S",
+    "org": "",
+    "photo": "sreeja-c-s.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publicity",
+    "name": "Dr Smitha Vinod",
+    "org": "",
+    "photo": "smitha-vinod.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publicity",
+    "name": "Dr Ashwini Patil",
+    "org": "",
+    "photo": "ashwini-patil.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publicity",
+    "name": "Dr Suresh K",
+    "org": "",
+    "photo": "suresh-k.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publicity",
+    "name": "Dr Vineetha K R",
+    "org": "",
+    "photo": "vineetha-k-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publicity",
+    "name": "Dr Syam Mohan E",
+    "org": "",
+    "photo": "dr-syam-mohan-e.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Amrutha K",
+    "org": "",
+    "photo": ""
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Benita Jaison",
+    "org": "",
+    "photo": "dr-benita-jaison.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Cecil Donald A",
+    "org": "",
+    "photo": ""
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Chanti S",
+    "org": "",
+    "photo": "dr-chanti-s.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Cynthia T",
+    "org": "",
+    "photo": "dr-cynthia-t.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Debabrata Samanta",
+    "org": "",
+    "photo": "dr-debabrata-samanta.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Hubert Shanthan",
+    "org": "",
+    "photo": "dr-hubert-shanthan.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Jobin Francis",
+    "org": "",
+    "photo": "dr-jobin-francis.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Logeshwaran J",
+    "org": "",
+    "photo": "dr-logeshwaran-j.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Manasa N Kulkarni",
+    "org": "",
+    "photo": "dr-manasa-n-kulkarni.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Manjunatha Hiremath",
+    "org": "",
+    "photo": "dr-manjunatha-hiremath.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Mohana Priya T",
+    "org": "",
+    "photo": "dr-mohana-priya-t.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Naived George Eapen",
+    "org": "",
+    "photo": "dr-naived-george-eapen.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Neetha S S",
+    "org": "",
+    "photo": "dr-neetha-s-s.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr New Begin M",
+    "org": "",
+    "photo": "dr-new-begin-m.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Nismon Rio R",
+    "org": "",
+    "photo": "dr-nismon-rio-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Praveen V P",
+    "org": "",
+    "photo": "dr-praveen-v-p.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Resmi K R",
+    "org": "",
+    "photo": "dr-resmi-k-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Sagaya Aurelia P",
+    "org": "",
+    "photo": "dr-sagaya-aurelia-p.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Sandeep J",
+    "org": "",
+    "photo": "dr-sandeep-j.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Sangeetha G",
+    "org": "",
+    "photo": "dr-sangeetha-g.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Saravanan K N",
+    "org": "",
+    "photo": "dr-saravanan-k-n.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Shivangi Singh",
+    "org": "",
+    "photo": "dr-shivangi-singh.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Smera C",
+    "org": "",
+    "photo": "dr-smera-c.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Sridevi R",
+    "org": "",
+    "photo": "dr-sridevi-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Surabhi Saxena",
+    "org": "",
+    "photo": "dr-surabhi-saxena.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Tegil J John",
+    "org": "",
+    "photo": "dr-tegil-j-john.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Thirunavukkarasu V",
+    "org": "",
+    "photo": "dr-thirunavukkarasu-v.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Vaidhehi V",
+    "org": "",
+    "photo": "dr-vaidhehi-v.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Committee Member",
+    "name": "Dr Vijay Arputharaj J",
+    "org": "",
+    "photo": ""
+  }
+]

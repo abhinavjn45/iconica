@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { DataTable, Ext, Page, s, Title } from "@/components/blocks";
-import { conference } from "@/content/site";
+import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
+import { conference, registration } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -10,13 +10,26 @@ export const metadata = pageMeta({
   path: "/registration/",
 });
 
-const categories = [
-  "IEEE Student Member",
-  "Non-IEEE Student",
-  "IEEE Professional Member",
-  "Non-IEEE Professional",
-  "Participant / Attendee (no paper presentation)",
-];
+// Fees, payment details and the refund policy come from the Fees tab and Settings in the sheet.
+// Fees appear only once Settings › registration.open is Yes; until then every fee reads "To be announced".
+const TBA = "To be announced";
+const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+/** A fee, with the early-bird fee beneath it when there is one. */
+function fee(amount: number | null, early: number | null, until: string, money: Intl.NumberFormat) {
+  if (!registration.open || amount === null) return TBA;
+  if (early === null) return money.format(amount);
+  return (
+    <>
+      {money.format(amount)}
+      <span className="block text-[0.8rem] text-muted-foreground">
+        {money.format(early)} early bird{until ? ` until ${day(until)}` : ""}
+      </span>
+    </>
+  );
+}
 
 export default function Registration() {
   return (
@@ -35,24 +48,49 @@ export default function Registration() {
       <Title a="Registration" b="Fee Structure" />
       <DataTable
         head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
-        rows={categories.map((c) => ({ key: c, cells: [c, "To be announced", "To be announced"], className: ["", s.tba, s.tba] }))}
+        rows={registration.fees.map((f) => {
+          const tba = !registration.open || f.inr === null;
+          return {
+            key: f.category,
+            cells: [
+              f.includes ? (
+                <>
+                  {f.category}
+                  <span className="block text-[0.8rem] text-muted-foreground">{f.includes}</span>
+                </>
+              ) : (
+                f.category
+              ),
+              fee(f.inr, f.earlyInr, f.earlyUntil, inr),
+              fee(f.usd, f.earlyUsd, f.earlyUntil, usd),
+            ],
+            className: ["", tba ? s.tba : "", !registration.open || f.usd === null ? s.tba : ""],
+          };
+        })}
       />
+      {registration.open && registration.link ? (
+        <p className={s.btns}>
+          <a className={btn.primary} href={registration.link} target="_blank" rel="noopener">
+            Register now
+          </a>
+        </p>
+      ) : null}
 
       <Title a="Payment" b="Instructions" />
       <p>Use only payment instructions published through official ICONICA channels.</p>
       <dl className={s.defs}>
         <div>
           <dt>Indian delegates</dt>
-          <dd>
-            Accepted payment methods, bank details, payment references and receipt-submission instructions will be
-            published with the official registration announcement. Payment details to be announced.
+          <dd className="whitespace-pre-line">
+            {registration.indianPayment ||
+              "Accepted payment methods, bank details, payment references and receipt-submission instructions will be published with the official registration announcement. Payment details to be announced."}
           </dd>
         </div>
         <div>
           <dt>International delegates</dt>
-          <dd>
-            Accepted international payment methods, currency, bank or wire-transfer details and any applicable
-            transaction charges will be communicated by the organisers. Payment details to be announced.
+          <dd className="whitespace-pre-line">
+            {registration.internationalPayment ||
+              "Accepted international payment methods, currency, bank or wire-transfer details and any applicable transaction charges will be communicated by the organisers. Payment details to be announced."}
           </dd>
         </div>
       </dl>
@@ -72,9 +110,10 @@ export default function Registration() {
         schedule. <Ext href="https://www.ieee.org/">Visit the IEEE website</Ext>
       </p>
       <h3 className={s.sub}>Refunds, cancellations and accommodation</h3>
-      <p>
-        The refund and cancellation policy, along with accommodation options for delegates, will be published on this
-        page when registration opens. For getting to the campus, see <Link href="/venue/">Venue and Travel</Link>.
+      <p className="whitespace-pre-line">
+        {registration.refundPolicy ||
+          "The refund and cancellation policy, along with accommodation options for delegates, will be published on this page when registration opens."}{" "}
+        For getting to the campus, see <Link href="/venue/">Venue and Travel</Link>.
       </p>
 
       <Title a="Registration" b="Queries" />

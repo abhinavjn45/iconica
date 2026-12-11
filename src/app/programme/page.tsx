@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Note, Page, Title, s } from "@/components/blocks";
-import { tracks } from "@/content/site";
+import { media, speakers, tracks } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -44,21 +44,56 @@ export default function Programme() {
       </dl>
 
       <Title a="Keynote and" b="Invited Speakers" />
-      <h3 className={s.sub}>Plenary addresses</h3>
-      <p>
-        Plenary sessions are intended to provide a broad perspective on the direction of intelligent computing and its
-        impact across research and practice.
-      </p>
-      <ul className={s.bullets}>
-        <li>Emerging research in AI and intelligent systems</li>
-        <li>New directions in computing and applications</li>
-        <li>Responsible and trustworthy technology</li>
-      </ul>
-      <h3 className={s.sub}>Invited technical talks</h3>
-      <p>
-        Focused talks may explore specific challenges, methods and applications across the conference themes. Speaker
-        names, profiles, talk titles and session details will be published when confirmed by the organising committee.
-      </p>
+      {/* Speakers come from the Speakers tab of the sheet; until there are any, the plans are described instead. */}
+      {speakers.length ? (
+        <ul className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-sm:grid-cols-1">
+          {speakers.map((sp) => (
+            <li key={sp.name} className="overflow-hidden rounded-xl border bg-card">
+              {sp.photo ? (
+                <img
+                  src={media(sp.photo, "speakers", "c_fill,g_face,w_600,h_600,f_auto,q_auto")}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+              ) : null}
+              <div className="p-5">
+                <p className="eyebrow text-brass">{sp.kind}</p>
+                <p className="mt-2 font-heading text-[1.25rem] leading-tight">
+                  {sp.url ? (
+                    <a href={sp.url} target="_blank" rel="noopener" className="text-foreground no-underline hover:text-primary">
+                      {sp.name}
+                    </a>
+                  ) : (
+                    sp.name
+                  )}
+                </p>
+                <p className="mt-1 text-[0.88rem] text-muted-foreground">{[sp.designation, sp.org].filter(Boolean).join(", ")}</p>
+                {sp.talk ? <p className="mt-3 text-[0.92rem]">“{sp.talk}”</p> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+        <h3 className={s.sub}>Plenary addresses</h3>
+        <p>
+          Plenary sessions are intended to provide a broad perspective on the direction of intelligent computing and its
+          impact across research and practice.
+        </p>
+        <ul className={s.bullets}>
+          <li>Emerging research in AI and intelligent systems</li>
+          <li>New directions in computing and applications</li>
+          <li>Responsible and trustworthy technology</li>
+        </ul>
+        <h3 className={s.sub}>Invited technical talks</h3>
+        <p>
+          Focused talks may explore specific challenges, methods and applications across the conference themes. Speaker
+          names, profiles, talk titles and session details will be published when confirmed by the organising committee.
+        </p>
+
+        </>
+      )}
 
       <Title a="Technical" b="Sessions" />
       <p>

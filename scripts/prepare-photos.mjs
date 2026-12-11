@@ -5,7 +5,7 @@
 // For each JPEG, PNG or WebP in the folder it writes media-out/<edition>/thumb/<name>.webp (within 900 x 700 px)
 // and media-out/<edition>/large/<name>.webp (at most 1800 px on the long side), then prints the
 // entries to paste into src/content/gallery.ts. Fill in each `alt` by hand. Upload media-out/<edition>
-// to the media bucket; media-out itself is not committed.
+// to the media bucket; media-out itself is not committed. Only needed for R2: Cloudinary sizes photos itself.
 
 import { mkdir, readdir } from "node:fs/promises";
 import { basename, extname, join } from "node:path";

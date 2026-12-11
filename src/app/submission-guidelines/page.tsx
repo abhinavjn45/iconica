@@ -1,4 +1,5 @@
 import { Ext, Page, Title, s } from "@/components/blocks";
+import { submission } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -52,8 +53,12 @@ export default function SubmissionGuidelines() {
           <h3 className={s.sub}>Submit through the announced portal</h3>
           <p>
             Create or sign in to an account on the submission platform designated by the ICONICA 2027 organisers.
-            Complete all requested author and paper details and upload the manuscript in the required format. The
-            2027 submission link will be added here once announced.
+            Complete all requested author and paper details and upload the manuscript in the required format.{" "}
+            {submission.portal ? (
+              <Ext href={submission.portal}>Open the submission portal</Ext>
+            ) : (
+              "The 2027 submission link will be added here once announced."
+            )}
           </p>
         </li>
         <li>
@@ -76,8 +81,14 @@ export default function SubmissionGuidelines() {
       <ul className={s.bullets}>
         <li>Review the acceptance decision and incorporate the reviewers’ comments.</li>
         <li>
-          The previous edition specified a length of 4–6 pages, with approval from the Technical Programme Committee
-          (TPC) required for longer papers. Confirm the final 2027 page limit before submission.
+          {submission.pageLimit ? (
+            <>Papers should be {submission.pageLimit} long; longer papers need approval from the Technical Programme Committee (TPC).</>
+          ) : (
+            <>
+              The previous edition specified a length of 4–6 pages, with approval from the Technical Programme Committee
+              (TPC) required for longer papers. Confirm the final 2027 page limit before submission.
+            </>
+          )}
         </li>
         <li>
           The previous edition requested revisions to be highlighted in yellow and a point-by-point response form.

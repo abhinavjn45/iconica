@@ -1,7 +1,7 @@
 import { ArrowUp, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { conference } from "@/content/site";
+import { conference, contacts } from "@/content/site";
 
 const conferenceLinks = [
   ["About ICONICA 2027", "/about/"],
@@ -18,12 +18,6 @@ const moreLinks = [
   ["About IEEE", "/ieee/"],
   ["IEEE CIS", "/ieee-cis/"],
 ];
-const contacts = [
-  ["Dr Rajesh Kanna R", "+91 82489 76915", "+918248976915"],
-  ["Dr Helen", "+91 98456 91317", "+919845691317"],
-  ["Dr Naived Eapen", "+91 79022 72267", "+917902272267"],
-];
-const linkedIn = "https://www.linkedin.com/company/centre-for-artificial-intelligence-cai-christ-deemed-to-be-university";
 
 /** A column heading: small capitals with a short gold rule beneath. */
 function Heading({ children }: { children: ReactNode }) {
@@ -67,7 +61,7 @@ export default function Footer() {
             {conference.organisers}, CHRIST (Deemed to be University), Bengaluru.
           </p>
           <a
-            href={linkedIn}
+            href={conference.linkedin}
             target="_blank"
             rel="noopener"
             className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold"
@@ -121,12 +115,12 @@ export default function Footer() {
             <li>
               <Phone aria-hidden="true" />
               <dl className="grid gap-1.5">
-                {contacts.map(([name, shown, tel]) => (
+                {contacts.map(({ name, phone, tel }) => (
                   <div key={tel} className="flex flex-wrap gap-x-2">
                     <dt className="text-white/55">{name}</dt>
                     <dd>
                       <a href={`tel:${tel}`} className="text-white/90 tabular-nums hover:text-gold">
-                        {shown}
+                        {phone}
                       </a>
                     </dd>
                   </div>

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "Organiser",
+    "name": "CHRIST (Deemed to be University)",
+    "logo": "christ-logo.png",
+    "url": "https://christuniversity.in/"
+  },
+  {
+    "type": "Technical co-sponsor",
+    "name": "IEEE Bangalore Section and IEEE Computational Intelligence Society",
+    "logo": "ieee-logo.svg",
+    "url": "https://www.ieee.org/"
+  },
+  {
+    "type": "Academic partner",
+    "name": "Technical University of Applied Sciences Würzburg-Schweinfurt",
+    "logo": "thws-logo.png",
+    "url": "https://www.thws.de/en/"
+  },
+  {
+    "type": "Industry partner",
+    "name": "NVIDIA",
+    "logo": "nvidia.png",
+    "url": ""
+  },
+  {
+    "type": "Industry partner",
+    "name": "HP",
+    "logo": "hp.svg",
+    "url": ""
+  },
+  {
+    "type": "Industry partner",
+    "name": "IBM",
+    "logo": "ibm.svg",
+    "url": ""
+  },
+  {
+    "type": "Industry partner",
+    "name": "Salesforce",
+    "logo": "salesforce.svg",
+    "url": ""
+  }
+]

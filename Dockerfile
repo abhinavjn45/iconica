@@ -10,6 +10,8 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Content comes from src/content/sheet, saved from the ICONICA Google Sheet by `npm run content`
+# before deploying (`npm run deploy` does both). The sheet's link stays out of the image.
 RUN npx next build
 
 FROM nginx:1.29-alpine

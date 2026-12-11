@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { conference } from "@/content/site";
 
-// The conference opens on the morning of 25 November 2027, India time.
-const OPENS = Date.parse("2027-11-25T09:00:00+05:30");
+// The opening time, from Settings › conference.start in the sheet.
+const OPENS = Date.parse(conference.start);
 
 /** Days, hours, minutes and seconds to the opening of the conference. */
 export default function Countdown() {

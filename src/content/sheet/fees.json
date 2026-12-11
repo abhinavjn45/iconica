@@ -1,0 +1,47 @@
+[
+  {
+    "category": "IEEE Student Member",
+    "inr": null,
+    "usd": null,
+    "earlyInr": null,
+    "earlyUsd": null,
+    "earlyUntil": "",
+    "includes": ""
+  },
+  {
+    "category": "Non-IEEE Student",
+    "inr": null,
+    "usd": null,
+    "earlyInr": null,
+    "earlyUsd": null,
+    "earlyUntil": "",
+    "includes": ""
+  },
+  {
+    "category": "IEEE Professional Member",
+    "inr": null,
+    "usd": null,
+    "earlyInr": null,
+    "earlyUsd": null,
+    "earlyUntil": "",
+    "includes": ""
+  },
+  {
+    "category": "Non-IEEE Professional",
+    "inr": null,
+    "usd": null,
+    "earlyInr": null,
+    "earlyUsd": null,
+    "earlyUntil": "",
+    "includes": ""
+  },
+  {
+    "category": "Participant / Attendee (no paper presentation)",
+    "inr": null,
+    "usd": null,
+    "earlyInr": null,
+    "earlyUsd": null,
+    "earlyUntil": "",
+    "includes": ""
+  }
+]

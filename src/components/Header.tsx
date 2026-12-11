@@ -17,7 +17,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { conference, mainNav, type NavLink } from "@/content/site";
+import { conference, mainNav, updates, type NavLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /** A link inside a menu. External links open in a new tab and carry an arrow. */
@@ -38,13 +38,6 @@ function MenuLink({ link, current, className, ...rest }: { link: NavLink; curren
   );
 }
 
-// Short notices that scroll across the top bar.
-const updates = [
-  <><b>Full papers due</b> 31 May 2027.</>,
-  <><b>Conference dates:</b> {conference.dates}, {conference.venue}.</>,
-  <><b>Technically co-sponsored</b> by IEEE Bangalore Section and IEEE Computational Intelligence Society.</>,
-  <><b>Acceptance notified</b> 15 July 2027.</>,
-];
 
 // A gold underline that marks the current page in the desktop navigation.
 const navItem =
@@ -83,7 +76,7 @@ export default function Header() {
 
   return (
     <>
-      {bar ? (
+      {bar && updates.length ? (
         <div className="bg-deep text-[0.78rem] text-white print:hidden">
           <div className="wrap flex h-9 items-center gap-4">
             <Badge variant="outline" className="h-auto shrink-0 gap-1.5 border-gold/35 bg-amber/20 px-2.5 py-[3px] text-[0.62rem] font-medium tracking-[0.08em] text-gold uppercase">
@@ -97,7 +90,16 @@ export default function Header() {
                   <ul key={copy} className={cn("flex shrink-0", copy === 1 && "motion-reduce:hidden")} aria-hidden={copy === 1}>
                     {updates.map((u, i) => (
                       <li key={i} className="flex items-center after:mx-10 after:size-1 after:rounded-full after:bg-gold [&_b]:mr-1 [&_b]:font-normal">
-                        <span>{u}</span>
+                        {/* Notices come from the Updates Bar tab and the dates marked for it in the sheet. */}
+                        {u.link ? (
+                          <Link href={u.link} tabIndex={copy === 1 ? -1 : undefined} className="text-white no-underline hover:text-gold">
+                            <b>{u.lead}</b> {u.text}
+                          </Link>
+                        ) : (
+                          <span>
+                            <b>{u.lead}</b> {u.text}
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>

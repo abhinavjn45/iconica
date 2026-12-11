@@ -12,7 +12,7 @@ import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { committees } from "@/content/committee";
-import { conference, industryPartners, tracks } from "@/content/site";
+import { conference, dateOf, industryPartners, media, partnerList, setting, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -28,8 +28,8 @@ const eventData = {
   description: siteDescription,
   url: abs("/"),
   image: [abs(shareImage.url)],
-  startDate: "2027-11-25",
-  endDate: "2027-11-26",
+  startDate: conference.start.slice(0, 10),
+  endDate: setting("conference.end"),
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   inLanguage: "en",
@@ -82,6 +82,14 @@ function RuleHead({ children, note }: { children: ReactNode; note?: ReactNode })
 }
 
 const card = "rounded-xl shadow-none ring-0 border";
+
+// How each kind of partner in the sheet is introduced on its card.
+const partnerHeadings: Record<string, string> = {
+  Organiser: "Organised by",
+  "Technical co-sponsor": "Technically co-sponsored by",
+  "Academic partner": "Academic partner",
+  Sponsor: "Sponsor",
+};
 
 /** A card with a navy top edge: heading, text, and its actions in the footer. */
 function Panel({ heading, children, actions }: { heading: string; children: ReactNode; actions: ReactNode }) {
@@ -239,18 +247,22 @@ export default function Home() {
           <Reveal className="mt-14">
             <RuleHead>Organisers and partners</RuleHead>
             <ul className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
-              {[
-                { name: "Organised by", src: "/images/christ-logo.png", alt: "CHRIST (Deemed to be University)", w: 190, text: conference.organisers },
-                { name: "Technically co-sponsored by", src: "/images/ieee-logo.svg", alt: "IEEE", w: 107, text: "IEEE Bangalore Section and IEEE Computational Intelligence Society" },
-                { name: "Academic partner", src: "/images/thws-logo.png", alt: "Technical University of Applied Sciences Würzburg-Schweinfurt", w: 120, text: "Technical University of Applied Sciences Würzburg-Schweinfurt" },
-              ].map((p) => (
-                <li key={p.name}>
+              {partnerList
+                .filter((p) => p.type !== "Industry partner")
+                .map((p) => ({
+                  name: partnerHeadings[p.type] ?? p.type,
+                  src: media(p.logo, "partners"),
+                  alt: p.name,
+                  text: p.type === "Organiser" ? conference.organisers : p.name,
+                }))
+                .map((p) => (
+                <li key={p.name + p.alt}>
                   <Card className={cn(card, "lift gap-4 pt-5 pb-7 [--card-spacing:--spacing(6)]")}>
                     <CardHeader>
                       <CardDescription className={label}>{p.name}</CardDescription>
                     </CardHeader>
                     <CardContent className="grid place-items-center">
-                      <img src={p.src} alt={p.alt} width={p.w} height={60} className="h-[60px] w-auto" />
+                      <img src={p.src} alt={p.alt} height={60} className="h-[60px] w-auto" />
                       {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">
                           {p.text}
                         </p> : null}
@@ -361,7 +373,7 @@ export default function Home() {
               Original, unpublished and high-quality research contributions in intelligent computing are invited.
             </p>
             <ul className={checks}>
-              <li><Check aria-hidden="true" /> Full papers due 31 May 2027</li>
+              <li><Check aria-hidden="true" /> Full papers due {dateOf("submission")?.date}</li>
               <li><Check aria-hidden="true" /> Official IEEE conference template</li>
               <li><Check aria-hidden="true" /> Peer-reviewed technical sessions</li>
             </ul>
@@ -407,7 +419,7 @@ export default function Home() {
       <section className="band border-b border-white/10 bg-deep text-center text-white">
         <Reveal className="wrap">
           <h2 className={title.h2}>Take part in ICONICA 2027</h2>
-          <p className="mt-4 text-white/75">Full papers are accepted until 31 May 2027.</p>
+          <p className="mt-4 text-white/75">Full papers are accepted until {dateOf("submission")?.date}.</p>
           <div className={cn(s.btns, "mt-8 justify-center")}>
             <Link className={btn.primary} href="/call-for-papers/">
               Submit Paper <ArrowRight aria-hidden="true" />

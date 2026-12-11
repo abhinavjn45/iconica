@@ -14,7 +14,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { conference, sectionNames, sections, type SectionKey } from "@/content/site";
+import { conference, dateOf, sectionNames, sections, type SectionKey } from "@/content/site";
 import { abs, jsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -237,7 +237,7 @@ export function Page({
                     <OrgLinks text={conference.organisers} quiet />
                   </Fact>
                   <Fact icon={<FileText aria-hidden="true" />} label="Full papers due">
-                    31 May 2027
+                    {dateOf("submission")?.date ?? "To be announced"}
                   </Fact>
                   <Fact icon={<Mail aria-hidden="true" />} label="Contact">
                     <a href={`mailto:${conference.email}`}>{conference.email}</a>

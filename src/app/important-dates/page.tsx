@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Important Dates",
   description:
-    "Key milestones for ICONICA 2027: full paper submission 31 May 2027, notification of acceptance 15 July 2027, camera-ready papers 15 October 2027.",
+    `Key milestones for ICONICA 2027: ${importantDates.filter((d) => d.key !== "conference").map((d) => `${d.event.toLowerCase()} ${d.date}`).join(", ")}.`,
   path: "/important-dates/",
 });
 
