@@ -67,12 +67,30 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
   );
 }
 
+/**
+ * The people shown first under "Conference leadership", in order, then the rest of the conference
+ * leadership from the sheet. `detail` and `image` replace what the sheet says, for this row only.
+ */
+const LEADERS: { name: string; detail?: string; image?: string }[] = [
+  { name: "Dr Fr Jose C C", detail: "Vice Chancellor · CHRIST (Deemed to be University)" },
+  { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor" },
+  { name: "Dr Fr Jossy P George", image: "iconica/committee/dr-fr-jossy-p-george-stage" },
+  { name: "Dr Anil Joseph Pinto" },
+];
+
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
 
 /** The home page, kept up to date from the sheet while it is open. */
 export default function HomeBody({ lastEdition }: { lastEdition: string | null }) {
   const { committees, conference, dateOf, featuredPhotos, industryPartners, media, partnerList, photoSrc, tracks } = useSite();
-  const chairs = committees[1].people;
+  const everyone = committees.flatMap((c) => c.people);
+  const leaders = [
+    ...LEADERS.flatMap(({ name, detail, image }) => {
+      const p = everyone.find((q) => q.name === name);
+      return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? [p.role, p.org].filter(Boolean).join(" · ") }] : [];
+    }),
+    ...committees[1].people.filter((p) => !LEADERS.some((l) => l.name === p.name)).map((p) => ({ ...p, detail: [p.role, p.org].filter(Boolean).join(" · ") })),
+  ];
   const hasLastEdition = lastEdition !== null;
 
   return (
@@ -263,11 +281,11 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
             </Link>
           </div>
           <div className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
-            {chairs.map((p) => (
+            {leaders.map((p) => (
               <Card key={p.name} className={cn(card, "lift py-5 text-base [--card-spacing:--spacing(5)]")}>
                 <CardContent>
                   <ul>
-                    <Portrait person={p} detail={[p.role, p.org].filter(Boolean).join(" · ")} />
+                    <Portrait person={p} detail={p.detail} />
                   </ul>
                 </CardContent>
               </Card>
