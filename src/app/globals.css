@@ -237,9 +237,10 @@
 }
 
 /* ---------- Page transitions ----------
-   On each navigation (src/app/template.tsx) the old page fades out while sinking slightly and
-   softening, then the new page fades in. The header holds still so that only the content seems to
-   change; the page's own entrance ("rise") carries the new content up into place. */
+   On each navigation (src/app/template.tsx) the new page fades in over the old one, which stays put
+   underneath and fades only once it is mostly covered. Nothing scales, slides or blurs, and nothing
+   waits, so the white page behind never shows through at the edges of the dark banners. The header
+   holds still, and the page's own entrance ("rise") carries the new content up into place. */
 ::view-transition {
   pointer-events: none;
 }
@@ -250,23 +251,30 @@
 ::view-transition-new(root) {
   animation: none;
 }
+::view-transition-group(.page-out) {
+  z-index: 1;
+}
+::view-transition-group(.page-in) {
+  z-index: 2;
+}
 ::view-transition-old(.page-out) {
-  animation: page-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-out 320ms linear both;
 }
 ::view-transition-new(.page-in) {
-  animation: page-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes page-out {
+  0%,
+  65% {
+    opacity: 1;
+  }
   to {
     opacity: 0;
-    transform: translateY(14px) scale(0.99);
-    filter: blur(3px);
   }
 }
 @keyframes page-in {
   from {
     opacity: 0;
-    filter: blur(2px);
   }
 }
 /* The logo band and the navigation bar stay put, above the content as it changes. */
