@@ -76,6 +76,7 @@ const LEADERS: { name: string; detail?: string; image?: string }[] = [
   { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor" },
   { name: "Dr Fr Jossy P George", image: "iconica/committee/dr-fr-jossy-p-george-stage" },
   { name: "Dr Anil Joseph Pinto" },
+  { name: "Dr Joseph T V" },
 ];
 
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
