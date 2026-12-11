@@ -2,7 +2,8 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { photoSrc, type Photo } from "@/content/gallery";
+import { useSite } from "@/components/LiveContent";
+import type { Photo } from "@/content/gallery";
 
 // Shapes for the empty frames shown before the photos are added, so the wall still reads as one.
 const placeholders = [1.5, 0.75, 1.33, 1.78, 1, 1.5, 0.67, 1.33, 1.5, 1.78, 0.75, 1.33, 1.5, 1, 1.78, 0.67];
@@ -12,6 +13,7 @@ const placeholders = [1.5, 0.75, 1.33, 1.78, 1, 1.5, 0.67, 1.33, 1.5, 1.78, 0.75
  * order. A click opens a full-screen viewer with a filmstrip, arrow keys, swipe and Escape.
  */
 export default function Gallery({ photos }: { photos: Photo[] }) {
+  const { photoSrc } = useSite();
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -37,7 +39,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
     strip.current?.children[open]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     for (const by of [1, -1]) new Image().src = photoSrc(photos[(open + by + photos.length) % photos.length], "large");
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, step, photos]);
+  }, [open, step, photos, photoSrc]);
 
   // Each tile grows in proportion to its shape, so every row comes out the same height.
   const tile = (ratio: number): CSSProperties => ({ flexGrow: ratio * 100, flexBasis: `calc(${ratio} * var(--row))` });

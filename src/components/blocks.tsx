@@ -1,7 +1,6 @@
-import { CalendarDays, FileText, Info, Landmark, Mail, MapPin } from "lucide-react";
+import { Info } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import OrgLinks, { QuietLink } from "@/components/OrgLinks";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Breadcrumb,
@@ -14,7 +13,8 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { conference, dateOf, sectionNames, sections, type SectionKey } from "@/content/site";
+import FactsList from "@/components/FactsList";
+import { media, sectionNames, sections, type SectionKey } from "@/content/site";
 import { abs, jsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -111,18 +111,6 @@ export function DataTable({ head, rows }: { head: string[]; rows: { key: string;
 const flow =
   "min-w-0 [&>*+*]:mt-[1.1em] [&>h2]:mt-[clamp(40px,3.4vw,48px)] [&>h2:first-child]:mt-0 [&>h2+*]:mt-3! [&>h3]:mt-[clamp(24px,2vw,28px)] [&>h3+*]:mt-2! [&>ol]:max-w-[44em] [&>p]:max-w-[44em] [&>ul]:max-w-[44em]";
 
-function Fact({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
-  return (
-    <div className="flex gap-3 py-3 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-amber">
-      {icon}
-      <div className="min-w-0">
-        <dt className="font-mono text-[0.66rem] font-medium tracking-[0.09em] text-muted-foreground uppercase">{label}</dt>
-        <dd className="mt-0.5 text-sm leading-snug break-words">{children}</dd>
-      </div>
-    </div>
-  );
-}
-
 /** Inner page frame: title banner, tabs for the sibling pages, then the content beside a short facts card. */
 export function Page({
   a,
@@ -159,7 +147,7 @@ export function Page({
       />
       {/* Banner: the campus photograph under a navy tint, with the page title. */}
       <div className="relative overflow-hidden border-b-[3px] border-amber bg-deep text-white">
-        <div className="kenburns absolute inset-0 bg-[url(/images/campus.jpg)] bg-cover bg-[position:center_40%]" aria-hidden="true" />
+        <div className="kenburns absolute inset-0 bg-cover bg-[position:center_40%]" style={{ backgroundImage: `url(${media("/images/campus.jpg", "", "c_limit,w_2000,f_auto,q_auto")})` }} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.94),rgba(8,19,48,0.8)_50%,rgba(8,19,48,0.55))]" aria-hidden="true" />
         {/* The key makes the entrance play again on each page. */}
         <div key={path} className="wrap relative py-[clamp(36px,5vw,64px)]">
@@ -226,23 +214,7 @@ export function Page({
           <aside className="rise sticky top-[76px] [--d:420ms] max-[1000px]:static print:hidden" aria-label="Conference details">
             <Card className="gap-0 border-t-[3px] border-t-navy py-2 shadow-none">
               <CardContent>
-                <dl className="divide-y">
-                  <Fact icon={<CalendarDays aria-hidden="true" />} label="Dates">
-                    {conference.dates}
-                  </Fact>
-                  <Fact icon={<MapPin aria-hidden="true" />} label="Venue">
-                    <QuietLink href={conference.map}>{conference.venue}</QuietLink>
-                  </Fact>
-                  <Fact icon={<Landmark aria-hidden="true" />} label="Organised by">
-                    <OrgLinks text={conference.organisers} quiet />
-                  </Fact>
-                  <Fact icon={<FileText aria-hidden="true" />} label="Full papers due">
-                    {dateOf("submission")?.date ?? "To be announced"}
-                  </Fact>
-                  <Fact icon={<Mail aria-hidden="true" />} label="Contact">
-                    <a href={`mailto:${conference.email}`}>{conference.email}</a>
-                  </Fact>
-                </dl>
+                <FactsList />
                 <Link className={cn(btn.primary, "mt-2 mb-2 flex w-full")} href="/call-for-papers/">
                   Call for Papers
                 </Link>

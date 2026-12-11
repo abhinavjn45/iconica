@@ -10,6 +10,7 @@ which can be hosted on any static server.
 
     npm install
     npm run content  # save the latest content from the Google Sheet
+    npm run images   # upload new images to Cloudinary
     npm run dev      # local development at http://localhost:3000 (saves the content first)
     npm run build    # static site in ./out (saves the content first)
     npm start        # preview ./out
@@ -18,20 +19,31 @@ which can be hosted on any static server.
 ## Editing content
 
 Dates, fees, contacts, the updates bar, tracks, committee, partners, speakers and gallery photos live in
-the ICONICA Google Sheet, not in the code. To change something on the site:
+the ICONICA Google Sheet, not in the code. Edit the sheet (only the light yellow cells; keep tab names and
+column headings as they are) and the site follows:
 
-1. Edit the sheet (only the light yellow cells; keep tab names and column headings as they are).
-2. Run `npm run deploy`.
+- **Open pages update live**, as on the SAINTS site: the browser reads the sheet on load, every minute while
+  the page is visible and when the visitor returns to it, and redraws only what changed. If Google cannot
+  be reached, the last copy stays on screen. See `src/components/LiveContent.tsx`.
+- **The built pages** (first view, search engines, share previews) catch up at the next deploy:
+  `npm run deploy` saves the sheet into `src/content/sheet/` and deploys. Commit those files afterwards.
 
-`npm run content` reads the sheet named by `CONTENT_SHEET` in `.env.local` (the sheet's link, kept out of
-this public repository) and saves each tab as JSON in `src/content/sheet/`. Commit those files: the Fly
-build uses them as they are. If `CONTENT_SHEET` is missing or the sheet cannot be reached, the saved JSON
-is used unchanged. The sheet must be shared as "Anyone with the link can view".
+`npm run content` reads the sheet named by `CONTENT_SHEET` in `.env.local`. The sheet must be shared as
+"Anyone with the link can view" (never "can edit"): its id is public, in `src/content/sheet/source.json`
+and in the site's scripts, because browsers read it directly.
 
     # .env.local
     CONTENT_SHEET=https://docs.google.com/spreadsheets/d/<sheet id>/edit
+    CLOUDINARY_URL=cloudinary://<api key>:<api secret>@<cloud name>
 
-Photos are served by Cloudinary: put the cloud name in Settings and one row per photo in the Gallery tab.
+## Images
+
+Images are served by Cloudinary, sized and converted for each screen. `npm run images` uploads every file in
+`public/images` (and the venue photographs kept on other websites) to `iconica/<path>` and records them in
+`src/content/cloudinary.json`; anything not listed there is served from this site instead. Run it after
+adding or replacing an image (`npm run images -- --all` uploads everything again), then commit the list.
+A photo cell in the sheet may hold a file name from `public/images/<folder>`, a Cloudinary public id or a
+full link. Gallery photos are uploaded to Cloudinary directly and named in the Gallery tab.
 
 ## Where things are
 

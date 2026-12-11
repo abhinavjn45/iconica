@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { conference } from "@/content/site";
-
-// The opening time, from Settings › conference.start in the sheet.
-const OPENS = Date.parse(conference.start);
+import { useSite } from "@/components/LiveContent";
 
 /** Days, hours, minutes and seconds to the opening of the conference. */
 export default function Countdown() {
+  // The opening time, from Settings › conference.start in the sheet.
+  const OPENS = Date.parse(useSite().conference.start);
   // Set after mount so the static HTML does not carry a build-time value.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {

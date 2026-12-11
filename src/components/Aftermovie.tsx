@@ -2,6 +2,7 @@
 
 import { Play } from "lucide-react";
 import { useState } from "react";
+import { useSite } from "@/components/LiveContent";
 
 /**
  * A wide, cinematic YouTube frame that costs one thumbnail image until it is played: the player itself
@@ -9,6 +10,7 @@ import { useState } from "react";
  */
 export default function Aftermovie({ id, title, note }: { id: string; title: string; note?: string }) {
   const [playing, setPlaying] = useState(false);
+  const { media } = useSite();
   const frame =
     "relative aspect-video w-full overflow-hidden rounded-2xl bg-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] ring-1 ring-white/10";
 
@@ -46,7 +48,7 @@ export default function Aftermovie({ id, title, note }: { id: string; title: str
           className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
         />
       ) : (
-        <div className="kenburns absolute inset-0 bg-[url(/images/campus.jpg)] bg-cover bg-center opacity-40" aria-hidden="true" />
+        <div className="kenburns absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: `url(${media("/images/campus.jpg", "", "c_limit,w_2000,f_auto,q_auto")})` }} aria-hidden="true" />
       )}
       <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,19,48,0.92),rgba(8,19,48,0.2)_55%,rgba(8,19,48,0.35))]" aria-hidden="true" />
       <span className="absolute inset-0 grid place-items-center">

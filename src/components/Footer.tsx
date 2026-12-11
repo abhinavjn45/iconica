@@ -1,7 +1,9 @@
+"use client";
+
 import { ArrowUp, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { conference, contacts } from "@/content/site";
+import { useSite } from "@/components/LiveContent";
 
 const conferenceLinks = [
   ["About ICONICA 2027", "/about/"],
@@ -40,6 +42,7 @@ function LinkedInMark() {
 }
 
 export default function Footer() {
+  const { conference, contacts, media } = useSite();
   return (
     <footer className="relative overflow-hidden bg-deep text-[0.875rem] leading-[1.65] text-white/65 print:hidden [&_a]:no-underline">
       {/* A faint gold glow at the top edge, for depth. */}
@@ -53,9 +56,9 @@ export default function Footer() {
         <div>
           <Heading>Organised by</Heading>
           <div className="flex items-center gap-5">
-            <img src="/images/christ-logo-white.png" alt="CHRIST (Deemed to be University)" width={151} height={48} className="h-11 w-auto" />
+            <img src={media("/images/christ-logo-white.png")} alt="CHRIST (Deemed to be University)" width={151} height={48} className="h-11 w-auto" />
             <span className="h-9 w-px bg-white/15" aria-hidden="true" />
-            <img src="/images/ieee-logo-white.png" alt="IEEE" width={75} height={42} className="h-9 w-auto" />
+            <img src={media("/images/ieee-logo-white.png")} alt="IEEE" width={75} height={42} className="h-9 w-auto" />
           </div>
           <p className="mt-5 max-w-[24em]">
             {conference.organisers}, CHRIST (Deemed to be University), Bengaluru.

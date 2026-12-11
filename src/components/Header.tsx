@@ -17,7 +17,8 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { conference, mainNav, updates, type NavLink } from "@/content/site";
+import { useSite } from "@/components/LiveContent";
+import { mainNav, type NavLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /** A link inside a menu. External links open in a new tab and carry an arrow. */
@@ -45,6 +46,7 @@ const navItem =
 const navHere = "text-foreground after:scale-x-100";
 
 export default function Header() {
+  const { conference, updates, media } = useSite();
   const [bar, setBar] = useState(true); // the updates bar, until it is closed
   const pathname = usePathname() || "/";
   const here = pathname.endsWith("/") ? pathname : pathname + "/";
@@ -124,7 +126,7 @@ export default function Header() {
         <div className="wrap grid h-[108px] grid-cols-[1fr_auto_1fr] items-center gap-4 max-[1023px]:flex max-[1023px]:h-[68px] max-[1023px]:justify-between">
           <a href="https://christuniversity.in/" target="_blank" rel="noopener" className="justify-self-start">
             <img
-              src="/images/christ-logo.png"
+              src={media("/images/christ-logo.png")}
               alt="CHRIST (Deemed to be University)"
               width={202}
               height={64}
@@ -141,7 +143,7 @@ export default function Header() {
           </Link>
           <Link href="/ieee/" className="flex flex-col items-end gap-1.5 justify-self-end no-underline max-[1023px]:hidden">
             <span className="text-[0.62rem] font-medium tracking-[0.12em] text-brass uppercase">Technical co-sponsor</span>
-            <img src="/images/ieee-logo.svg" alt="IEEE" width={92} height={52} className="h-[52px] w-auto" />
+            <img src={media("/images/ieee-logo.svg")} alt="IEEE" width={92} height={52} className="h-[52px] w-auto" />
           </Link>
 
           <div className="flex items-center gap-2 min-[1024px]:hidden">

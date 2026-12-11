@@ -3,11 +3,12 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { importantDates } from "@/content/site";
+import { useSite } from "@/components/LiveContent";
 import { cn } from "@/lib/utils";
 
 /** The key dates as a timeline. The conference row is highlighted and the next milestone is marked. */
 export default function KeyDates() {
+  const { importantDates } = useSite();
   // Set after mount so the static HTML does not carry a build-time date.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);

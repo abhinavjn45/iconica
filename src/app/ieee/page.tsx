@@ -1,4 +1,5 @@
 import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
+import { media } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -17,7 +18,7 @@ export default function Ieee() {
       path="/ieee/"
       intro="Advancing Technology for Humanity."
     >
-      <img src="/images/ieee-logo.svg" alt="IEEE" width={150} height={84} style={{ height: 84, width: "auto" }} />
+      <img src={media("/images/ieee-logo.svg")} alt="IEEE" width={150} height={84} style={{ height: 84, width: "auto" }} />
       <p>
         IEEE is a global technical professional organisation dedicated to advancing technology for the benefit of
         humanity. Through publications, conferences, standards and professional learning, IEEE connects people and

@@ -12,15 +12,17 @@ const FACE = { x: 50, y: 31 };
  * Photos taken much wider than the rest (on stage, outdoors, full length). For each: the centre of the face
  * as a percentage of the image, and how far to zoom so that the face matches the other portraits.
  */
+// Keyed by the photo's name, so that the same photo is framed alike whether it is served from this site
+// or from Cloudinary.
 const reframe: Record<string, { x: number; y: number; zoom: number }> = {
-  "/images/committee/dr-anand-nayyar.jpg": { x: 47, y: 19, zoom: 1.9 },
-  "/images/committee/dr-fr-jossy-p-george.jpg": { x: 42, y: 39, zoom: 1.7 },
-  "/images/committee/dr-muhammad-hafidz-fazli.jpg": { x: 49, y: 33, zoom: 2.2 },
-  "/images/committee/manjunath-r-kounte.jpg": { x: 46, y: 41, zoom: 1.6 },
+  "dr-anand-nayyar": { x: 47, y: 19, zoom: 1.9 },
+  "dr-fr-jossy-p-george": { x: 42, y: 39, zoom: 1.7 },
+  "dr-muhammad-hafidz-fazli": { x: 49, y: 33, zoom: 2.2 },
+  "manjunath-r-kounte": { x: 46, y: 41, zoom: 1.6 },
 };
 
 function framing(src: string): CSSProperties | undefined {
-  const r = reframe[src];
+  const r = reframe[src.match(/committee\/([^/.?]+)/)?.[1] ?? ""];
   if (!r) return undefined;
   // Scale about the point that carries the face centre onto FACE.
   const origin = (face: number, target: number) => Math.min(100, Math.max(0, (r.zoom * face - target) / (r.zoom - 1)));

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
+import LiveContent from "@/components/LiveContent";
 import Header from "@/components/Header";
 import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
@@ -113,9 +114,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <ScrollProgress />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {/* Content from the Google Sheet, kept up to date while the page is open. */}
+        <LiveContent>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </LiveContent>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteData)} />
       </body>
     </html>
