@@ -24,8 +24,8 @@ const grid = {
   tiles: "grid grid-cols-4 gap-4 max-[1100px]:grid-cols-3 max-[860px]:grid-cols-2 max-[560px]:grid-cols-1",
   // Columns wide enough for the longest names to fit on one line.
   team: "grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-4 max-[420px]:grid-cols-1",
-  roster:
-    "grid grid-cols-5 gap-x-6 gap-y-4 max-[1100px]:grid-cols-4 max-[860px]:grid-cols-3 max-[640px]:grid-cols-2 max-[420px]:grid-cols-1",
+  // Columns wide enough for the longest names to fit on one line.
+  roster: "grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-x-6 gap-y-4 max-[420px]:grid-cols-1",
 };
 
 /** Split a list of people by role, keeping the order in which roles first appear. */
@@ -115,7 +115,7 @@ export default function CommitteePageBody() {
       <Section
         id="programme"
        
-        heading="Technical Programme Committee"
+        heading="Technical Advisory Committee"
        
         note={`Chairs from ${countries} countries who lead the review of submitted papers.`}
       >
