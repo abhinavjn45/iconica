@@ -54,7 +54,7 @@ export type Photo = {
 const COMMITTEES = [
   ["Chief Patron & Patrons"],
   ["Conference Leadership"],
-  ["Technical Advisory Committee", "Technical Programme Committee Chairs"],
+  ["Technical Advisory Committee", "Technical Advisory Committee Chairs", "Technical Programme Committee Chairs"],
   ["Steering Committee"],
   ["Organising Committee Chairs"],
 ];

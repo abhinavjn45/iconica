@@ -63,76 +63,6 @@
     "photo": "dr-gobi-r.jpg"
   },
   {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "India",
-    "name": "Dr Arokia Paul Rajan R",
-    "org": "CHRIST (Deemed to be University)",
-    "photo": "dr-arokia-paul-rajan-r.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Norway",
-    "name": "Dr Vijander Singh",
-    "org": "NTNU",
-    "photo": "dr-vijander-singh.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Australia",
-    "name": "Dr Mukesh Prasad",
-    "org": "UTS Sydney",
-    "photo": "dr-mukesh-prasad.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Australia",
-    "name": "Prof Mohan Jacob",
-    "org": "James Cook University",
-    "photo": "prof-mohan-jacob.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Vietnam",
-    "name": "Dr Anand Nayyar",
-    "org": "Duy Tan University",
-    "photo": "dr-anand-nayyar.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Malaysia",
-    "name": "Dr Muhammad Hafidz Fazli",
-    "org": "UTeM",
-    "photo": "dr-muhammad-hafidz-fazli.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
-    "role": "Malaysia",
-    "name": "Dr S.M. Warusia Mohamed",
-    "org": "UTeM",
-    "photo": "dr-s-m-warusia-mohamed.jpg"
-  },
-  {
-    "committee": "Steering Committee",
-    "role": "",
-    "name": "Chengappa Munjandira",
-    "org": "HP Enterprise, Bangalore",
-    "photo": "chengappa-munjandira.jpg"
-  },
-  {
-    "committee": "Steering Committee",
-    "role": "",
-    "name": "Manjunath R Kounte",
-    "org": "Dean, HKBK College",
-    "photo": "manjunath-r-kounte.jpg"
-  },
-  {
-    "committee": "Steering Committee",
-    "role": "",
-    "name": "Dr Sumana Maradithaya",
-    "org": "Chair, IEEE-CIS Bangalore",
-    "photo": "dr-sumana-maradithaya.jpg"
-  },
-  {
     "committee": "Organising Committee Chairs",
     "role": "Organising Chair",
     "name": "Dr Rajesh Kanna R",
@@ -159,6 +89,69 @@
     "name": "Dr Sudhakar T",
     "org": "",
     "photo": "dr-sudhakar-t.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Norway",
+    "name": "Dr Vijander Singh",
+    "org": "NTNU",
+    "photo": "dr-vijander-singh.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Australia",
+    "name": "Dr Mukesh Prasad",
+    "org": "UTS Sydney",
+    "photo": "dr-mukesh-prasad.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Australia",
+    "name": "Prof Mohan Jacob",
+    "org": "James Cook University",
+    "photo": "prof-mohan-jacob.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Vietnam",
+    "name": "Dr Anand Nayyar",
+    "org": "Duy Tan University",
+    "photo": "dr-anand-nayyar.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Malaysia",
+    "name": "Dr Muhammad Hafidz Fazli",
+    "org": "UTeM",
+    "photo": "dr-muhammad-hafidz-fazli.jpg"
+  },
+  {
+    "committee": "Technical Advisory Committee Chairs",
+    "role": "Malaysia",
+    "name": "Dr S.M. Warusia Mohamed",
+    "org": "UTeM",
+    "photo": "dr-s-m-warusia-mohamed.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Chengappa Munjandira",
+    "org": "HP Enterprise, Bangalore",
+    "photo": "chengappa-munjandira.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Manjunath R Kounte",
+    "org": "Dean, HKBK College",
+    "photo": "manjunath-r-kounte.jpg"
+  },
+  {
+    "committee": "Steering Committee",
+    "role": "",
+    "name": "Dr Sumana Maradithaya",
+    "org": "Chair, IEEE-CIS Bangalore",
+    "photo": "dr-sumana-maradithaya.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -208,6 +201,13 @@
     "name": "Dr Shoney Sebastian",
     "org": "",
     "photo": "shoney-sebastian.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Publication",
+    "name": "Dr Thirunavukkarasu V",
+    "org": "",
+    "photo": "dr-thirunavukkarasu-v.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -502,13 +502,6 @@
     "name": "Dr Tegil J John",
     "org": "",
     "photo": "dr-tegil-j-john.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
-    "name": "Dr Thirunavukkarasu V",
-    "org": "",
-    "photo": "dr-thirunavukkarasu-v.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
