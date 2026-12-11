@@ -85,7 +85,6 @@ export default function CommitteePageBody() {
     else if (last && !last.role) last.people.push(...people);
     else blocks.push({ people: [...people] });
   }
-  const countries = new Set(tpc.people.map((p) => p.role).filter(Boolean)).size;
 
   return (
     <Page
@@ -117,7 +116,6 @@ export default function CommitteePageBody() {
        
         heading="Technical Advisory Committee"
        
-        note={`Chairs from ${countries} countries who lead the review of submitted papers.`}
       >
         <Group className={grid.tiles}>
           {tpc.people.map((p) => (
