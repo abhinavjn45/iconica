@@ -161,7 +161,7 @@ export default function Footer() {
                 href="https://adarshg.dev"
                 target="_blank"
                 rel="noopener"
-                className="text-white/85 underline! decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold"
+                className="font-medium text-white/85 no-underline! decoration-gold decoration-1 underline-offset-[3px] transition-colors hover:text-white hover:underline! focus-visible:text-white focus-visible:underline!"
               >
                 Adarsh Gupta
                 <span className="sr-only"> (opens in a new tab)</span>
