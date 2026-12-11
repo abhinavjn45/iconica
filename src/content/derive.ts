@@ -49,13 +49,14 @@ export type Photo = {
   h: number;
 };
 
-// The committees in the order the committee page lays them out; the page relies on this order.
+// The committees in the order the committee page lays them out; the page relies on this order. Each is
+// listed by the names the sheet's Committee column may give it, the current name first.
 const COMMITTEES = [
-  "Chief Patron & Patrons",
-  "Conference Leadership",
-  "Technical Programme Committee Chairs",
-  "Steering Committee",
-  "Organising Committee Chairs",
+  ["Chief Patron & Patrons"],
+  ["Conference Leadership"],
+  ["Technical Advisory Committee", "Technical Programme Committee Chairs"],
+  ["Steering Committee"],
+  ["Organising Committee Chairs"],
 ];
 
 // Files from public/images that have been uploaded to Cloudinary (scripts/upload-images.mjs), by their
@@ -136,10 +137,10 @@ export function derive(content: Content) {
     bar: d.bar,
   }));
 
-  const committees: Committee[] = COMMITTEES.map((title) => ({
-    title,
+  const committees: Committee[] = COMMITTEES.map((names) => ({
+    title: names[0],
     people: content.committee
-      .filter((r) => r.committee === title)
+      .filter((r) => names.includes(r.committee))
       .map((r) => ({ name: r.name, role: r.role, org: r.org, image: media(r.photo, "committee", "c_limit,w_480,f_auto,q_auto") })),
   }));
 

@@ -111,12 +111,7 @@ export default function CommitteePageBody() {
         </Group>
       </Section>
 
-      <Section
-        id="programme"
-       
-        heading="Technical Advisory Committee"
-       
-      >
+      <Section id="programme" heading="Technical Advisory Committee">
         <Group className={grid.tiles}>
           {tpc.people.map((p) => (
             // The source lists each chair's country in the role field.
