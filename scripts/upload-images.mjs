@@ -2,7 +2,9 @@
 // the site serves them from Cloudinary (sized and converted for each screen) instead of from this server.
 //
 //   npm run images            uploads images that are not on Cloudinary yet
-//   npm run images -- --all   uploads every image again, e.g. after replacing a file
+//   npm run images -- --all   uploads every image again
+//   npm run images -- committee/jane.jpg   uploads the files named (paths under public/images), e.g.
+//                             after replacing a photo
 //
 // Needs CLOUDINARY_URL in .env.local: copy "API environment variable" from the Cloudinary dashboard
 // (cloudinary://<api key>:<api secret>@<cloud name>). It stays on this computer.
@@ -39,6 +41,7 @@ if (sheetCloud && sheetCloud !== cloud) {
 }
 
 const all = process.argv.includes("--all");
+const named = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((a) => a.replace(/\\/g, "/").replace(/^(public\/)?images\//, ""));
 const manifest = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, "utf8")) : {};
 
 async function* files(dir) {
@@ -49,10 +52,13 @@ async function* files(dir) {
   }
 }
 
-/** A signed upload, overwriting any image already at that public id. */
+/**
+ * A signed upload, overwriting any image already at that public id and clearing Cloudinary's cached
+ * copies of it, so that a replaced photo shows at once.
+ */
 async function upload(file, publicId) {
   const timestamp = Math.floor(Date.now() / 1000);
-  const signed = { overwrite: "true", public_id: publicId, timestamp: String(timestamp) };
+  const signed = { invalidate: "true", overwrite: "true", public_id: publicId, timestamp: String(timestamp) };
   const signature = createHash("sha1")
     .update(Object.keys(signed).sort().map((k) => `${k}=${signed[k]}`).join("&") + secret)
     .digest("hex");
@@ -76,7 +82,7 @@ for await (const path of files(ROOT)) {
 let done = 0;
 let failed = 0;
 for (const job of jobs) {
-  if (!all && manifest[job.name]) continue;
+  if (named.length ? !named.includes(job.name) : !all && manifest[job.name]) continue;
   try {
     manifest[job.name] = await upload(await job.file(), job.publicId);
     done++;

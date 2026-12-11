@@ -71,13 +71,6 @@
   },
   {
     "committee": "Technical Programme Committee Chairs",
-    "role": "India",
-    "name": "Dr Helen K Joy",
-    "org": "CHRIST (Deemed to be University)",
-    "photo": "dr-helen-k-joy.jpg"
-  },
-  {
-    "committee": "Technical Programme Committee Chairs",
     "role": "Norway",
     "name": "Dr Vijander Singh",
     "org": "NTNU",
@@ -145,6 +138,20 @@
     "name": "Dr Rajesh Kanna R",
     "org": "",
     "photo": "dr-rajesh-kanna-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Organising Chair",
+    "name": "Dr Helen K Joy",
+    "org": "",
+    "photo": "dr-helen-k-joy.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Organising Chair",
+    "name": "Dr Naived George Eapen",
+    "org": "",
+    "photo": "dr-naived-george-eapen.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -397,13 +404,6 @@
     "name": "Dr Mohana Priya T",
     "org": "",
     "photo": "dr-mohana-priya-t.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
-    "name": "Dr Naived George Eapen",
-    "org": "",
-    "photo": "dr-naived-george-eapen.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
