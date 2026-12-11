@@ -415,7 +415,7 @@ function Featured({ photos, src }: { photos: Photo[]; src: (p: Photo, size: "thu
               ICONICA 2026 in pictures
             </h2>
           </div>
-          <Link className={cn(more, "text-white")} href="/iconica-2026/">
+          <Link className={cn(more, "text-white hover:border-white hover:text-amber")} href="/iconica-2026/">
             See the full gallery <ArrowRight aria-hidden="true" />
           </Link>
         </Reveal>

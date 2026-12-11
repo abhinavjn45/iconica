@@ -1,6 +1,78 @@
 [
   {
     "edition": "2026",
+    "id": "iconica/2026/workshop-dais",
+    "caption": "The dais at the IEEE pre-conference workshop on 27 August",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-lamp-lighting",
+    "caption": "Lighting of the lamp to open the pre-conference workshop",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-keynote",
+    "caption": "Keynote address at the pre-conference workshop",
+    "w": 4000,
+    "h": 2251,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-invited-talk",
+    "caption": "An invited talk at the pre-conference workshop",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-speaker",
+    "caption": "A speaker engages delegates at the pre-conference workshop",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-tutorial",
+    "caption": "A hands-on tutorial session on AI in industry",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-demo",
+    "caption": "A live demonstration for a full hall at the pre-conference workshop",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/workshop-felicitation",
+    "caption": "Felicitation of speakers at the pre-conference workshop",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/venue-entrance",
+    "caption": "The ICONICA 2026 welcome at the venue entrance",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
     "id": "iconica/2026/inauguration-hall",
     "caption": "The auditorium fills for the ICONICA 2026 inaugural ceremony",
     "w": 2667,
@@ -29,7 +101,7 @@
     "caption": "Lighting of the lamp to inaugurate ICONICA 2026",
     "w": 4000,
     "h": 2667,
-    "featured": true
+    "featured": false
   },
   {
     "edition": "2026",
@@ -69,7 +141,7 @@
     "caption": "Chief guest's address at ICONICA 2026",
     "w": 2667,
     "h": 4000,
-    "featured": true
+    "featured": false
   },
   {
     "edition": "2026",
@@ -77,7 +149,7 @@
     "caption": "Release of the ICONICA 2026 conference publication",
     "w": 4000,
     "h": 2667,
-    "featured": true
+    "featured": false
   },
   {
     "edition": "2026",
@@ -85,6 +157,182 @@
     "caption": "Delegates and students at the inaugural session",
     "w": 4000,
     "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/keynote-human-centric",
+    "caption": "Keynote: Being Human Centric at the Cutting Edge of Science",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/talk-health-research",
+    "caption": "An invited talk on leadership in health research",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/invited-talk-01",
+    "caption": "An invited speaker in conversation with the session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-hall",
+    "caption": "A packed hall for a technical session",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/invited-talk-02",
+    "caption": "A speaker addresses a session of students and researchers",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-audience",
+    "caption": "Delegates follow a technical session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-chair",
+    "caption": "Opening a paper presentation session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/paper-presentation-01",
+    "caption": "A student author presents her paper",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/paper-presentation-02",
+    "caption": "Co-authors present their research in a paper session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/paper-presentation-03",
+    "caption": "A presenter walks through a Raspberry Pi system's output",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-laptop",
+    "caption": "A paper session ready to begin",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-question",
+    "caption": "A delegate asks a question during the paper session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/session-memento",
+    "caption": "A session chair is thanked at the close of a session",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/talk-agentic-ai",
+    "caption": "Invited talk: Agentic AI, transforming intelligence and autonomous action",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/paper-presentation-04",
+    "caption": "A presenter explains results in a paper session",
+    "w": 4000,
+    "h": 2250,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/day-two-auditorium",
+    "caption": "The auditorium on the second day of the conference",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/day-two-address",
+    "caption": "An address in the main auditorium on day two",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/valedictory-address",
+    "caption": "The valedictory address",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/valedictory-dais",
+    "caption": "Dignitaries on the dais at the valedictory ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/best-paper-awards",
+    "caption": "Awards presented at the valedictory ceremony",
+    "w": 4000,
+    "h": 2667,
+    "featured": true
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/valedictory-felicitation",
+    "caption": "Felicitation at the valedictory ceremony",
+    "w": 4000,
+    "h": 2666,
+    "featured": false
+  },
+  {
+    "edition": "2026",
+    "id": "iconica/2026/closing-group-photo",
+    "caption": "Delegates, speakers and organisers at the close of ICONICA 2026",
+    "w": 4000,
+    "h": 2331,
     "featured": false
   }
 ]
