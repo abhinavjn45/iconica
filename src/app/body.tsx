@@ -74,9 +74,9 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
 const LEADERS: { name: string; detail?: string; image?: string }[] = [
   { name: "Dr Fr Jose C C", detail: "Vice Chancellor, CHRIST (Deemed to be University)" },
   { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor, CHRIST (Deemed to be University)" },
-  { name: "Dr Fr Jossy P George" },
   { name: "Dr Anil Joseph Pinto", detail: "Registrar, CHRIST (Deemed to be University)" },
   { name: "Dr Joseph T V" },
+  { name: "Dr Fr Jossy P George" },
 ];
 
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
