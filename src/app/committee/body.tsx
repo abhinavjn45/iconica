@@ -75,10 +75,15 @@ export default function CommitteePageBody() {
   const site = useSite();
   const { committees } = site;
   const [patrons, leadership, tpc, steering, organising] = committees;
-  const roles = byRole(organising.people);
-  // The single-person chairs open the organising committee together; the larger roles follow in groups.
-  const heads = roles.filter(([, people]) => people.length === 1).flatMap(([, people]) => people);
-  const teams = roles.filter(([, people]) => people.length > 1);
+  // The organising committee's roles in the sheet's order. A role held by several people gets its own
+  // labelled group; roles held by one person each that follow one another share an unlabelled row.
+  const blocks: { role?: string; people: Person[] }[] = [];
+  for (const [role, people] of byRole(organising.people)) {
+    const last = blocks.at(-1);
+    if (people.length > 1) blocks.push({ role, people });
+    else if (last && !last.role) last.people.push(...people);
+    else blocks.push({ people: [...people] });
+  }
   const countries = new Set(tpc.people.map((p) => p.role).filter(Boolean)).size;
 
   return (
@@ -130,14 +135,15 @@ export default function CommitteePageBody() {
       </Section>
 
       <Section id="organising" heading="Organising Committee">
-        {heads.length ? (
-          <Group className={grid.tiles}>
-            {heads.map((p) => (
-              <PersonTile key={p.name} person={p} label={p.role} />
-            ))}
-          </Group>
-        ) : null}
-        {teams.map(([role, people]) => {
+        {blocks.map(({ role, people }) => {
+          if (!role)
+            return (
+              <Group key={people[0].name} className={grid.tiles}>
+                {people.map((p) => (
+                  <PersonTile key={p.name} person={p} label={p.role} />
+                ))}
+              </Group>
+            );
           const label = roleHeadings[role] ?? plural(role, people.length);
           const roster = people.length > 8;
           return (
