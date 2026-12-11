@@ -7,25 +7,18 @@
 // Needs CLOUDINARY_URL in .env.local: copy "API environment variable" from the Cloudinary dashboard
 // (cloudinary://<api key>:<api secret>@<cloud name>). It stays on this computer.
 //
-// Uploaded: every file under public/images (committee photos, logos, the campus photograph) and the
-// photographs the pages load from other websites (REMOTE below). Each goes to iconica/<its path>, e.g.
-// public/images/committee/jane.jpg → iconica/committee/jane. Files stay in public/images as a fallback.
+// Uploaded: every file under public/images (committee photos, logos, the campus photograph), each to
+// iconica/<its path>, e.g. public/images/committee/jane.jpg → iconica/committee/jane. Files stay in
+// public/images as a fallback. Images the pages load from other websites stay where they are.
 
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
-import { basename, extname, join, relative, sep } from "node:path";
+import { extname, join, relative, sep } from "node:path";
 
 const ROOT = join("public", "images");
 const MANIFEST = join("src", "content", "cloudinary.json");
 const SETTINGS = join("src", "content", "sheet", "settings.json");
-
-// Photographs used on the pages but kept on other websites, by the address the page uses.
-const REMOTE = {
-  "https://upload.wikimedia.org/wikipedia/commons/d/d5/Glasshouse_and_fountain_at_lalbagh.jpg": "iconica/venue/lalbagh",
-  "https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&q=80&w=900": "iconica/venue/bengaluru-palace",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e4/Vidhana_Soudha%2C_front_%2801%29.jpg": "iconica/venue/vidhana-soudha",
-};
 
 if (existsSync(".env.local")) {
   for (const line of (await readFile(".env.local", "utf8")).split(/\r?\n/)) {
@@ -79,7 +72,6 @@ for await (const path of files(ROOT)) {
   const name = relative(ROOT, path).split(sep).join("/"); // e.g. committee/jane.jpg
   jobs.push({ name, publicId: `iconica/${name.slice(0, -extname(name).length)}`, file: async () => new Blob([await readFile(path)]), label: name });
 }
-for (const [url, publicId] of Object.entries(REMOTE)) jobs.push({ name: url, publicId, file: async () => url, label: basename(publicId) });
 
 let done = 0;
 let failed = 0;

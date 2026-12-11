@@ -139,7 +139,7 @@ export default function VenueBody() {
       <div className={s.photos}>
         {attractions.map((a) => (
           <figure className={s.photo} key={a.name}>
-            <img src={site.media(a.src, "", "c_fill,w_900,h_600,f_auto,q_auto")} alt={a.alt} loading="lazy" />
+            <img src={a.src} alt={a.alt} loading="lazy" />
             <figcaption>
               <span className="text-foreground">{a.name}.</span> {a.text}
             </figcaption>

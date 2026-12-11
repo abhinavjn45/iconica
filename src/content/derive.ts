@@ -87,7 +87,7 @@ export function derive(content: Content) {
    */
   const media = (ref: string, folder = "", transform = "f_auto,q_auto") => {
     if (!ref) return "";
-    if (/^https?:\/\//.test(ref)) return onCloudinary[ref] && cloud ? cloudinary(onCloudinary[ref], transform) : ref;
+    if (/^https?:\/\//.test(ref)) return ref; // images on other websites stay there
     const file = ref.startsWith("/images/") ? ref.slice("/images/".length) : ref.startsWith("/") ? "" : /^[^/]+\.\w{3,4}$/.test(ref) ? `${folder ? folder + "/" : ""}${ref}` : "";
     if (file) {
       if (!onCloudinary[file] || !cloud) return `/images/${file}`;
