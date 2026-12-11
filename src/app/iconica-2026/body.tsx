@@ -46,7 +46,7 @@ export default function Gallery2026Body() {
             (Deemed to be University), Bengaluru.
           </p>
           <div className="rise mt-[clamp(36px,5vw,64px)] [--d:360ms]">
-            <Aftermovie id={aftermovie2026} title="ICONICA 2026, the aftermovie" />
+            <Aftermovie video={aftermovie2026} title="ICONICA 2026, the aftermovie" poster={site.media("iconica/2026/invocation-dance-01", "", "c_fill,w_1600,h_900,g_auto,f_auto,q_auto")} />
           </div>
         </div>
       </section>

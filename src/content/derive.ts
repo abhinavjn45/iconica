@@ -71,6 +71,21 @@ export function youtubeId(link: string) {
   return m ? m[1] : /^[\w-]{11}$/.test(link.trim()) ? link.trim() : "";
 }
 
+/**
+ * A video on YouTube or Vimeo. An unlisted Vimeo video also needs its hash: the second part of its link
+ * (vimeo.com/<id>/<hash>) or the h= in its player link.
+ */
+export type Video = { host: "youtube"; id: string } | { host: "vimeo"; id: string; hash: string };
+
+/** The video a link points to, from a YouTube or Vimeo link of any usual form; null when there is none. */
+export function videoOf(link: string): Video | null {
+  const text = link.trim();
+  const vimeo = text.match(/vimeo\.com\/(?:[^?#]*\/)?(\d{6,})(?:\/([\da-f]{6,}))?/i);
+  if (vimeo) return { host: "vimeo", id: vimeo[1], hash: vimeo[2] ?? text.match(/[?&]h=([\da-f]+)/i)?.[1] ?? "" };
+  const id = youtubeId(text);
+  return id ? { host: "youtube", id } : null;
+}
+
 export function derive(content: Content) {
   const settings = content.settings;
   /** A value from the Settings tab, or "" when it is empty. */
@@ -185,7 +200,8 @@ export function derive(content: Content) {
       setting("media.provider") === "r2"
         ? `${setting("media.r2Url").replace(/\/+$/, "")}/${edition}/${size}/${p.name}.webp`
         : cloudinary(p.name, GALLERY_SIZES[size]),
-    aftermovie2026: youtubeId(setting("past.2026.aftermovie")),
+    /** The ICONICA 2026 aftermovie, from a YouTube or Vimeo link in Settings. */
+    aftermovie2026: videoOf(setting("past.2026.aftermovie")),
   };
 }
 

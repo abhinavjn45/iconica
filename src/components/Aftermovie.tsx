@@ -3,23 +3,33 @@
 import { Play } from "lucide-react";
 import { useState } from "react";
 import { useSite } from "@/components/LiveContent";
+import type { Video } from "@/content/derive";
+
+/** The player's address, set to start at once since it loads only when the visitor presses play. */
+function playerUrl(video: Video) {
+  if (video.host === "youtube") return `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
+  const q = new URLSearchParams({ autoplay: "1", dnt: "1", title: "0", byline: "0", portrait: "0" });
+  if (video.hash) q.set("h", video.hash);
+  return `https://player.vimeo.com/video/${video.id}?${q}`;
+}
 
 /**
- * A wide, cinematic YouTube frame that costs one thumbnail image until it is played: the player itself
- * loads only after the click. With no id, it shows a "coming soon" frame over the campus photograph.
+ * A wide, cinematic video frame (YouTube or Vimeo) that costs one cover image until it is played: the player
+ * itself loads only after the click. The cover is YouTube's thumbnail, or `poster` for Vimeo, which has no
+ * fixed thumbnail address. With no video, it shows a "coming soon" frame over the campus photograph.
  */
-export default function Aftermovie({ id, title, note }: { id: string; title: string; note?: string }) {
+export default function Aftermovie({ video, title, note, poster }: { video: Video | null; title: string; note?: string; poster?: string }) {
   const [playing, setPlaying] = useState(false);
   const { media } = useSite();
   const frame =
     "relative aspect-video w-full overflow-hidden rounded-2xl bg-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] ring-1 ring-white/10";
 
-  if (playing) {
+  if (playing && video) {
     return (
       <div className={frame}>
         <iframe
           className="absolute inset-0 size-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+          src={playerUrl(video)}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
@@ -28,21 +38,22 @@ export default function Aftermovie({ id, title, note }: { id: string; title: str
     );
   }
 
-  const ready = Boolean(id);
+  const ready = video !== null;
+  const cover = video?.host === "youtube" ? `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg` : poster;
   const Tag = ready ? "button" : "div";
   return (
     <Tag
       {...(ready ? { type: "button" as const, onClick: () => setPlaying(true), "aria-label": `Play ${title}` } : {})}
       className={`${frame} group block text-left ${ready ? "cursor-pointer" : ""}`}
     >
-      {ready ? (
+      {ready && cover ? (
         <img
-          src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+          src={cover}
           alt=""
           loading="lazy"
           onError={(e) => {
             const img = e.currentTarget;
-            if (img.src.includes("maxres")) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+            if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");
             else img.hidden = true;
           }}
           className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
