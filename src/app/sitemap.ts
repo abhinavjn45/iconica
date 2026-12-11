@@ -15,6 +15,7 @@ const pages: [path: string, priority: number][] = [
   ["/committee/", 0.7],
   ["/about/", 0.7],
   ["/sponsors/", 0.6],
+  ["/iconica-2026/", 0.5],
   ["/ieee/", 0.4],
   ["/ieee-cis/", 0.4],
 ];

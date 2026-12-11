@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 .vercel
+
+# Web-sized gallery photos made by scripts/prepare-photos.mjs; they go to the media bucket.
+media-out/

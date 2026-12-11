@@ -77,8 +77,14 @@ const partners: NavLink[] = [
   { label: "About ICONICA 2027", href: "/about/" },
 ];
 
-export const sections = { about, authors, partners };
-export const sectionNames = { about: "About", authors: "For authors", partners: "Partners" };
+const past: NavLink[] = [
+  { label: "ICONICA 2026 Gallery", href: "/iconica-2026/" },
+  { label: "ICONICA 2026 website", href: conference.site2026, external: true },
+  { label: "ICONICA 2026 proceedings (IEEE Xplore)", href: conference.proceedings2026, external: true },
+];
+
+export const sections = { about, authors, partners, past };
+export const sectionNames = { about: "About", authors: "For authors", partners: "Partners", past: "Past Editions" };
 export type SectionKey = keyof typeof sections;
 
 export const mainNav: NavEntry[] = [
@@ -87,11 +93,5 @@ export const mainNav: NavEntry[] = [
   { label: "Call for Papers", href: "/call-for-papers/" },
   { label: "Author’s Hub", items: authors.slice(1) },
   { label: "Sponsors", href: "/sponsors/" },
-  {
-    label: "Past Editions",
-    items: [
-      { label: "ICONICA 2026 website", href: conference.site2026, external: true },
-      { label: "ICONICA 2026 proceedings (IEEE Xplore)", href: conference.proceedings2026, external: true },
-    ],
-  },
+  { label: "Past Editions", items: past },
 ];
