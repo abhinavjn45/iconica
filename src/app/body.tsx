@@ -96,9 +96,9 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
 
   return (
     <>
-      {/* Banner: the campus photograph under a navy tint. */}
+      {/* Banner: the main auditorium seen from the stage at ICONICA 2026, under a navy tint. */}
       <section className="relative overflow-hidden border-b-[3px] border-amber bg-deep text-white">
-        <div className="kenburns absolute inset-0 bg-cover bg-[position:center_45%]" style={{ backgroundImage: `url(${media("/images/campus.jpg", "", "c_limit,w_2000,f_auto,q_auto")})` }} aria-hidden="true" />
+        <div className="kenburns absolute inset-0 bg-cover bg-[position:center_45%]" style={{ backgroundImage: `url(${media("iconica/2026/hero-auditorium", "", "c_limit,w_2400,f_auto,q_auto")})` }} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.92),rgba(8,19,48,0.72)_45%,rgba(8,19,48,0.4))] max-md:bg-none max-md:bg-deep/80" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-10 pt-[clamp(56px,9vw,150px)] pb-[clamp(110px,13vw,190px)] min-[1001px]:grid-cols-[minmax(0,1fr)_auto]">
           <div>
