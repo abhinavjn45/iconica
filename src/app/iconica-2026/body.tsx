@@ -57,9 +57,6 @@ export default function Gallery2026Body() {
           <h2 id="photos" className="font-heading text-[clamp(1.8rem,3.2vw,2.6rem)] leading-tight">
             Photographs
           </h2>
-          {photos2026.length ? (
-            <p className="text-[0.85rem] text-white/60">{photos2026.length} photographs · select one to view it full screen</p>
-          ) : null}
         </div>
         <Reveal className="px-[clamp(8px,1.6vw,24px)]">
           <Gallery photos={photos2026} />
