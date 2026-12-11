@@ -18,7 +18,7 @@ export type { Content, Partner, Person, Committee, Photo, Speaker, Site } from "
 
 // Public address of the site, without a trailing slash. Canonical links, the sitemap and share
 // cards all use it. NEXT_PUBLIC_SITE_URL overrides it at build time.
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.christuniversity.in").replace(/\/+$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iconica.adarsh.run").replace(/\/+$/, "");
 
 /** The sheet's id, for reading it live in the browser. */
 export const sheetId: string = source.sheet;
