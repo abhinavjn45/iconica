@@ -73,9 +73,9 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
  */
 const LEADERS: { name: string; detail?: string; image?: string }[] = [
   { name: "Dr Fr Jose C C", detail: "Vice Chancellor · CHRIST (Deemed to be University)" },
-  { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor" },
+  { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor · CHRIST (Deemed to be University)" },
   { name: "Dr Fr Jossy P George", image: "iconica/committee/dr-fr-jossy-p-george-stage" },
-  { name: "Dr Anil Joseph Pinto" },
+  { name: "Dr Anil Joseph Pinto", detail: "Registrar · CHRIST (Deemed to be University)" },
   { name: "Dr Joseph T V" },
 ];
 
