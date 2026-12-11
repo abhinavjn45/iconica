@@ -65,7 +65,7 @@ function Fact({ icon, name, children }: { icon: ReactNode; name: string; childre
       {icon}
       <div>
         <dt className={label}>{name}</dt>
-        <dd className="mt-0.5 leading-snug">{children}</dd>
+        <dd className="mt-1 font-heading text-[1.12rem] leading-snug font-medium">{children}</dd>
       </div>
     </div>
   );
