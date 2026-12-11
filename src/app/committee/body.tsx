@@ -22,7 +22,8 @@ const grid = {
   cards5: "grid grid-cols-5 gap-5 max-[1100px]:grid-cols-4 max-[860px]:grid-cols-3 max-[560px]:grid-cols-2 max-[560px]:gap-3.5",
   cards4: "grid max-w-[calc(4/5*100%+4px)] grid-cols-4 gap-5 max-[1100px]:max-w-none max-[860px]:grid-cols-3 max-[560px]:grid-cols-2 max-[560px]:gap-3.5",
   tiles: "grid grid-cols-4 gap-4 max-[1100px]:grid-cols-3 max-[860px]:grid-cols-2 max-[560px]:grid-cols-1",
-  team: "grid grid-cols-5 gap-4 max-[1100px]:grid-cols-4 max-[860px]:grid-cols-3 max-[640px]:grid-cols-2 max-[420px]:grid-cols-1",
+  // As wide as each name, so that names stay on one line; full width on phones.
+  team: "flex flex-wrap gap-4 [&>li]:pr-5 [&_p]:whitespace-nowrap max-[480px]:[&>li]:w-full max-[480px]:[&_p]:whitespace-normal",
   roster:
     "grid grid-cols-5 gap-x-6 gap-y-4 max-[1100px]:grid-cols-4 max-[860px]:grid-cols-3 max-[640px]:grid-cols-2 max-[420px]:grid-cols-1",
 };
